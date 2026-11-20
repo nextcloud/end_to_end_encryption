@@ -13,11 +13,10 @@ export class PersonalSettingsPage {
 
 	public readonly sectionLocator: Locator
 	public readonly sectionHeaderLocator: Locator
-	public readonly noteCardBrowserE2ee: Locator
-	public readonly buttonEnableBrowserE2ee: Locator
 	public readonly buttonResetE2ee: Locator
 	public readonly switchEnableBrowserE2ee: Locator
 	public readonly switchEnableDebugTools: Locator
+	public readonly dialogBrowserE2eeWarning: Locator
 
 	constructor(public readonly page: Page) {
 		this.sectionHeaderLocator = page.getByRole('heading', { name: 'End-to-end encryption' })
@@ -25,12 +24,9 @@ export class PersonalSettingsPage {
 			.filter({ has: this.sectionHeaderLocator })
 
 		this.buttonResetE2ee = this.sectionLocator.getByRole('button', { name: /Reset end-to-end encryption/i })
-		this.buttonEnableBrowserE2ee = this.sectionLocator.getByRole('button', { name: /Enable E2EE navigation in browser/i })
-
-		this.noteCardBrowserE2ee = this.sectionLocator.getByRole('alert')
-		// NcCheckboxRadioSwitch exposes `type="switch"` as role `switch`, not `checkbox`
-		this.switchEnableBrowserE2ee = this.noteCardBrowserE2ee.getByRole('switch', { name: /Enable E2EE navigation in browser/i })
+		this.switchEnableBrowserE2ee = this.sectionLocator.getByRole('switch', { name: /End-to-end encryption in the browser/i })
 		this.switchEnableDebugTools = this.sectionLocator.getByRole('switch', { name: 'Enable debugging tools for encrypted folders' })
+		this.dialogBrowserE2eeWarning = page.getByRole('dialog', { name: 'Enabling E2EE in the browser can weaken security' })
 	}
 
 	/**
@@ -46,16 +42,8 @@ export class PersonalSettingsPage {
 		await this.sectionLocator.scrollIntoViewIfNeeded()
 	}
 
-	/**
-	 * Enable browser based end-to-end encryption through the UI.
-	 *
-	 * The switch lives inside a warning note card that only appears once the user
-	 * acknowledged it with the "Enable E2EE navigation in browser" button, so that
-	 * button is clicked first — it is only rendered while the setting is off.
-	 */
+	/** Enable browser based end-to-end encryption through the UI. */
 	public async enableBrowserE2ee(): Promise<void> {
-		await expect(this.buttonEnableBrowserE2ee).toBeEnabled()
-		await this.buttonEnableBrowserE2ee.click()
 		await this.toggleBrowserE2ee(true)
 	}
 
@@ -83,8 +71,7 @@ export class PersonalSettingsPage {
 	}
 
 	/**
-	 * Flip the switch in the warning note card and wait for the server to
-	 * acknowledge it.
+	 * Flip the switch and wait for the server to acknowledge it.
 	 *
 	 * The component only updates its model once the request resolved, so without
 	 * waiting for the response every following state assertion races it. The
@@ -92,13 +79,16 @@ export class PersonalSettingsPage {
 	 * indistinguishable from a setting that simply did not stick.
 	 */
 	private async toggleBrowserE2ee(enabled: boolean): Promise<void> {
-		await expect(this.noteCardBrowserE2ee).toBeVisible()
 		await expect(this.switchEnableBrowserE2ee).toBeChecked({ checked: !enabled })
 
 		const saved = this.page.waitForResponse((response) => response.request().method() === 'PUT'
 			&& response.url().endsWith(BROWSER_E2EE_CONFIG_ENDPOINT))
-		// the input is visually hidden inside NcCheckboxRadioSwitch
-		await this.switchEnableBrowserE2ee.click({ force: true })
+		// toggled from the keyboard as the input is visually hidden, see `setDebugToolsEnabled`
+		await this.switchEnableBrowserE2ee.press(' ')
+		// enabling asks for confirmation first, disabling saves right away
+		if (enabled) {
+			await this.dialogBrowserE2eeWarning.getByRole('button', { name: 'Enable' }).click()
+		}
 
 		expect((await saved).status()).toBe(200)
 		await expect(this.switchEnableBrowserE2ee).toBeChecked({ checked: enabled })
