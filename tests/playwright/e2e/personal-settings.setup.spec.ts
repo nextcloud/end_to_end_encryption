@@ -16,8 +16,8 @@ test.beforeEach(async ({ personalSettings }) => {
 test('Can see personal settings page', async ({ personalSettings }) => {
 	await expect(personalSettings.sectionLocator).toBeVisible()
 	await expect(personalSettings.sectionHeaderLocator).toBeVisible()
-	await expect(personalSettings.buttonEnableBrowserE2ee).toBeVisible()
-	await expect(personalSettings.buttonEnableBrowserE2ee).toBeEnabled()
+	await expect(personalSettings.switchEnableBrowserE2ee).toBeEnabled()
+	await expect(personalSettings.switchEnableBrowserE2ee).not.toBeChecked()
 
 	await expect(personalSettings.buttonResetE2ee).toBeVisible()
 	await expect(personalSettings.buttonResetE2ee).toBeDisabled()
@@ -34,6 +34,15 @@ test('Can enable browser based end-to-end encryption', async ({ page, personalSe
 	await expect(personalSettings.switchEnableBrowserE2ee).toBeChecked()
 })
 
+test('Enabling browser based end-to-end encryption can be cancelled at the warning', async ({ personalSettings }) => {
+	await personalSettings.switchEnableBrowserE2ee.press(' ')
+	await expect(personalSettings.dialogBrowserE2eeWarning).toBeVisible()
+
+	await personalSettings.dialogBrowserE2eeWarning.getByRole('button', { name: 'Cancel' }).click()
+	await expect(personalSettings.dialogBrowserE2eeWarning).toBeHidden()
+	await expect(personalSettings.switchEnableBrowserE2ee).not.toBeChecked()
+})
+
 test('Can disable browser based end-to-end encryption', async ({ page, personalSettings }) => {
 	await personalSettings.enableBrowserE2ee()
 	await expect(personalSettings.switchEnableBrowserE2ee).toBeChecked()
@@ -41,12 +50,9 @@ test('Can disable browser based end-to-end encryption', async ({ page, personalS
 	await personalSettings.disableBrowserE2ee()
 	await expect(personalSettings.switchEnableBrowserE2ee).not.toBeChecked()
 
-	// page reload preserves the settings. Wait for the section to be mounted
-	// again first: "no note card" would otherwise also hold for a page that has
-	// not rendered the settings app yet.
+	// page reload preserves the settings
 	await page.reload()
-	await expect(personalSettings.buttonEnableBrowserE2ee).toBeVisible()
-	await expect(personalSettings.noteCardBrowserE2ee).toHaveCount(0)
+	await expect(personalSettings.switchEnableBrowserE2ee).not.toBeChecked()
 })
 
 // TODO: Reset encryption
