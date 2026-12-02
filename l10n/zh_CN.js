@@ -35,6 +35,7 @@ OC.L10N.register(
     "File" : "文件",
     "End-to-end encrypted link shares" : "端到端加密的链接分享",
     "Link share" : "链接分享",
+    "Email share" : "电子邮件共享",
     "Email address" : "电子邮箱地址",
     "Permissions" : "权限",
     "Upload only" : "仅上传",

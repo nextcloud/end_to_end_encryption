@@ -38,6 +38,7 @@ OC.L10N.register(
     "File drop" : "Место за упуштање фајлова",
     "Folder" : "Фасцикла",
     "File" : "Фајл",
+    "Email share" : "Дељење е-поштом",
     "Email address" : "Адреса е-поште",
     "Permissions" : "Дозволе",
     "Upload only" : "Само отпремање",

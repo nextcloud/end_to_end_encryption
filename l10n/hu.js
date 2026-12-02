@@ -39,6 +39,7 @@ OC.L10N.register(
     "File" : "Fájl",
     "End-to-end encrypted link shares" : "Végpontok közti titkosítással rendelkező megosztási hivatkozások",
     "Link share" : "Megosztási hivatkozás",
+    "Email share" : "E-mailes megosztás",
     "Email address" : "E-mail-cím",
     "Permissions" : "Jogosultságok",
     "Upload only" : "Csak feltöltés",
