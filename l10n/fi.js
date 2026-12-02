@@ -30,6 +30,7 @@ OC.L10N.register(
     "File drop" : "Tiedoston pudotus",
     "Folder" : "Kansio",
     "File" : "Tiedosto",
+    "Email share" : "Sähköpostijako",
     "Email address" : "Sähköpostiosoite",
     "Permissions" : "Oikeudet",
     "View only" : "Vain katselu",

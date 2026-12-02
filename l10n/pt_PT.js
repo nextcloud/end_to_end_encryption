@@ -57,6 +57,7 @@ OC.L10N.register(
     "File" : "Ficheiro",
     "End-to-end encrypted link shares" : "Compartilhamentos por link criptografados de ponta-a-ponta",
     "Link share" : "Compartilhamento por link",
+    "Email share" : "Partilha por e-mail",
     "Email address" : "Endereço de E-mail",
     "Permissions" : "Permissões",
     "Upload only" : "Somente upload",

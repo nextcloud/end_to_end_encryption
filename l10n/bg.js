@@ -34,6 +34,7 @@ OC.L10N.register(
     "File drop" : "Пускане/Преместване/ на файл",
     "Folder" : "Папка",
     "File" : "Файл",
+    "Email share" : "Споделяне по имейл",
     "Email address" : "Имейл адрес",
     "Permissions" : "Права",
     "View only" : "Само изглед",

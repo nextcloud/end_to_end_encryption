@@ -37,6 +37,7 @@ OC.L10N.register(
     "File drop" : "إسقاط الملف",
     "Folder" : "مجلد",
     "File" : "File",
+    "Email share" : "مشاركة عبر البريد الإلكتروني",
     "Email address" : "عنوان البريد الإلكتروني",
     "Permissions" : "الصلاحيّات",
     "Upload only" : "رفع فقط",

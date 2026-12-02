@@ -29,6 +29,7 @@ OC.L10N.register(
     "File drop" : "Entrega de archivos",
     "Folder" : "Carpeta",
     "File" : "Archivo",
+    "Email share" : "Compartir por correo electrónico",
     "Email address" : "Dirección de correo electrónico",
     "Permissions" : "Permisos",
     "Upload only" : "Sólo carga",

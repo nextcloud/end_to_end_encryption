@@ -42,6 +42,7 @@ OC.L10N.register(
     "File drop" : "Deposita file",
     "Folder" : "Cartella",
     "File" : "File",
+    "Email share" : "Condivisione via email",
     "Email address" : "Indirizzo email",
     "Permissions" : "Permessi",
     "Upload only" : "Solo caricamento",

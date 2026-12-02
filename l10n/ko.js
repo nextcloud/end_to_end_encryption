@@ -37,6 +37,7 @@ OC.L10N.register(
     "File drop" : "파일 업로드 전용",
     "Folder" : "폴더",
     "File" : "파일",
+    "Email share" : "이메일 공유",
     "Email address" : "이메일 주소",
     "Permissions" : "권한",
     "Upload only" : "업로드만",

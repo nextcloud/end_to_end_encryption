@@ -14,6 +14,7 @@ OC.L10N.register(
     "Unknown" : "Nezināms",
     "Folder" : "Mape",
     "File" : "Datne",
+    "Email share" : "E-pasta koplietojums",
     "Email address" : "E-pasta adrese",
     "Permissions" : "Atļaujas",
     "View only" : "Tikai skatīt",

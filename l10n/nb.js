@@ -38,6 +38,7 @@ OC.L10N.register(
     "File" : "Fil",
     "End-to-end encrypted link shares" : "Ende-til-ende-kryptert linkdeling",
     "Link share" : "Linkdeling",
+    "Email share" : "E-postdeling",
     "Email address" : "E-post adresse",
     "Permissions" : "Rettigheter",
     "Upload only" : "Kun opplasting",

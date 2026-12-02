@@ -64,6 +64,7 @@ OC.L10N.register(
     "File" : "Файл",
     "End-to-end encrypted link shares" : "Наскрізно зашифровані спільні посилання",
     "Link share" : "Спільне посилання",
+    "Email share" : "Доступ через електронну пошту",
     "End-to-end encrypted link share" : "Наскрізно зашифроване спільне посилання",
     "Email address" : "Адреса ел.пошти",
     "Permissions" : "Дозволи ",

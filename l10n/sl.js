@@ -30,6 +30,7 @@ OC.L10N.register(
     "File drop" : "Poteg datotek v mapo",
     "Folder" : "Mapa",
     "File" : "Datoteka",
+    "Email share" : "Souporaba prek elektronske pošte",
     "Email address" : "Elektronski naslov",
     "Permissions" : "Dovoljenja",
     "Upload only" : "Le pošiljanje",
