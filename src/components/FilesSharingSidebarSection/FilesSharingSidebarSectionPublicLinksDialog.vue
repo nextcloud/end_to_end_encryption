@@ -178,7 +178,7 @@ async function createShare() {
 		<template v-if="shareUrl">
 			<NcFormBox :class="$style.publicLinksDialog__formBox">
 				<NcFormBoxCopyButton
-					:label="t('end_to_end_encryption', 'Share url')"
+					:label="t('end_to_end_encryption', 'Share URL')"
 					:value="shareUrl" />
 				<NcFormBoxCopyButton
 					v-if="sharedMnemonic"
