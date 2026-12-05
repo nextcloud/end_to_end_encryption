@@ -11,8 +11,12 @@ namespace OCA\EndToEndEncryption\Tests\Unit\Db;
 use OCA\EndToEndEncryption\Db\Lock;
 use OCA\EndToEndEncryption\Db\LockMapper;
 use OCP\AppFramework\Db\DoesNotExistException;
+use OCP\IDBConnection;
+use OCP\Server;
+use PHPUnit\Framework\Attributes\Group;
 use Test\TestCase;
 
+#[Group('DB')]
 class LockMapperTest extends TestCase {
 
 	private ?\OCA\EndToEndEncryption\Db\LockMapper $lockMapper = null;
@@ -20,16 +24,15 @@ class LockMapperTest extends TestCase {
 	protected function setUp(): void {
 		parent::setUp();
 
+		$db = Server::get(IDBConnection::class);
+
 		// make sure that DB is empty
-		$qb = self::$realDatabase->getQueryBuilder();
+		$qb = $db->getQueryBuilder();
 		$qb->delete('e2e_encryption_lock')->executeStatement();
 
-		$this->lockMapper = new LockMapper(self::$realDatabase);
+		$this->lockMapper = new LockMapper($db);
 	}
 
-	/**
-	 * @Db
-	 */
 	public function testGetByFileId(): void {
 		$lock1 = new Lock();
 		$lock1->setId(1);
@@ -99,16 +102,10 @@ class LockMapperTest extends TestCase {
 		$this->assertEquals($lock2->getToken(), $lockSet3[0]->getToken());
 	}
 
-	/**
-	 * @Db
-	 */
 	public function testGetTableName(): void {
 		$this->assertEquals('e2e_encryption_lock', $this->lockMapper->getTableName());
 	}
 
-	/**
-	 * @Db
-	 */
 	public function testInsertUpdateDelete(): void {
 		$lock1 = new Lock();
 		$lock1->setId(1);
