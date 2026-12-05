@@ -354,7 +354,7 @@ class MetaDataController extends OCSController {
 			throw new OCSForbiddenException($this->l10n->t('You are not allowed to create the lock'));
 		}
 
-		if ($shareRoot->getId() !== $fileId && ($shareRoot instanceof Folder && $shareRoot->getFirstNodeById($fileId) === null)) {
+		if ($shareRoot->getId() !== $fileId && $shareRoot->getFirstNodeById($fileId) === null) {
 			$this->logger->error('Cannot create filedrop lock on node outside of share {share}', ['share' => $shareToken, 'fileId' => $fileId]);
 			throw new OCSForbiddenException($this->l10n->t('You are not allowed to create the lock'));
 		}
