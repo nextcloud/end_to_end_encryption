@@ -119,7 +119,6 @@ OC.L10N.register(
     "Leave empty to share without password." : "Lämna tomt för att dela utan lösenord.",
     "Password" : "Lösenord",
     "Note to recipient" : "Anteckning till mottagaren",
-    "Share url" : "Delningsadress",
     "The share link was sent to {email}." : "Delningslänken skickades till {email}.",
     "Please share the secret mnemonic with the recipient using a secure second channel." : "Dela den hemliga minnesfrasen med mottagaren via en säker separat kanal.",
     "Create email share" : "Skapa e-postdelning",

@@ -119,7 +119,6 @@ OC.L10N.register(
     "Leave empty to share without password." : "Leer lassen, um den Link ohne Passwort freizugeben.",
     "Password" : "Passwort",
     "Note to recipient" : "Notiz an Empfänger",
-    "Share url" : "Freigabe-URL",
     "The share link was sent to {email}." : "Freigabe-Link wurde an {email} gesendet.",
     "Please share the secret mnemonic with the recipient using a secure second channel." : "Bitte die geheime Gedächtnisstütze über einen sicheren zweiten Kanal mit dem Empfänger teilen.",
     "Create email share" : "E-Mail-Freigabe erstellen",

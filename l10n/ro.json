@@ -84,7 +84,6 @@
     "Leave empty to share without password." : "Lasă gol pentru a partaja fără parolă.",
     "Password" : "Parolă",
     "Note to recipient" : "Notă către destinatar",
-    "Share url" : "URL-ul partajării",
     "The share link was sent to {email}." : "Linkul de partajare a fost trimis la {email}.",
     "Please share the secret mnemonic with the recipient using a secure second channel." : "Transmite fraza mnemonică secretă destinatarului printr-un al doilea canal sigur.",
     "Create email share" : "Creează partajarea prin e-mail",

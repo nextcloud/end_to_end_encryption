@@ -119,7 +119,6 @@ OC.L10N.register(
     "Leave empty to share without password." : "Leave empty to share without password.",
     "Password" : "Password",
     "Note to recipient" : "Note to recipient",
-    "Share url" : "Share url",
     "The share link was sent to {email}." : "The share link was sent to {email}.",
     "Please share the secret mnemonic with the recipient using a secure second channel." : "Please share the secret mnemonic with the recipient using a secure second channel.",
     "Create email share" : "Create email share",

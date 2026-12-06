@@ -111,7 +111,6 @@
     "Leave empty to share without password." : "Laisser vider pour partager sans mot de passe.",
     "Password" : "Mot de passe",
     "Note to recipient" : "Note au destinataire",
-    "Share url" : "Téléverser uniquement",
     "The share link was sent to {email}." : "Le lien de partage a été envoyé à {email}.",
     "Please share the secret mnemonic with the recipient using a secure second channel." : "La phrase de récupération est incorrecte.",
     "Create email share" : "Créer un partage par e-mail",
