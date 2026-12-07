@@ -58,6 +58,7 @@ class LockMapper extends QBMapper {
 		return $this->findEntities($qb);
 	}
 
+	#[\Override]
 	protected function mapRowToEntity(array $row): Entity {
 		unset($row['DOCTRINE_ROWNUM']); // remove doctrine/dbal helper column
 		return parent::mapRowToEntity($row);

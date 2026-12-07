@@ -119,7 +119,7 @@ OC.L10N.register(
     "Leave empty to share without password." : "留空即可在不設密碼的情況下分享。",
     "Password" : "密碼",
     "Note to recipient" : "給收件人的備註",
-    "Share url" : "分享 URL",
+    "Share URL" : "分享 URL",
     "The share link was sent to {email}." : "分享連結已傳送至 {email}。",
     "Please share the secret mnemonic with the recipient using a secure second channel." : "請透過另一個安全的通道，將秘密助記詞分享給收件人。",
     "Create email share" : "建立電郵分享",

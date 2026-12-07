@@ -117,7 +117,7 @@
     "Leave empty to share without password." : "Lad feltet være tomt for at dele uden adgangskode.",
     "Password" : "Adgangskode",
     "Note to recipient" : "Note til modtager",
-    "Share url" : "Delings-URL",
+    "Share URL" : "Delings-URL",
     "The share link was sent to {email}." : "Delingslinket er sendt til {email}.",
     "Please share the secret mnemonic with the recipient using a secure second channel." : "Del den hemmelige huskesætning med modtageren via en anden, sikker kanal.",
     "Create email share" : "Opret deling via e-mail",

@@ -119,7 +119,6 @@ OC.L10N.register(
     "Leave empty to share without password." : "Fág bán é chun é a roinnt gan pasfhocal.",
     "Password" : "Pasfhocal",
     "Note to recipient" : "Nóta don fhaighteoir",
-    "Share url" : "Comhroinn URL",
     "The share link was sent to {email}." : "Seoladh an nasc comhroinnte chuig {email}.",
     "Please share the secret mnemonic with the recipient using a secure second channel." : "Roinn an mnemonic rúnda leis an bhfaighteoir ag baint úsáide as dara cainéal slán, le do thoil.",
     "Create email share" : "Cruthaigh comhroinnt ríomhphoist",

@@ -119,7 +119,6 @@ OC.L10N.register(
     "Leave empty to share without password." : "Parola olmadan paylaşmak için boş bırakın.",
     "Password" : "Parola",
     "Note to recipient" : "Alıcıya not",
-    "Share url" : "Adresi paylaş",
     "The share link was sent to {email}." : "Paylaşım bağlantısı {email} alıcısına gönderildi.",
     "Please share the secret mnemonic with the recipient using a secure second channel." : "Lütfen güvenli bir ikinci kanaldan gizli anımsatıcıyı alıcıyla paylaşın.",
     "Create email share" : "Eposta ile paylaşım oluştur",

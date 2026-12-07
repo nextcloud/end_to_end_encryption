@@ -39,7 +39,7 @@ class MetaDataController extends OCSController {
 	use ThrottleRequestTrait;
 
 	public function __construct(
-		string $AppName,
+		string $appName,
 		IRequest $request,
 		private readonly ?string $userId,
 		private readonly IMetaDataStorage $metaDataStorage,
@@ -50,7 +50,7 @@ class MetaDataController extends OCSController {
 		private readonly IRootFolder $rootFolder,
 		private readonly AccessManager $accessManager,
 	) {
-		parent::__construct($AppName, $request);
+		parent::__construct($appName, $request);
 	}
 
 	/**
@@ -354,7 +354,7 @@ class MetaDataController extends OCSController {
 			throw new OCSForbiddenException($this->l10n->t('You are not allowed to create the lock'));
 		}
 
-		if ($shareRoot->getId() !== $fileId && ($shareRoot instanceof Folder && $shareRoot->getFirstNodeById($fileId) === null)) {
+		if ($shareRoot->getId() !== $fileId && $shareRoot->getFirstNodeById($fileId) === null) {
 			$this->logger->error('Cannot create filedrop lock on node outside of share {share}', ['share' => $shareToken, 'fileId' => $fileId]);
 			throw new OCSForbiddenException($this->l10n->t('You are not allowed to create the lock'));
 		}

@@ -90,7 +90,6 @@
     "Leave empty to share without password." : "Jäta tühjaks, kui tahad jagada ilma salasõnata.",
     "Password" : "Salasõna",
     "Note to recipient" : "Märge saajale",
-    "Share url" : "Jagamise võrguaadress",
     "The share link was sent to {email}." : "Jagamislink saadeti e-posti aadressile {email}.",
     "Please share the secret mnemonic with the recipient using a secure second channel." : "Palun jaga saajaga krüptimise salakoodi teise ja turvalise sidekanali/sidevahendi vahendusel.",
     "Create email share" : "Lisa jagamine e-kirjaga",

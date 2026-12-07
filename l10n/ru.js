@@ -119,7 +119,7 @@ OC.L10N.register(
     "Leave empty to share without password." : "Оставьте пустым, чтобы поделиться без пароля.",
     "Password" : "Пароль",
     "Note to recipient" : "Примечание для получателя",
-    "Share url" : "Ссылка для общего доступа",
+    "Share URL" : "URL общего ресурса",
     "The share link was sent to {email}." : "Ссылка отправлена на адрес {email}.",
     "Please share the secret mnemonic with the recipient using a secure second channel." : "Передайте получателю секретную мнемоническую фразу по другому защищённому каналу.",
     "Create email share" : "Создать отправку по эл. почте",

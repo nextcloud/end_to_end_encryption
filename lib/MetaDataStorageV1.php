@@ -24,8 +24,6 @@ use OCP\User\Exceptions\UserNotFoundException;
  * @package OCA\EndToEndEncryption
  */
 class MetaDataStorageV1 implements IMetaDataStorageV1 {
-	private readonly IAppData $appData;
-	private readonly IRootFolder $rootFolder;
 	private string $metaDataRoot = '/meta-data';
 	private string $metaDataFileName = 'meta.data';
 	private string $intermediateMetaDataFileName = 'intermediate.meta.data';
@@ -33,12 +31,10 @@ class MetaDataStorageV1 implements IMetaDataStorageV1 {
 	private string $intermediateMetaDataCounterFileName = 'intermediate.meta.data.counter';
 
 	public function __construct(
-		IAppData $appData,
-		IRootFolder $rootFolder,
+		private readonly IAppData $appData,
+		private readonly IRootFolder $rootFolder,
 		private readonly AuditLogger $auditLogger,
 	) {
-		$this->appData = $appData;
-		$this->rootFolder = $rootFolder;
 	}
 
 	/**

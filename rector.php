@@ -15,6 +15,9 @@ return RectorConfig::configure()
 		__DIR__ . '/lib',
 		__DIR__ . '/tests',
 	])
+	->withAutoloadPaths([
+		__DIR__ . '/vendor-bin/nextcloud-ocp/vendor/nextcloud/ocp',
+	])
 	->withSkip([
 		__DIR__ . '/tests/stubs',
 	])

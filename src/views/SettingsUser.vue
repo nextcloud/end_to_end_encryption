@@ -4,28 +4,37 @@
   -->
 
 <script setup lang="ts">
+import { mdiRefresh } from '@mdi/js'
 import axios from '@nextcloud/axios'
 import { getCapabilities } from '@nextcloud/capabilities'
 import { DialogBuilder, showError, showSuccess } from '@nextcloud/dialogs'
 import { loadState } from '@nextcloud/initial-state'
 import { t } from '@nextcloud/l10n'
 import { generateUrl } from '@nextcloud/router'
-import { computed, ref } from 'vue'
+import { computed, nextTick, ref, useTemplateRef } from 'vue'
 import NcButton from '@nextcloud/vue/components/NcButton'
 import NcCheckboxRadioSwitch from '@nextcloud/vue/components/NcCheckboxRadioSwitch'
+import NcDialog from '@nextcloud/vue/components/NcDialog'
+import NcFormBox from '@nextcloud/vue/components/NcFormBox'
+import NcFormBoxButton from '@nextcloud/vue/components/NcFormBoxButton'
+import NcFormBoxSwitch from '@nextcloud/vue/components/NcFormBoxSwitch'
+import NcIconSvgWrapper from '@nextcloud/vue/components/NcIconSvgWrapper'
 import NcNoteCard from '@nextcloud/vue/components/NcNoteCard'
 import NcSettingsSection from '@nextcloud/vue/components/NcSettingsSection'
-import IconClose from 'vue-material-design-icons/Close.vue'
 import { deletePrivateKey, deletePublicKey, removeEncryptedFolders } from '../services/api.ts'
 import logger from '../services/logger.ts'
 
 const supportsE2EEInBrowser = typeof window.crypto !== 'undefined' && typeof window.crypto.subtle !== 'undefined'
 const hasKey = ref(loadState('end_to_end_encryption', 'hasKey'))
 const shouldDisplayWarning = ref(false)
+const shouldDisplayBrowserE2eeWarning = ref(false)
 const deleteEncryptedFiles = ref(false)
-const shouldDisplayE2EEInBrowserWarning = ref(false)
 const userConfig = ref(loadState('end_to_end_encryption', 'userConfig', { e2eeInBrowserEnabled: false, debug_tools_enabled: false }))
+// Ahead of userConfig while the warning is open or a save is pending, so the switch never shows a state it is not in
+const browserE2eeEnabled = ref(userConfig.value.e2eeInBrowserEnabled)
+const browserE2eeSwitch = useTemplateRef('browserE2eeSwitch')
 const debugToolsAllowed = loadState('end_to_end_encryption', 'debugToolsAllowed', false)
+const debugToolsDescription = t('end_to_end_encryption', 'Adds a "Debug encryption" action to encrypted folders, which shows their metadata. Requires end-to-end encryption in the browser.')
 
 const confirmationDialog = new DialogBuilder()
 	.setName(t('end_to_end_encryption', 'Confirm resetting keys'))
@@ -33,10 +42,7 @@ const confirmationDialog = new DialogBuilder()
 	.addButton({
 		label: t('end_to_end_encryption', 'Cancel'),
 		variant: 'tertiary',
-		callback: () => {
-			deleteEncryptedFiles.value = false
-			shouldDisplayWarning.value = false
-		},
+		callback: cancelReset,
 	})
 	.addButton({
 		label: t('end_to_end_encryption', 'Reset keys'),
@@ -71,10 +77,11 @@ async function showDialog() {
 }
 
 /**
- * Starts the reset process by displaying a warning
+ * Close the reset warning without resetting
  */
-function startResetProcess() {
-	shouldDisplayWarning.value = true
+function cancelReset() {
+	deleteEncryptedFiles.value = false
+	shouldDisplayWarning.value = false
 }
 
 /**
@@ -87,6 +94,10 @@ async function resetEncryption() {
 		await removeEncryptedFolders()
 
 		showSuccess(t('end_to_end_encryption', 'End-to-end encryption keys reset'))
+		hasKey.value = false
+		// The reset row is disabled now, so focus would otherwise drop to the page
+		await nextTick()
+		browserE2eeSwitch.value?.$el.querySelector('input')?.focus()
 	} catch (e) {
 		handleResponse({
 			errorMessage: t(
@@ -97,7 +108,6 @@ async function resetEncryption() {
 		})
 	} finally {
 		shouldDisplayWarning.value = false
-		hasKey.value = false
 	}
 }
 
@@ -132,6 +142,52 @@ async function setConfig(key: string, value: string | boolean) {
 }
 
 /**
+ * Ask for confirmation before enabling end-to-end encryption in the browser
+ *
+ * @param enabled - The new state of the switch
+ */
+function onBrowserE2eeToggle(enabled: boolean) {
+	if (enabled) {
+		browserE2eeEnabled.value = true
+		shouldDisplayBrowserE2eeWarning.value = true
+	} else {
+		setBrowserE2eeEnabled(false)
+	}
+}
+
+/**
+ * Close the browser warning without enabling
+ */
+function cancelBrowserE2ee() {
+	shouldDisplayBrowserE2eeWarning.value = false
+	browserE2eeEnabled.value = false
+}
+
+/**
+ * Enable end-to-end encryption in the browser after the warning was confirmed
+ */
+async function confirmBrowserE2ee() {
+	shouldDisplayBrowserE2eeWarning.value = false
+	await setBrowserE2eeEnabled(true)
+}
+
+/**
+ * Enable or disable end-to-end encryption in the browser
+ *
+ * @param enabled - Whether end-to-end encryption in the browser is enabled
+ */
+async function setBrowserE2eeEnabled(enabled: boolean) {
+	browserE2eeEnabled.value = enabled
+	try {
+		await setConfig('e2eeInBrowserEnabled', enabled)
+	} catch (error) {
+		browserE2eeEnabled.value = !enabled
+		logger.error('Could not save the end-to-end encryption in the browser setting', { error })
+		showError(t('end_to_end_encryption', 'Could not save the end-to-end encryption in the browser setting'))
+	}
+}
+
+/**
  * Enable or disable the debugging tools
  *
  * @param enabled - Whether the debugging tools are enabled
@@ -147,137 +203,90 @@ async function setDebugToolsEnabled(enabled: boolean) {
 </script>
 
 <template>
-	<NcSettingsSection
-		:name="t('end_to_end_encryption', 'End-to-end encryption')"
-		:description="settingsSectionDescription">
-		<NcNoteCard
-			v-if="!supportsE2EEInBrowser"
-			type="warning"
-			:heading="t('end_to_end_encryption', 'End to end encryption not available')"
-			:text="t('end_to_end_encryption', 'Either your browser does not support end-to-end encryption or you are using an insecure connection (HTTP). Please use a modern browser and ensure you are using HTTPS.')" />
+	<!-- Server settings column, so the section lines up with the others on the security page -->
+	<div class="settings-column">
+		<NcSettingsSection
+			:name="t('end_to_end_encryption', 'End-to-end encryption')"
+			:description="settingsSectionDescription">
+			<NcNoteCard
+				v-if="!supportsE2EEInBrowser"
+				type="warning"
+				:heading="t('end_to_end_encryption', 'End to end encryption not available')"
+				:text="t('end_to_end_encryption', 'Either your browser does not support end-to-end encryption or you are using an insecure connection (HTTP). Please use a modern browser and ensure you are using HTTPS.')" />
 
-		<NcButton
-			v-if="!shouldDisplayE2EEInBrowserWarning && userConfig['e2eeInBrowserEnabled'] === false"
-			class="margin-bottom"
-			:disabled="!supportsE2EEInBrowser"
-			variant="secondary"
-			@click="shouldDisplayE2EEInBrowserWarning = true">
-			{{ t('end_to_end_encryption', 'Enable E2EE navigation in browser') }}
-		</NcButton>
-		<NcNoteCard
-			v-else
-			class="notecard"
-			type="warning"
-			showAlert
-			:heading="t('end_to_end_encryption', 'Enabling E2EE in the browser can weaken security')">
-			<NcButton
-				v-if="userConfig['e2eeInBrowserEnabled'] === false"
-				class="close-button"
-				:aria-label="t('end_to_end_encryption', 'Close')"
-				variant="tertiary-no-background"
-				@click="shouldDisplayE2EEInBrowserWarning = false">
-				<template #icon>
-					<IconClose :size="20" />
+			<NcFormBox>
+				<NcFormBoxSwitch
+					ref="browserE2eeSwitch"
+					:modelValue="browserE2eeEnabled"
+					:label="t('end_to_end_encryption', 'End-to-end encryption in the browser')"
+					:description="t('end_to_end_encryption', 'Warning: Only enable this option if you trust the server')"
+					:disabled="!supportsE2EEInBrowser"
+					@update:modelValue="onBrowserE2eeToggle" />
+				<NcFormBoxSwitch
+					v-if="debugToolsAllowed"
+					:modelValue="userConfig.debug_tools_enabled"
+					:label="t('end_to_end_encryption', 'Enable debugging tools for encrypted folders')"
+					:description="debugToolsDescription"
+					@update:modelValue="setDebugToolsEnabled" />
+				<NcFormBoxButton
+					:label="t('end_to_end_encryption', 'Reset end-to-end encryption')"
+					:variant="hasKey ? 'error' : undefined"
+					:disabled="!hasKey"
+					@click="shouldDisplayWarning = true">
+					<template #icon>
+						<NcIconSvgWrapper :path="mdiRefresh" />
+					</template>
+				</NcFormBoxButton>
+			</NcFormBox>
+
+			<NcDialog
+				v-if="shouldDisplayBrowserE2eeWarning"
+				:name="t('end_to_end_encryption', 'Enabling E2EE in the browser can weaken security')"
+				@update:open="cancelBrowserE2ee">
+				<p>{{ t('end_to_end_encryption', 'The server could serve malicious source code to extract the secret that protects your files.') }}</p>
+
+				<template #actions>
+					<NcButton variant="tertiary" @click="cancelBrowserE2ee">
+						{{ t('end_to_end_encryption', 'Cancel') }}
+					</NcButton>
+					<NcButton variant="primary" @click="confirmBrowserE2ee">
+						{{ t('end_to_end_encryption', 'Enable') }}
+					</NcButton>
 				</template>
-			</NcButton>
+			</NcDialog>
 
-			{{ t('end_to_end_encryption', 'The server could serve malicious source code to extract the secret that protects your files.') }}
+			<NcDialog
+				v-if="shouldDisplayWarning"
+				:name="t('end_to_end_encryption', 'Please read carefully before resetting your end-to-end encryption keys')"
+				@update:open="cancelReset">
+				<ul>
+					<li>{{ t('end_to_end_encryption', 'Once your end-to-end encryption keys are reset, all files stored in your encrypted folder will be inaccessible.') }}</li>
+					<li>{{ t('end_to_end_encryption', 'You should only reset your end-to-end encryption keys if you lost your secure key words (mnemonic).') }}</li>
+					<li>{{ t('end_to_end_encryption', 'Check on all connected devices if you can retrieve your mnemonic.') }}</li>
+					<li>{{ t('end_to_end_encryption', 'Any still connected device might cause problems after deleting the keys, so it is better to disconnect and reconnect the devices again.') }}</li>
+				</ul>
 
-			<NcCheckboxRadioSwitch
-				data-cy-e2ee-settings-setting="e2ee_in_browser_enabled"
-				:disabled="!supportsE2EEInBrowser"
-				:modelValue="userConfig.e2eeInBrowserEnabled"
-				class="margin-bottom"
-				type="switch"
-				@update:modelValue="value => setConfig('e2eeInBrowserEnabled', value)">
-				{{ t('end_to_end_encryption', 'Enable E2EE navigation in browser') }}
-			</NcCheckboxRadioSwitch>
-		</NcNoteCard>
+				<NcCheckboxRadioSwitch v-model="deleteEncryptedFiles" type="switch">
+					{{ t('end_to_end_encryption', 'Delete existing encrypted files') }}
+				</NcCheckboxRadioSwitch>
 
-		<NcCheckboxRadioSwitch
-			v-if="debugToolsAllowed"
-			class="margin-bottom"
-			:modelValue="userConfig.debug_tools_enabled"
-			type="switch"
-			@update:modelValue="setDebugToolsEnabled">
-			{{ t('end_to_end_encryption', 'Enable debugging tools for encrypted folders') }}
-			<template #description>
-				{{ t('end_to_end_encryption', 'Adds a "Debug encryption" action to encrypted folders, which shows their metadata. Requires the E2EE navigation in the browser.') }}
-			</template>
-		</NcCheckboxRadioSwitch>
-
-		<NcButton
-			v-if="!shouldDisplayWarning"
-			:disabled="!hasKey"
-			:variant="(hasKey && !shouldDisplayWarning) ? 'error' : 'secondary'"
-			@click="startResetProcess()">
-			{{ t('end_to_end_encryption', 'Reset end-to-end encryption') }}
-		</NcButton>
-		<NcNoteCard
-			v-else
-			class="notecard"
-			type="warning"
-			showAlert
-			:heading="t('end_to_end_encryption', 'Please read carefully before resetting your end-to-end encryption keys')">
-			<NcButton
-				class="close-button"
-				:aria-label="t('end_to_end_encryption', 'Close')"
-				variant="tertiary-no-background"
-				@click="shouldDisplayWarning = false">
-				<template #icon>
-					<IconClose :size="20" />
+				<template #actions>
+					<NcButton variant="tertiary" @click="cancelReset">
+						{{ t('end_to_end_encryption', 'Cancel') }}
+					</NcButton>
+					<NcButton variant="error" @click="showDialog">
+						{{ t('end_to_end_encryption', 'Confirm and reset end-to-end encryption') }}
+					</NcButton>
 				</template>
-			</NcButton>
-
-			<ul>
-				<li>{{ t('end_to_end_encryption', 'Once your end-to-end encryption keys are reset, all files stored in your encrypted folder will be inaccessible.') }}</li>
-				<li>{{ t('end_to_end_encryption', 'You should only reset your end-to-end encryption keys if you lost your secure key words (mnemonic).') }}</li>
-				<li>{{ t('end_to_end_encryption', 'Check on all connected devices if you can retrieve your mnemonic.') }}</li>
-				<li>{{ t('end_to_end_encryption', 'Any still connected device might cause problems after deleting the keys, so it is better to disconnect and reconnect the devices again.') }}</li>
-			</ul>
-
-			<NcCheckboxRadioSwitch v-model="deleteEncryptedFiles" type="switch" class="margin-bottom">
-				{{ t('end_to_end_encryption', 'Delete existing encrypted files') }}
-			</NcCheckboxRadioSwitch>
-
-			<NcButton variant="error" @click="showDialog">
-				{{ t('end_to_end_encryption', "Confirm and reset end-to-end encryption") }}
-			</NcButton>
-		</NcNoteCard>
-	</NcSettingsSection>
+			</NcDialog>
+		</NcSettingsSection>
+	</div>
 </template>
 
 <style lang="scss" scoped>
-.notecard {
-	position: relative;
-
-	.close-button {
-		position: absolute;
-		top: 0;
-		inset-inline-end: 0;
-	}
-}
-
 li {
 	list-style-type: initial;
 	margin-inline-start: 1rem;
 	padding: 0.25rem 0;
-}
-
-.margin-bottom {
-	margin-bottom: 0.75rem;
-}
-
-.modal-container {
-	padding: 16px;
-	button {
-		margin-top: 16px;
-		margin-inline-start: 8px;
-	}
-}
-
-.button-row {
-	display: flex;
-	justify-content: end;
 }
 </style>
