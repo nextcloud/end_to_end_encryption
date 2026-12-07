@@ -12,7 +12,6 @@ use OCA\EndToEndEncryption\AppInfo\ConfigLexicon;
 use OCA\EndToEndEncryption\Config;
 use OCP\Config\IUserConfig;
 use OCP\IAppConfig;
-use OCP\IConfig;
 use OCP\IGroupManager;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
@@ -29,7 +28,6 @@ class ConfigTest extends TestCase {
 		$this->appConfig = $this->createMock(IAppConfig::class);
 		$this->userConfig = $this->createMock(IUserConfig::class);
 		$this->config = new Config(
-			$this->createStub(IConfig::class),
 			$this->createStub(IGroupManager::class),
 			$this->appConfig,
 			$this->userConfig,

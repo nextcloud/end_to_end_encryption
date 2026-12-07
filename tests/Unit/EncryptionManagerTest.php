@@ -154,7 +154,7 @@ class EncryptionManagerTest extends TestCase {
 	public function testRemoveEncryptedFolders(): void {
 		$expr = $this->createStub(IExpressionBuilder::class);
 		$result = $this->createStub(IResult::class);
-		$result->method('fetch')->willReturnOnConsecutiveCalls(['fileid' => 1], ['fileid' => 2], false);
+		$result->method('fetchAssociative')->willReturnOnConsecutiveCalls(['fileid' => 1], ['fileid' => 2], false);
 		$qb = $this->createStub(IQueryBuilder::class);
 		$qb->method('select')->willReturnSelf();
 		$qb->method('from')->willReturnSelf();

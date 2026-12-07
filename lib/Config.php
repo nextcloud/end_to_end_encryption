@@ -27,7 +27,7 @@ class Config {
 	 * @return string[]
 	 */
 	public function getAllowedGroupIds(): array {
-		$groups = $this->appConfig->getValue('end_to_end_encryption', 'allowed_groups', '[]');
+		$groups = $this->appConfig->getValueString('end_to_end_encryption', 'allowed_groups', '[]');
 		$groups = json_decode($groups, true);
 		return \is_array($groups) ? $groups : [];
 	}
