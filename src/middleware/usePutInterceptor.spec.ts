@@ -3,6 +3,9 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
+import type * as Auth from '@nextcloud/auth'
+import type * as SharingPublic from '@nextcloud/sharing/public'
+
 import { X509Certificate } from '@peculiar/x509'
 import { beforeEach, describe, expect, test, vi } from 'vitest'
 import {
@@ -18,8 +21,12 @@ import { decryptPrivateKey } from '../services/privateKeyUtils.ts'
 import * as metadataStore from '../store/metadata.ts'
 import { usePutInterceptor } from './usePutInterceptor.ts'
 
-vi.mock('@nextcloud/auth', () => ({ getCurrentUser: () => ({ uid: 'admin' }) }))
-vi.mock('@nextcloud/sharing/public', () => ({
+vi.mock('@nextcloud/auth', async (importOriginal) => ({
+	...await importOriginal<typeof Auth>(),
+	getCurrentUser: () => ({ uid: 'admin' }),
+}))
+vi.mock('@nextcloud/sharing/public', async (importOriginal) => ({
+	...await importOriginal<typeof SharingPublic>(),
 	isPublicShare: () => false,
 	getSharingToken: () => null,
 }))

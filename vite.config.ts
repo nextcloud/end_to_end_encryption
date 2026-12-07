@@ -4,35 +4,34 @@
  */
 
 import { createAppConfig } from '@nextcloud/vite-config'
-import { join } from 'path'
+import { join } from 'node:path'
 import { viteStaticCopy } from 'vite-plugin-static-copy'
 
-// replaced by vite
-declare const __dirname: string
-
 export default createAppConfig({
-	files: join(__dirname, 'src', 'main-files.ts'),
-	filedrop: join(__dirname, 'src', 'main-filedrop.js'),
-	'settings-admin': join(__dirname, 'src', 'settings-admin.js'),
-	'settings-personal': join(__dirname, 'src', 'settings-user.js'),
+	files: join(import.meta.dirname, 'src', 'main-files.ts'),
+	filedrop: join(import.meta.dirname, 'src', 'main-filedrop.ts'),
+	'settings-admin': join(import.meta.dirname, 'src', 'settings-admin.ts'),
+	'settings-personal': join(import.meta.dirname, 'src', 'settings-user.ts'),
 }, {
 	extractLicenseInformation: {
 		includeSourceMaps: true,
+	},
+	// The files entry is loaded on every Files page, so only code needed by all entries
+	// goes into one shared chunk, everything else is split by the entries using it.
+	codeSplitting: {
+		groups: [
+			{ name: 'shared', minShareCount: 4 },
+			{ name: 'common', entriesAware: true },
+		],
 	},
 	config: {
 		plugins: [
 			viteStaticCopy({
 				targets: [{
-					src: join(__dirname, 'src', 'public-share.css'),
+					src: join(import.meta.dirname, 'src', 'public-share.css'),
 					dest: 'css',
 				}],
 			}),
 		],
-		build: {
-			rollupOptions: {
-				// TODO: Remove when merged https://github.com/nextcloud/server/pull/56941
-				preserveEntrySignatures: 'strict',
-			},
-		},
 	},
 })

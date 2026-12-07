@@ -3,6 +3,9 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
+/* eslint-disable perfectionist/sort-imports -- the polyfill must be evaluated before tsyringe (@peculiar/x509) */
+import 'core-js/proposals/reflect-metadata.js'
+
 import type { ActionContext, INode } from '@nextcloud/files'
 
 import { getFileActions, getFilesRegistry, registerFileAction } from '@nextcloud/files'
@@ -18,8 +21,6 @@ import logger from './services/logger.ts'
 import { canManageEncryptedShares } from './services/permissions.ts'
 import { setupTasksManager } from './services/TasksManager.ts'
 import { setupWebDavProxy } from './services/webDavProxy.ts'
-
-import 'core-js/proposals/reflect-metadata.js' // for @peculiar/x509
 
 const userConfig = loadState('end_to_end_encryption', 'userConfig', { e2eeInBrowserEnabled: false, debug_tools_enabled: false })
 const browserSupportsWebCrypto = typeof window.crypto !== 'undefined' && typeof window.crypto.subtle !== 'undefined'

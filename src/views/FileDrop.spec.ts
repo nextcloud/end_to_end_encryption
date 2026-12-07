@@ -3,6 +3,8 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
+import type * as InitialState from '@nextcloud/initial-state'
+import type * as SharingPublic from '@nextcloud/sharing/public'
 import type { VueWrapper } from '@vue/test-utils'
 import type { IRawMetadataFileDrop } from '../models/metadata.d.ts'
 import type * as FileDropUtils from '../services/fileDropUtils.ts'
@@ -16,16 +18,23 @@ import { finalizeFileDrop, uploadFileDrop } from '../services/fileDropUtils.ts'
 
 vi.mock('@nextcloud/dialogs', { spy: true })
 
-vi.mock('@nextcloud/initial-state', () => ({
-	loadState: (app: string, key: string, fallback?: unknown) => ({
-		fileId: '42',
-		fileName: 'Drop folder',
-		metadataVersion: 2,
-		publicKeys: {},
-	})[key] ?? fallback,
-}))
+vi.mock('@nextcloud/initial-state', async (importOriginal) => {
+	const original = await importOriginal<typeof InitialState>()
+	return {
+		...original,
+		loadState: (app: string, key: string, fallback?: unknown) => app === 'end_to_end_encryption'
+			? ({
+					fileId: '42',
+					fileName: 'Drop folder',
+					metadataVersion: 2,
+					publicKeys: {},
+				})[key] ?? fallback
+			: original.loadState(app, key, fallback),
+	}
+})
 
-vi.mock('@nextcloud/sharing/public', () => ({
+vi.mock('@nextcloud/sharing/public', async (importOriginal) => ({
+	...await importOriginal<typeof SharingPublic>(),
 	getSharingToken: () => 'share-token',
 }))
 

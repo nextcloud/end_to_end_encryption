@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
+import type * as Auth from '@nextcloud/auth'
 import type { FetchContext } from '@rxliuli/vista'
 import type { FileStat } from 'webdav'
 
@@ -11,7 +12,10 @@ import * as api from '../services/api.ts'
 import * as metadataStore from '../store/metadata.ts'
 import { useCopyInterceptor } from './useCopyInterceptor.ts'
 
-vi.mock('@nextcloud/auth', () => ({ getCurrentUser: () => ({ uid: 'admin' }) }))
+vi.mock('@nextcloud/auth', async (importOriginal) => ({
+	...await importOriginal<typeof Auth>(),
+	getCurrentUser: () => ({ uid: 'admin' }),
+}))
 vi.mock('../services/api.ts', () => ({
 	getNodeStat: vi.fn(),
 	getDirectoryContents: vi.fn(),

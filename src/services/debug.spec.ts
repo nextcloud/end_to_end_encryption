@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
+import type * as Auth from '@nextcloud/auth'
 import type { FileStat } from 'webdav'
 import type { IMetadataFile, IRawRootMetadata } from '../models/metadata.d.ts'
 import type { IInspectMetadataOptions } from './debug.ts'
@@ -19,7 +20,8 @@ import { bufferToBase64 } from './bufferUtils.ts'
 import { getMetadataVersion, inspectMetadata, loadDebugReport, redactMetadata } from './debug.ts'
 import { encryptWithRSA } from './rsaUtils.ts'
 
-vi.mock('@nextcloud/auth', () => ({
+vi.mock('@nextcloud/auth', async (importOriginal) => ({
+	...await importOriginal<typeof Auth>(),
 	getCurrentUser: () => ({ uid: 'alice' }),
 }))
 vi.mock('./api.ts', () => ({

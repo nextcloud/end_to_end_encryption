@@ -3,10 +3,15 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
+import type * as Auth from '@nextcloud/auth'
+
 import { describe, expect, test, vi } from 'vitest'
 import { queueMetadataUpdate } from './metadataQueue.ts'
 
-vi.mock('@nextcloud/auth', () => ({ getCurrentUser: () => ({ uid: 'admin' }) }))
+vi.mock('@nextcloud/auth', async (importOriginal) => ({
+	...await importOriginal<typeof Auth>(),
+	getCurrentUser: () => ({ uid: 'admin' }),
+}))
 
 describe('queueMetadataUpdate', () => {
 	test('runs operations of the same folder one after another', async () => {
