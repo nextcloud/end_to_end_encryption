@@ -29,11 +29,9 @@ class ClientHasCapabilityMiddleware extends Middleware {
 	}
 
 	/**
-	 * @param \OCP\AppFramework\Controller $controller
-	 * @param string $methodName
 	 * @throws OCSForbiddenException
 	 */
-	public function beforeController($controller, $methodName): void {
+	public function beforeController(\OCP\AppFramework\Controller $controller, string $methodName): void {
 		parent::beforeController($controller, $methodName);
 
 		$pathInfo = $this->request->getPathInfo();

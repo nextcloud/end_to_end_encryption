@@ -21,8 +21,6 @@ use Sabre\DAV\ServerPlugin;
 
 abstract class APlugin extends ServerPlugin {
 	protected ?Server $server = null;
-	protected IRootFolder $rootFolder;
-	protected IUserSession $userSession;
 
 	/**
 	 * Should plugin be applied to the current node?
@@ -34,11 +32,9 @@ abstract class APlugin extends ServerPlugin {
 	 * APlugin constructor.
 	 */
 	public function __construct(
-		IRootFolder $rootFolder,
-		IUserSession $userSession,
+		protected IRootFolder $rootFolder,
+		protected IUserSession $userSession,
 	) {
-		$this->rootFolder = $rootFolder;
-		$this->userSession = $userSession;
 	}
 
 	/**

@@ -39,7 +39,7 @@ class LockingController extends OCSController {
 	use ThrottleRequestTrait;
 
 	public function __construct(
-		string $AppName,
+		string $appName,
 		IRequest $request,
 		private IMetaDataStorage $metaDataStorage,
 		private LockManager $lockManager,
@@ -49,7 +49,7 @@ class LockingController extends OCSController {
 		private IL10N $l10n,
 		private AccessManager $accessManager,
 	) {
-		parent::__construct($AppName, $request);
+		parent::__construct($appName, $request);
 	}
 
 	/**
@@ -178,7 +178,7 @@ class LockingController extends OCSController {
 		}
 
 		$touchFoldersIds = $this->metaDataStorage->getTouchedFolders($token);
-		$folders = array_map(fn (int $id) => $userFolder->getFirstNodeById($id), $touchFoldersIds);
+		$folders = array_map($userFolder->getFirstNodeById(...), $touchFoldersIds);
 		$folders = array_filter($folders, fn (?Node $folder): bool => $folder instanceof Folder);
 		// ensure we sort to handle deepest folders first
 		usort($folders, fn (Node $a, Node $b): int
