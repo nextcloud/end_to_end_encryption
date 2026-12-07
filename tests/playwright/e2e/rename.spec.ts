@@ -62,7 +62,7 @@ test.describe('renaming within encrypted folders', () => {
 		await expect(filesApp.getFileOrFolder('nested.txt')).toBeVisible()
 	})
 
-	test('cannot rename to the name of another entry', async ({ filesApp, page }) => {
+	test('cannot rename to the name of another entry', async ({ filesApp, page, mnemonic, encryptedFolder }) => {
 		await uploadFileToEncryptedFolder(page, filesApp, 'first.txt')
 		await uploadFileToEncryptedFolder(page, filesApp, 'second.txt')
 
@@ -74,6 +74,9 @@ test.describe('renaming within encrypted folders', () => {
 
 		await dialog.buttonCancel.click()
 		await expect(dialog.dialogLocator).toBeHidden()
+
+		// nothing was renamed in the metadata either
+		await filesApp.reopenEncryptedFolder(encryptedFolder, mnemonic)
 		await expect(filesApp.getFileOrFolder('first.txt')).toBeVisible()
 		await expect(filesApp.getFileOrFolder('second.txt')).toBeVisible()
 	})
