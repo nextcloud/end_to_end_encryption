@@ -33,14 +33,14 @@ class EncryptionController extends OCSController {
 	use ThrottleRequestTrait;
 
 	public function __construct(
-		string $AppName,
+		string $appName,
 		IRequest $request,
 		private ?string $userId,
 		private IMetaDataStorage $metaDataStorage,
 		private EncryptionManager $manager,
 		private LoggerInterface $logger,
 	) {
-		parent::__construct($AppName, $request);
+		parent::__construct($appName, $request);
 	}
 
 	/**

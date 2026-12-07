@@ -39,7 +39,7 @@ class MetaDataController extends OCSController {
 	use ThrottleRequestTrait;
 
 	public function __construct(
-		string $AppName,
+		string $appName,
 		IRequest $request,
 		private readonly ?string $userId,
 		private readonly IMetaDataStorage $metaDataStorage,
@@ -50,7 +50,7 @@ class MetaDataController extends OCSController {
 		private readonly IRootFolder $rootFolder,
 		private readonly AccessManager $accessManager,
 	) {
-		parent::__construct($AppName, $request);
+		parent::__construct($appName, $request);
 	}
 
 	/**

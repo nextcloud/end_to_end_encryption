@@ -124,7 +124,7 @@ class EncryptionManager {
 
 		$fileIds = [];
 		$result = $qb->executeQuery();
-		while (($row = $result->fetch()) !== false) {
+		while (($row = $result->fetchAssociative()) !== false) {
 			$nodes = $userRoot->getById($row['fileid']);
 			try {
 				foreach ($nodes as $node) {

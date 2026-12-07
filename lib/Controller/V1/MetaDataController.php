@@ -30,7 +30,7 @@ use Psr\Log\LoggerInterface;
 
 class MetaDataController extends OCSController {
 	public function __construct(
-		string $AppName,
+		string $appName,
 		IRequest $request,
 		private readonly IMetaDataStorageV1 $metaDataStorage,
 		private readonly LockManagerV1 $lockManager,
@@ -38,7 +38,7 @@ class MetaDataController extends OCSController {
 		private readonly IL10N $l10n,
 		private readonly AccessManager $accessManager,
 	) {
-		parent::__construct($AppName, $request);
+		parent::__construct($appName, $request);
 	}
 
 	/**
