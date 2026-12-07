@@ -30,6 +30,7 @@ export default createAppConfig({
 				targets: [{
 					src: join(import.meta.dirname, 'src', 'public-share.css'),
 					dest: 'css',
+					rename: { stripBase: true },
 				}],
 			}),
 		],
