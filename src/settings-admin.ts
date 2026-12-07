@@ -3,10 +3,11 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
+/* eslint-disable perfectionist/sort-imports -- the polyfill must be evaluated before tsyringe (@peculiar/x509) */
+import 'core-js/proposals/reflect-metadata.js'
+
 import { createApp } from 'vue'
 import SettingsAdmin from './views/SettingsAdmin.vue'
-
-import 'core-js/proposals/reflect-metadata.js' // for @peculiar/x509
 
 const app = createApp(SettingsAdmin)
 app.mount('#security-admin-end-to-end')
