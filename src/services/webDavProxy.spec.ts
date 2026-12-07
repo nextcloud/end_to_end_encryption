@@ -3,15 +3,20 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
+import type * as Auth from '@nextcloud/auth'
+import type * as SharingPublic from '@nextcloud/sharing/public'
+
 import { http, HttpResponse } from 'msw'
 import { expect, vi } from 'vitest'
 import { test } from '../../__tests__/api-mock.ts'
 import { destroyWebDavProxy, setupWebDavProxy } from './webDavProxy.ts'
 
-vi.mock('@nextcloud/auth', () => ({
+vi.mock('@nextcloud/auth', async (importOriginal) => ({
+	...await importOriginal<typeof Auth>(),
 	getCurrentUser: () => ({ uid: 'admin' }),
 }))
-vi.mock('@nextcloud/sharing/public', () => ({
+vi.mock('@nextcloud/sharing/public', async (importOriginal) => ({
+	...await importOriginal<typeof SharingPublic>(),
 	isPublicShare: () => false,
 	getSharingToken: () => null,
 }))

@@ -3,6 +3,9 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
+import type * as Auth from '@nextcloud/auth'
+import type * as SharingPublic from '@nextcloud/sharing/public'
+
 import { getCurrentUser } from '@nextcloud/auth'
 import { File, Folder, Permission } from '@nextcloud/files'
 import { defaultRemoteURL } from '@nextcloud/files/dav'
@@ -10,10 +13,12 @@ import { isPublicShare } from '@nextcloud/sharing/public'
 import { beforeEach, describe, expect, test, vi } from 'vitest'
 import { canManageEncryptedShares, isDownloadable } from './permissions.ts'
 
-vi.mock('@nextcloud/auth', () => ({
-	getCurrentUser: vi.fn(),
+vi.mock('@nextcloud/auth', async (importOriginal) => ({
+	...await importOriginal<typeof Auth>(),
+	getCurrentUser: vi.fn(() => null),
 }))
-vi.mock('@nextcloud/sharing/public', () => ({
+vi.mock('@nextcloud/sharing/public', async (importOriginal) => ({
+	...await importOriginal<typeof SharingPublic>(),
 	isPublicShare: vi.fn(),
 }))
 
