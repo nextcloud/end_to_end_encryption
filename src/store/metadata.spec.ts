@@ -57,7 +57,7 @@ test.each(['2.0', '2.1'])('decrypts a %s subfolder with empty users using its ro
 
 	deleteMetadata('/encrypted/uuid-child')
 	await expect(setRawMetadata('/encrypted/uuid-child', '2', exportedChild.metadata, exportedRoot.signature))
-		.rejects.toThrow()
+		.rejects.toThrow('Metadata signature verification failed')
 })
 
 test('rejects root metadata that does not grant access to the current user', async () => {
