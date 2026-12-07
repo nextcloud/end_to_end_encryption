@@ -43,4 +43,8 @@ export class SectionFileActionsMenu {
 	public getMoveCopyEntry(): Locator {
 		return this.getMenuEntry('Move or copy')
 	}
+
+	public getRenameEntry(): Locator {
+		return this.getMenuEntry('Rename')
+	}
 }
