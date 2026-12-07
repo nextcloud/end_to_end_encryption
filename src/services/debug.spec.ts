@@ -31,7 +31,7 @@ vi.mock('../store/keys.ts', () => ({
 	getPrivateKey: vi.fn(),
 }))
 vi.mock('../store/metadata.ts', () => ({
-	getRootMetadata: vi.fn(),
+	getParentRootMetadata: vi.fn(),
 }))
 
 const file: IMetadataFile = {
@@ -148,6 +148,13 @@ describe('inspectMetadata', () => {
 
 		expect(report.checks[0]).toMatchObject({ id: 'metadata', status: 'failed' })
 		expect(report.checks[0]!.error).toBeTruthy()
+	})
+
+	test('fails for metadata with users that are not a list', async () => {
+		const report = await inspectMetadata(getRootOptions({ rawMetadata: JSON.stringify({ ...rawRoot, users: null }) }))
+
+		expect(report.isRoot).toBeUndefined()
+		expect(report.checks[0]).toEqual({ id: 'metadata', status: 'failed', error: 'Invalid metadata: users must be an array' })
 	})
 
 	test('reports legacy metadata as unsupported', async () => {
@@ -301,7 +308,7 @@ describe('loadDebugReport', () => {
 		expect(api.getRawFolderListing).toHaveBeenCalledWith('/folder')
 		expect(report.checks.every(({ status }) => status === 'passed')).toBe(true)
 		expect(report.contents.every(({ existsOnServer }) => existsOnServer)).toBe(true)
-		expect(metadataStore.getRootMetadata).not.toHaveBeenCalled()
+		expect(metadataStore.getParentRootMetadata).not.toHaveBeenCalled()
 	})
 
 	test('uses the root metadata of the parent folder for nested folders', async () => {
@@ -313,11 +320,11 @@ describe('loadDebugReport', () => {
 			} as unknown as FileStat,
 			contents: [],
 		})
-		vi.mocked(metadataStore.getRootMetadata).mockResolvedValue(rootMetadata)
+		vi.mocked(metadataStore.getParentRootMetadata).mockResolvedValue(rootMetadata)
 
 		const report = await loadDebugReport('/folder/uuid-folder')
 
-		expect(metadataStore.getRootMetadata).toHaveBeenCalledWith('/folder')
+		expect(metadataStore.getParentRootMetadata).toHaveBeenCalledWith('/folder/uuid-folder')
 		expect(report.isRoot).toBe(false)
 		expect(report.checks.every(({ status }) => status === 'passed')).toBe(true)
 	})

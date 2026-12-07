@@ -10,7 +10,7 @@ import { X509Certificate } from '@peculiar/x509'
 import { bufferToBase64 } from '../services/bufferUtils.ts'
 import { sha256Hash } from '../services/crypto.ts'
 import logger from '../services/logger.ts'
-import { decryptMetadata, decryptMetadataKey, importMetadataKey } from '../services/metadata.ts'
+import { decryptMetadata, decryptMetadataKey, importMetadataKey, isRootMetadata } from '../services/metadata.ts'
 import { encryptWithRSA, ensureKeyUsage } from '../services/rsaUtils.ts'
 import { FileDropEntry } from './FileDropEntry.ts'
 import { Metadata } from './Metadata.ts'
@@ -181,7 +181,7 @@ export class RootMetadata extends Metadata<IRawRootMetadata> {
 	}
 
 	public static async fromJson(json: IRawRootMetadata, userId: string, privateKey: CryptoKey): Promise<RootMetadata> {
-		if ('users' in json === false) {
+		if (!isRootMetadata(json)) {
 			throw new Error('Provided metadata is not root metadata')
 		}
 
