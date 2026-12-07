@@ -35,8 +35,12 @@ describe('isRootMetadata', () => {
 		expect(isRootMetadata(folderMetadata)).toBe(false)
 	})
 
-	test.each([{ users: [] }, { users: null }, { users: undefined }])('check subfolder metadata with users=$users', ({ users }) => {
+	test.each([{ users: [] }, { users: undefined }])('check subfolder metadata with users=$users', ({ users }) => {
 		expect(isRootMetadata({ ...folderMetadata, users })).toBe(false)
+	})
+
+	test.each([{ users: null }, { users: {} }, { users: 'admin' }])('rejects metadata with users=$users', ({ users }) => {
+		expect(() => isRootMetadata({ ...folderMetadata, users })).toThrow('Invalid metadata: users must be an array')
 	})
 })
 

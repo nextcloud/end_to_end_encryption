@@ -41,6 +41,20 @@ describe('Export metadata', () => {
 	})
 })
 
+describe('Import metadata', () => {
+	test('rejects metadata with an empty users list', async () => {
+		const cert = Alice.certificate
+		const privateKey = await getPrivateKey(Alice.privateKey)
+		cert.privateKey = privateKey
+		const metadata = await RootMetadata.createNew()
+		await metadata.addUser(Alice.userId, cert)
+		const exported = await metadata.export(cert)
+
+		await expect(RootMetadata.fromJson({ ...exported.metadata, users: [] }, Alice.userId, privateKey))
+			.rejects.toThrow('Provided metadata is not root metadata')
+	})
+})
+
 describe('Rolling back root metadata', () => {
 	/**
 	 * The users are held next to the metadata itself, so a rollback has to cover

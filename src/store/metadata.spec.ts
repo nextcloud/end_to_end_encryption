@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-import { beforeEach, expect, test, vi } from 'vitest'
+import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import * as Alice from '../../__tests__/fixtures/Alice.spec.ts'
 import { Metadata } from '../models/Metadata.ts'
 import { RootMetadata } from '../models/RootMetadata.ts'
@@ -31,6 +31,12 @@ class EmptyUsersMetadata extends Metadata {
 	}
 }
 
+const certificatePrivateKey = Alice.certificate.privateKey
+
+afterEach(() => {
+	Alice.certificate.privateKey = certificatePrivateKey
+})
+
 beforeEach(async () => {
 	deleteMetadata('/encrypted')
 	const privateKey = await crypto.subtle.importKey('jwk', Alice.privateKey, { name: 'RSA-OAEP', hash: 'SHA-256' }, true, ['decrypt'])
@@ -57,7 +63,7 @@ test.each(['2.0', '2.1'])('decrypts a %s subfolder with empty users using its ro
 
 	deleteMetadata('/encrypted/uuid-child')
 	await expect(setRawMetadata('/encrypted/uuid-child', '2', exportedChild.metadata, exportedRoot.signature))
-		.rejects.toThrow('Metadata signature verification failed')
+		.rejects.toThrow('Message digest doesn\'t match')
 })
 
 test('rejects root metadata that does not grant access to the current user', async () => {

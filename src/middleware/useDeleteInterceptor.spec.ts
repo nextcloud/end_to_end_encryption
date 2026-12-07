@@ -76,6 +76,20 @@ describe('pass through', () => {
 		await expect(runDelete(`${ROOT}/${FILE_UUID}`)).rejects.toThrow('Signature verification failed')
 		expect(api.lockFolder).not.toHaveBeenCalled()
 	})
+
+	test('does not pass through an e2ee root folder whose metadata has no users', async () => {
+		vi.mocked(api.getMetadataByPath).mockImplementation(async (path: string) => {
+			if (path.endsWith('/New folder')) {
+				return { fileId: '89', metadata: JSON.stringify({ ...rootFolderMetadata, users: [] }), signature: 'signature' }
+			}
+			throw new api.NoMetadataError(`No metadata found for path ${path}`)
+		})
+
+		const deletion = runDelete(ROOT)
+		await expect(deletion).rejects.toThrow('its parent folder is not end-to-end encrypted')
+		await expect(deletion).rejects.not.toBeInstanceOf(api.NoMetadataError)
+		expect(api.lockFolder).not.toHaveBeenCalled()
+	})
 })
 
 describe('deleting a file', () => {

@@ -15,16 +15,21 @@ import { validateCMSSignature } from './crypto.ts'
 import { ensureKeyUsage } from './rsaUtils.ts'
 
 /**
- * Check if a given JSON object is a raw root metadata
+ * Check if a given JSON object is a raw root metadata.
+ * An empty users list is treated as subfolder metadata, as some clients write one for subfolders.
  *
  * @param json - The JSON representation of a raw metadata
+ * @throws {Error} If the users list is present but not an array
  */
 export function isRootMetadata(json: unknown): json is IRawRootMetadata {
-	return typeof json === 'object'
-		&& json !== null
-		&& 'users' in json
-		&& Array.isArray(json.users)
-		&& json.users.length > 0
+	if (typeof json !== 'object' || json === null || !('users' in json) || json.users === undefined) {
+		return false
+	}
+
+	if (!Array.isArray(json.users)) {
+		throw new Error('Invalid metadata: users must be an array')
+	}
+	return json.users.length > 0
 }
 
 /**

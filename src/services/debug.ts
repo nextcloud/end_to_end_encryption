@@ -6,7 +6,6 @@
 import type { IMetadata, IMetadataFile, IRawMetadata, IRawMetadataUser } from '../models/metadata.d.ts'
 
 import { getCurrentUser } from '@nextcloud/auth'
-import { dirname } from '@nextcloud/paths'
 import { FileDropEntry } from '../models/FileDropEntry.ts'
 import * as keyStore from '../store/keys.ts'
 import * as metadataStore from '../store/metadata.ts'
@@ -97,7 +96,7 @@ export async function loadDebugReport(path: string): Promise<IDebugReport> {
 		serverNodes: contents.map((node) => ({ name: node.basename, isFolder: node.type === 'directory' })),
 		getPrivateKey: keyStore.getPrivateKey,
 		getRootMetadata: async () => {
-			const root = await metadataStore.getRootMetadata(dirname(path))
+			const root = await metadataStore.getParentRootMetadata(path)
 			return { key: root.key, users: root.rawUsers }
 		},
 	})
@@ -131,6 +130,7 @@ export async function inspectMetadata(options: IInspectMetadataOptions): Promise
 			throw new Error('No metadata is stored for this folder')
 		}
 		raw = JSON.parse(options.rawMetadata)
+		report.isRoot = isRootMetadata(raw)
 		addCheck('metadata', 'passed')
 	} catch (error) {
 		addCheck('metadata', 'failed', error)
@@ -146,7 +146,6 @@ export async function inspectMetadata(options: IInspectMetadataOptions): Promise
 	}
 	addCheck('version', 'passed')
 
-	report.isRoot = isRootMetadata(raw)
 	let users: IRawMetadataUser[] | undefined
 	let metadataKey: CryptoKey | undefined
 	let metadataKeyChecksum: string | undefined

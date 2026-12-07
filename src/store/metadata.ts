@@ -11,6 +11,7 @@ import { getSharingToken, isPublicShare } from '@nextcloud/sharing/public'
 import { Metadata } from '../models/Metadata.ts'
 import { RootMetadata } from '../models/RootMetadata.ts'
 import * as api from '../services/api.ts'
+import logger from '../services/logger.ts'
 import { isRootMetadata, validateMetadataSignature } from '../services/metadata.ts'
 import { normalizePath } from '../services/path.ts'
 import * as keyStore from './keys.ts'
@@ -88,11 +89,28 @@ export async function getRootMetadata(path: string): Promise<RootMetadata> {
 	}
 
 	// we need to fetch the root metadata first for decrypting this current metadata
-	const rootMetadata = await getRootMetadata(dirname(path))
+	const rootMetadata = await getParentRootMetadata(path)
 	await setRawMetadata(path, data.fileId, metadataRaw, data.signature)
 
 	// still return the root metadata
 	return rootMetadata
+}
+
+/**
+ * Get the root metadata of the encrypted folder containing the given subfolder.
+ *
+ * @param path - The path of the subfolder
+ * @throws {Error} - If the parent folder is not end-to-end encrypted, so the subfolder metadata has no root metadata
+ */
+export async function getParentRootMetadata(path: string): Promise<RootMetadata> {
+	try {
+		return await getRootMetadata(dirname(normalizePath(path)))
+	} catch (error) {
+		if (error instanceof api.NoMetadataError) {
+			throw new Error(`Invalid metadata for ${path}: it has no users, but its parent folder is not end-to-end encrypted`, { cause: error })
+		}
+		throw error
+	}
 }
 
 /**
@@ -147,7 +165,10 @@ export async function setRawMetadata(path: string, id: string, rawMetadata: stri
 		await validateMetadataSignature(metadataRaw, signature, rootMetadata.rawUsers)
 		metadata = rootMetadata
 	} else {
-		const rootMetadata = await getRootMetadata(dirname(path))
+		if ('users' in metadataRaw) {
+			logger.warn('Subfolder metadata must not contain users, ignoring the empty users list', { path })
+		}
+		const rootMetadata = await getParentRootMetadata(path)
 		metadata = await Metadata.fromJson(metadataRaw, rootMetadata.key)
 		await validateMetadataSignature(metadataRaw, signature, rootMetadata.rawUsers)
 	}
