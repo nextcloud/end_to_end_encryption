@@ -12,6 +12,7 @@ import { SectionFileDropMigrationDialog } from './SectionFileDropMigrationDialog
 import { SectionMnemonicDialog } from './SectionMnemonicDialog.ts'
 import { SectionMoveCopyDialog } from './SectionMoveCopyDialog.ts'
 import { SectionNewMenu } from './SectionNewMenu.ts'
+import { SectionRenameDialog } from './SectionRenameDialog.ts'
 import { SectionSharingSidebar } from './SectionSharingSidebar.ts'
 
 /** How long to keep retrying to open a menu. */
@@ -237,6 +238,21 @@ export class FilesAppPage {
 
 		const dialog = new SectionEncryptedFolderDebugDialog(this.page, name)
 		await dialog.waitForReport()
+		return dialog
+	}
+
+	/**
+	 * Open the rename dialog of a file or folder within an encrypted folder
+	 * through its actions menu.
+	 *
+	 * @param name - Name of the file or folder to rename
+	 */
+	public async openRenameDialog(name: string): Promise<SectionRenameDialog> {
+		const actionsMenu = await this.openActionsMenu(name)
+		await actionsMenu.getRenameEntry().click()
+
+		const dialog = new SectionRenameDialog(this.page)
+		await expect(dialog.dialogLocator).toBeVisible()
 		return dialog
 	}
 

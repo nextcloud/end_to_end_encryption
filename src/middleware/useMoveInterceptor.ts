@@ -6,11 +6,9 @@
 import type { FetchContext } from '@rxliuli/vista'
 
 import { basename, dirname, encodePath, join } from '@nextcloud/paths'
-import stringify from 'safe-stable-stringify'
-import * as api from '../services/api.ts'
 import logger from '../services/logger.ts'
 import { decodePath } from '../services/path.ts'
-import * as keyStore from '../store/keys.ts'
+import { renameInMetadata } from '../services/rename.ts'
 import * as metadataStore from '../store/metadata.ts'
 
 /**
@@ -41,21 +39,13 @@ export async function useMoveInterceptor(context: FetchContext, next: () => Prom
 	if (metadataRootDest === metadataRootSrc && dirname(pathDst) === dirname(pathSrc)) {
 		logger.debug('[MOVE] Source and destination are the same folder, renaming only.', { source: pathSrc, destination: pathDst })
 
-		const metadata = await metadataStore.getMetadata(dirname(pathSrc))
+		const { metadata } = await metadataStore.getMetadata(dirname(pathSrc))
 		// check if the target name is already an uuid or use it as the new name (first case happens for overrides)
 		const filenameDst = basename(pathDst)
-		const newName = metadata.metadata.getByUuid(filenameDst)?.filename ?? filenameDst
-		metadata.metadata.rename(basename(pathSrc), newName)
+		const newName = metadata.getByUuid(filenameDst)?.filename ?? filenameDst
+		await renameInMetadata(dirname(pathSrc), basename(pathSrc), newName)
 
-		logger.debug(`[MOVE] Renamed ${basename(pathSrc)} to ${newName}`, { metadata: metadata.metadata })
-
-		const lockToken = await api.lockFolder(metadata.id, metadata.metadata.counter)
-		try {
-			const metadataRaw = await metadata.metadata.export(await keyStore.getCertificate())
-			await api.updateMetadata(metadata.id, stringify(metadataRaw.metadata), lockToken, metadataRaw.signature)
-		} finally {
-			await api.unlockFolder(metadata.id, lockToken)
-		}
+		logger.debug(`[MOVE] Renamed ${basename(pathSrc)} to ${newName}`, { metadata })
 		context.res = new Response(null, { status: 201 })
 		return
 	}
