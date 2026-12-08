@@ -52,11 +52,14 @@ class LoadAdditionalListener implements IEventListener {
 
 		$browserE2eeEnabled = $this->userId === null
 			|| $this->userConfig->getValueBool($this->userId, Application::APP_ID, ConfigLexicon::E2EE_IN_BROWSER_ENABLED);
+		if (!$browserE2eeEnabled) {
+			return;
+		}
 
 		$this->initialState->provideInitialState(
 			'userConfig',
 			[
-				'e2eeInBrowserEnabled' => $browserE2eeEnabled,
+				'e2eeInBrowserEnabled' => true,
 				ConfigLexicon::DEBUG_TOOLS_ENABLED => $this->userId !== null && $this->config->isDebugToolsEnabled($this->userId),
 			]
 		);
