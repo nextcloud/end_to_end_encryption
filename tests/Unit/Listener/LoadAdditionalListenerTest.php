@@ -13,6 +13,7 @@ use OCA\EndToEndEncryption\Listener\LoadAdditionalListener;
 use OCA\Files\Event\LoadAdditionalScriptsEvent;
 use OCP\AppFramework\Services\IInitialState;
 use OCP\IConfig;
+use OCP\Util;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use Test\TestCase;
@@ -28,6 +29,47 @@ class LoadAdditionalListenerTest extends TestCase {
 		$this->initialState = $this->createMock(IInitialState::class);
 		$this->iConfig = $this->createMock(IConfig::class);
 		$this->config = $this->createMock(Config::class);
+		$this->resetResources();
+	}
+
+	protected function tearDown(): void {
+		$this->resetResources();
+		parent::tearDown();
+	}
+
+	private function resetResources(): void {
+		\OC_Util::$styles = [];
+		self::invokePrivate(Util::class, 'scriptsInit', [[]]);
+	}
+
+	private function assertFilesEntryLoaded(bool $loaded): void {
+		$scripts = self::invokePrivate(Util::class, 'scriptsInit');
+		$this->assertSame($loaded, in_array('end_to_end_encryption/js/end_to_end_encryption-files', $scripts, true));
+		$this->assertSame($loaded, in_array('end_to_end_encryption/css/end_to_end_encryption-files', \OC_Util::$styles, true));
+	}
+
+	public function testSkipsFilesEntryWithoutBrowserE2ee(): void {
+		$this->iConfig->expects($this->once())
+			->method('getUserValue')
+			->with('alice', 'end_to_end_encryption', 'e2eeInBrowserEnabled', 'false')
+			->willReturn('false');
+		$this->initialState->expects($this->never())
+			->method('provideInitialState');
+
+		$listener = new LoadAdditionalListener($this->initialState, $this->iConfig, 'alice', $this->config);
+		$listener->handle(new LoadAdditionalScriptsEvent());
+
+		$this->assertFilesEntryLoaded(false);
+	}
+
+	public function testLoadsFilesEntryWithBrowserE2ee(): void {
+		$this->iConfig->method('getUserValue')
+			->willReturn('true');
+
+		$listener = new LoadAdditionalListener($this->initialState, $this->iConfig, 'alice', $this->config);
+		$listener->handle(new LoadAdditionalScriptsEvent());
+
+		$this->assertFilesEntryLoaded(true);
 	}
 
 	public static function dataDebugToolsEnabled(): array {
@@ -68,5 +110,7 @@ class LoadAdditionalListenerTest extends TestCase {
 
 		$listener = new LoadAdditionalListener($this->initialState, $this->iConfig, null, $this->config);
 		$listener->handle(new LoadAdditionalScriptsEvent());
+
+		$this->assertFilesEntryLoaded(true);
 	}
 }
