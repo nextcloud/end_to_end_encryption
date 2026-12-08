@@ -7,6 +7,7 @@ import type { Locator, Page } from '@playwright/test'
 
 import { expect } from '@playwright/test'
 import { BROWSER_E2EE_CONFIG_ENDPOINT, DEBUG_TOOLS_CONFIG_ENDPOINT } from '../utils/config.ts'
+import { SectionPasswordConfirmationDialog } from './SectionPasswordConfirmationDialog.ts'
 
 export class PersonalSettingsPage {
 	public readonly URL = 'settings/user/security'
@@ -17,16 +18,25 @@ export class PersonalSettingsPage {
 	public readonly switchEnableBrowserE2ee: Locator
 	public readonly switchEnableDebugTools: Locator
 	public readonly dialogBrowserE2eeWarning: Locator
+	public readonly dialogResetWarning: Locator
+	public readonly buttonConfirmAndReset: Locator
+	public readonly dialogConfirmReset: Locator
+	public readonly buttonResetKeys: Locator
 
 	constructor(public readonly page: Page) {
 		this.sectionHeaderLocator = page.getByRole('heading', { name: 'End-to-end encryption' })
-		this.sectionLocator = page.locator('.settings-section')
+		this.sectionLocator = page.locator('div.settings-section')
 			.filter({ has: this.sectionHeaderLocator })
 
-		this.buttonResetE2ee = this.sectionLocator.getByRole('button', { name: /Reset end-to-end encryption/i })
+		// anchored so the "Confirm and reset …" button in the warning dialog does not also match
+		this.buttonResetE2ee = this.sectionLocator.getByRole('button', { name: /^Reset end-to-end encryption$/i })
 		this.switchEnableBrowserE2ee = this.sectionLocator.getByRole('switch', { name: /End-to-end encryption in the browser/i })
 		this.switchEnableDebugTools = this.sectionLocator.getByRole('switch', { name: 'Enable debugging tools for encrypted folders' })
 		this.dialogBrowserE2eeWarning = page.getByRole('dialog', { name: 'Enabling E2EE in the browser can weaken security' })
+		this.dialogResetWarning = page.getByRole('dialog', { name: /Please read carefully before resetting/ })
+		this.buttonConfirmAndReset = this.dialogResetWarning.getByRole('button', { name: 'Confirm and reset end-to-end encryption' })
+		this.dialogConfirmReset = page.getByRole('dialog', { name: 'Confirm resetting keys' })
+		this.buttonResetKeys = this.dialogConfirmReset.getByRole('button', { name: 'Reset keys' })
 	}
 
 	/**
@@ -68,6 +78,30 @@ export class PersonalSettingsPage {
 
 		expect((await saved).status()).toBe(200)
 		await expect(this.switchEnableDebugTools).toBeChecked({ checked: enabled })
+	}
+
+	/**
+	 * Open the reset warning dialog by clicking the reset button.
+	 */
+	public async openResetWarning(): Promise<void> {
+		await expect(this.buttonResetE2ee).toBeEnabled()
+		await this.buttonResetE2ee.click()
+		await expect(this.dialogResetWarning).toBeVisible()
+	}
+
+	/**
+	 * Confirm the reset in the confirmation dialog and return the password
+	 * confirmation dialog that follows, so the caller can confirm or cancel it.
+	 */
+	public async startReset(): Promise<SectionPasswordConfirmationDialog> {
+		await expect(this.buttonConfirmAndReset).toBeVisible()
+		await this.buttonConfirmAndReset.click()
+		await expect(this.dialogConfirmReset).toBeVisible()
+		await this.buttonResetKeys.click()
+
+		const passwordDialog = new SectionPasswordConfirmationDialog(this.page)
+		await expect(passwordDialog.dialogLocator).toBeVisible()
+		return passwordDialog
 	}
 
 	/**

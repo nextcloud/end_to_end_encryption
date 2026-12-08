@@ -5,15 +5,15 @@
 
 <script setup lang="ts">
 import { mdiRefresh } from '@mdi/js'
-import axios from '@nextcloud/axios'
+import axios, { isAxiosError } from '@nextcloud/axios'
 import { getCapabilities } from '@nextcloud/capabilities'
 import { DialogBuilder, showError, showSuccess } from '@nextcloud/dialogs'
 import { loadState } from '@nextcloud/initial-state'
 import { t } from '@nextcloud/l10n'
+import { PasswordConfirmationCancelledError, withStrictPasswordConfirmation } from '@nextcloud/password-confirmation'
 import { generateUrl } from '@nextcloud/router'
 import { computed, nextTick, ref, useTemplateRef } from 'vue'
 import NcButton from '@nextcloud/vue/components/NcButton'
-import NcCheckboxRadioSwitch from '@nextcloud/vue/components/NcCheckboxRadioSwitch'
 import NcDialog from '@nextcloud/vue/components/NcDialog'
 import NcFormBox from '@nextcloud/vue/components/NcFormBox'
 import NcFormBoxButton from '@nextcloud/vue/components/NcFormBoxButton'
@@ -26,9 +26,10 @@ import logger from '../services/logger.ts'
 
 const supportsE2EEInBrowser = typeof window.crypto !== 'undefined' && typeof window.crypto.subtle !== 'undefined'
 const hasKey = ref(loadState('end_to_end_encryption', 'hasKey'))
+// A partially reset account (only one of the two keys left) must still be able to reset again
+const canResetE2ee = ref(loadState('end_to_end_encryption', 'canResetE2ee', false))
 const shouldDisplayWarning = ref(false)
 const shouldDisplayBrowserE2eeWarning = ref(false)
-const deleteEncryptedFiles = ref(false)
 const userConfig = ref(loadState('end_to_end_encryption', 'userConfig', { e2eeInBrowserEnabled: false, debug_tools_enabled: false }))
 // Ahead of userConfig while the warning is open or a save is pending, so the switch never shows a state it is not in
 const browserE2eeEnabled = ref(userConfig.value.e2eeInBrowserEnabled)
@@ -80,8 +81,27 @@ async function showDialog() {
  * Close the reset warning without resetting
  */
 function cancelReset() {
-	deleteEncryptedFiles.value = false
 	shouldDisplayWarning.value = false
+}
+
+/**
+ * Await a reset request, treating a 404 as success: a missing resource is
+ * already deleted, which is the goal — e.g. when retrying the reset of a
+ * half-reset account where one of the keys is already gone. The server answers
+ * 404 for missing keys, and without this the chain would abort and leave the
+ * remaining key stranded. Everything else rethrows.
+ *
+ * @param request - The request to await
+ */
+async function ignoreAlreadyDeleted(request: Promise<unknown>): Promise<void> {
+	try {
+		await request
+	} catch (e) {
+		if (isAxiosError(e) && e.response?.status === 404) {
+			return
+		}
+		throw e
+	}
 }
 
 /**
@@ -89,23 +109,36 @@ function cancelReset() {
  */
 async function resetEncryption() {
 	try {
-		await deletePrivateKey()
-		await deletePublicKey()
-		await removeEncryptedFolders()
+		// Group all requests under a single password confirmation: the password is
+		// validated once before anything is deleted, so closing the prompt aborts
+		// the whole reset instead of leaving the account half-reset. Encrypted
+		// folders are removed first and the keys last, so a failed request leaves
+		// both keys in place and the reset stays retryable.
+		await withStrictPasswordConfirmation(async (client) => {
+			await ignoreAlreadyDeleted(removeEncryptedFolders(client))
+			await ignoreAlreadyDeleted(deletePrivateKey(client))
+			await ignoreAlreadyDeleted(deletePublicKey(client))
+		}, {
+			text: t('end_to_end_encryption', 'Reset your end-to-end encryption keys and delete all encrypted folders.'),
+		})
 
 		showSuccess(t('end_to_end_encryption', 'End-to-end encryption keys reset'))
 		hasKey.value = false
+		canResetE2ee.value = false
 		// The reset row is disabled now, so focus would otherwise drop to the page
 		await nextTick()
 		browserE2eeSwitch.value?.$el.querySelector('input')?.focus()
 	} catch (e) {
-		handleResponse({
-			errorMessage: t(
-				'end_to_end_encryption',
-				'Unable to reset end-to-end encryption',
-			),
-			error: e,
-		})
+		// A cancelled confirmation is not an error, the reset simply did not start
+		if (!(e instanceof PasswordConfirmationCancelledError)) {
+			handleResponse({
+				errorMessage: t(
+					'end_to_end_encryption',
+					'Unable to reset end-to-end encryption',
+				),
+				error: e,
+			})
+		}
 	} finally {
 		shouldDisplayWarning.value = false
 	}
@@ -230,8 +263,8 @@ async function setDebugToolsEnabled(enabled: boolean) {
 					@update:modelValue="setDebugToolsEnabled" />
 				<NcFormBoxButton
 					:label="t('end_to_end_encryption', 'Reset end-to-end encryption')"
-					:variant="hasKey ? 'error' : undefined"
-					:disabled="!hasKey"
+					:variant="canResetE2ee ? 'error' : undefined"
+					:disabled="!canResetE2ee"
 					@click="shouldDisplayWarning = true">
 					<template #icon>
 						<NcIconSvgWrapper :path="mdiRefresh" />
@@ -264,11 +297,8 @@ async function setDebugToolsEnabled(enabled: boolean) {
 					<li>{{ t('end_to_end_encryption', 'You should only reset your end-to-end encryption keys if you lost your secure key words (mnemonic).') }}</li>
 					<li>{{ t('end_to_end_encryption', 'Check on all connected devices if you can retrieve your mnemonic.') }}</li>
 					<li>{{ t('end_to_end_encryption', 'Any still connected device might cause problems after deleting the keys, so it is better to disconnect and reconnect the devices again.') }}</li>
+					<li>{{ t('end_to_end_encryption', 'All existing encrypted files and folders will be deleted.') }}</li>
 				</ul>
-
-				<NcCheckboxRadioSwitch v-model="deleteEncryptedFiles" type="switch">
-					{{ t('end_to_end_encryption', 'Delete existing encrypted files') }}
-				</NcCheckboxRadioSwitch>
 
 				<template #actions>
 					<NcButton variant="tertiary" @click="cancelReset">

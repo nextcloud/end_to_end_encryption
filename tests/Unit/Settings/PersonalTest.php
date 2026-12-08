@@ -79,4 +79,44 @@ class PersonalTest extends TestCase {
 		], $provided['userConfig']);
 		$this->assertSame($allowed, $provided['debugToolsAllowed']);
 	}
+
+	public static function dataKeyStates(): array {
+		return [
+			'no keys' => [false, false, false, false],
+			'both keys' => [true, true, true, true],
+			'public key only (half-reset)' => [true, false, false, true],
+			'private key only (half-reset)' => [false, true, false, true],
+		];
+	}
+
+	#[DataProvider('dataKeyStates')]
+	public function testGetFormProvidesKeyStates(bool $publicKeyExists, bool $privateKeyExists, bool $hasKey, bool $canResetE2ee): void {
+		$keyStorage = $this->createMock(IKeyStorage::class);
+		$keyStorage->method('publicKeyExists')->with('alice')->willReturn($publicKeyExists);
+		$keyStorage->method('privateKeyExists')->with('alice')->willReturn($privateKeyExists);
+
+		$userSession = $this->createStub(IUserSession::class);
+		$userSession->method('getUser')
+			->willReturn($this->createStub(IUser::class));
+
+		$personal = new Personal(
+			$keyStorage,
+			$this->initialState,
+			'alice',
+			$userSession,
+			$this->config,
+			$this->userConfig,
+		);
+
+		$provided = [];
+		$this->initialState->method('provideInitialState')
+			->willReturnCallback(function (string $key, mixed $value) use (&$provided): void {
+				$provided[$key] = $value;
+			});
+
+		$personal->getForm();
+
+		$this->assertSame($hasKey, $provided['hasKey']);
+		$this->assertSame($canResetE2ee, $provided['canResetE2ee']);
+	}
 }

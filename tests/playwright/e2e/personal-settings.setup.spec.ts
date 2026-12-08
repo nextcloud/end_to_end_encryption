@@ -55,4 +55,4 @@ test('Can disable browser based end-to-end encryption', async ({ page, personalS
 	await expect(personalSettings.switchEnableBrowserE2ee).not.toBeChecked()
 })
 
-// TODO: Reset encryption
+// Reset encryption is covered by personal-settings-reset.spec.ts
