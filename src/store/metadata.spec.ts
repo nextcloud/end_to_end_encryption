@@ -3,6 +3,8 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
+import type * as Auth from '@nextcloud/auth'
+
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import * as Alice from '../../__tests__/fixtures/Alice.spec.ts'
 import { Metadata } from '../models/Metadata.ts'
@@ -10,7 +12,8 @@ import { RootMetadata } from '../models/RootMetadata.ts'
 import * as keyStore from './keys.ts'
 import { deleteMetadata, getRootMetadata, setRawMetadata } from './metadata.ts'
 
-vi.mock('@nextcloud/auth', () => ({
+vi.mock('@nextcloud/auth', async (importOriginal) => ({
+	...await importOriginal<typeof Auth>(),
 	getCurrentUser: () => ({ uid: Alice.userId }),
 }))
 vi.mock('@nextcloud/sharing/public', () => ({
