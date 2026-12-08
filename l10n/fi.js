@@ -51,6 +51,7 @@ OC.L10N.register(
     "Limit app usage to groups" : "Rajoita sovelluskäyttö ryhmiin",
     "Cancel" : "Peruuta",
     "End-to-end encryption" : "Päästä päähän -salaus",
+    "Enable" : "Käytä",
     "Delete existing encrypted files" : "Poista olemassa olevat salatut tiedostot"
 },
 "nplurals=2; plural=(n != 1);");

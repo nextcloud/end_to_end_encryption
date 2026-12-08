@@ -68,6 +68,7 @@ OC.L10N.register(
     "Unable to reset end-to-end encryption" : "Ezin izan da muturretik muturrerako zifratzea berrezarri",
     "End-to-end encryption" : "Muturretik muturrerako zifratzea",
     "Reset end-to-end encryption" : "Berrezarri muturretik muturrerako zifratzea",
+    "Enable" : "Aktibatu",
     "Please read carefully before resetting your end-to-end encryption keys" : "Irakurri arretaz zure muturretik muturrerako zifratze gakoak berezarri aurretik mesedez",
     "Once your end-to-end encryption keys are reset, all files stored in your encrypted folder will be inaccessible." : "Zure muturretik muturrerako zifratze gakoak berrezartzen direnean, zifratutako karpetan dauden fitxategi guztiak helezinak izango dira.",
     "You should only reset your end-to-end encryption keys if you lost your secure key words (mnemonic)." : "Zure muturretik muturrerako zifratze gakoak gako-hitz seguruak (mnemonikoak) galdu badituzu soilik berrezarri beharko zenituzke.",

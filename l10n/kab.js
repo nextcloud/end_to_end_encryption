@@ -26,6 +26,7 @@ OC.L10N.register(
     "Save" : "Sekles",
     "Upload failed" : "Tuccḍa deg usili",
     "Uploading…" : "Asali …",
-    "Cancel" : "Cancel"
+    "Cancel" : "Cancel",
+    "Enable" : "Sermed"
 },
 "nplurals=2; plural=(n != 1);");

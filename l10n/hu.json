@@ -68,6 +68,7 @@
     "Unable to reset end-to-end encryption" : "A végpontok közti titkosítás nem állítható alaphelyzetbe",
     "End-to-end encryption" : "Végpontok közti titkosítás",
     "Reset end-to-end encryption" : "Végpontok közti titkosítás alaphelyzetbe állítása",
+    "Enable" : "Engedélyezés",
     "Please read carefully before resetting your end-to-end encryption keys" : "Olvassa el figyelmesen, mielőtt alaphelyzetbe állítja a végpontok közti titkosítási kulcsokat",
     "Once your end-to-end encryption keys are reset, all files stored in your encrypted folder will be inaccessible." : "Amint alaphelyzetbe állítja a végpontok közti titkosítási kulcsokat, az összes, titkosított mappában található fájlja elérhetetlenné válik.",
     "You should only reset your end-to-end encryption keys if you lost your secure key words (mnemonic)." : "Csak akkor állítsa alaphelyzetbe a végpontok közti titkosítási kulcsait, ha elvesztette a biztonságos kulcsszavait (mnemonikus kódját).",

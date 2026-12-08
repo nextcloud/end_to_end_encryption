@@ -30,6 +30,7 @@ OC.L10N.register(
     "Uploading…" : "Uploading…",
     "Limit to groups" : "Limit to groups",
     "Limit app usage to groups" : "Limit app usage to groups",
-    "Cancel" : "Cancel"
+    "Cancel" : "Cancel",
+    "Enable" : "Enable"
 },
 "nplurals=2; plural=(n!=1);");

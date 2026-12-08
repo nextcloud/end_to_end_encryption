@@ -22,6 +22,7 @@ OC.L10N.register(
     "Save" : "Enregistrar",
     "Upload failed" : "Fracàs del mandadís",
     "Limit to groups" : "Limitar als grops",
-    "Cancel" : "Anullar"
+    "Cancel" : "Anullar",
+    "Enable" : "Activar"
 },
 "nplurals=2; plural=(n > 1);");

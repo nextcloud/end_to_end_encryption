@@ -27,6 +27,7 @@ OC.L10N.register(
     "Uploading…" : "Đang tải lên…",
     "Limit to groups" : "Giới hạn nhóm",
     "Limit app usage to groups" : "Giới hạn sử dụng ứng dụng cho các nhóm",
-    "Cancel" : "Hủy"
+    "Cancel" : "Hủy",
+    "Enable" : "Bật"
 },
 "nplurals=1; plural=0;");

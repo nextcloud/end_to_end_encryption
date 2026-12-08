@@ -16,6 +16,7 @@ OC.L10N.register(
     "Save" : "Späicheren",
     "Upload failed" : "Eropluede feelgeschloen",
     "Uploading…" : "Lued erop …",
-    "Cancel" : "Cancel"
+    "Cancel" : "Cancel",
+    "Enable" : "Aktivéieren"
 },
 "nplurals=2; plural=(n != 1);");

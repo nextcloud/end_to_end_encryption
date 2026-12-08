@@ -31,6 +31,7 @@ OC.L10N.register(
     "Limit to groups" : "Ierobežot kopām",
     "Limit app usage to groups" : "Ierobežot lietotņu izmantošanu kopām",
     "Cancel" : "Atcelt",
-    "End-to-end encryption" : "No gala līdz galam šifrēšana"
+    "End-to-end encryption" : "No gala līdz galam šifrēšana",
+    "Enable" : "Iespējot"
 },
 "nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : 2);");

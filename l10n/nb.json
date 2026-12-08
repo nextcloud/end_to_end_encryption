@@ -68,6 +68,7 @@
     "Unable to reset end-to-end encryption" : "Kan ikke tilbakestille ende-til-ende-kryptering",
     "End-to-end encryption" : "Ende-til-ende -kryptering",
     "Reset end-to-end encryption" : "Tilbakestill ende-til-ende-kryptering",
+    "Enable" : "Aktiver",
     "Please read carefully before resetting your end-to-end encryption keys" : "Les nøye før du tilbakestiller ende-til-ende-krypteringsnøklene",
     "Once your end-to-end encryption keys are reset, all files stored in your encrypted folder will be inaccessible." : "Når ende-til-ende-krypteringsnøklene dine er tilbakestilt, vil alle filer som er lagret i den krypterte mappen være utilgjengelige.",
     "You should only reset your end-to-end encryption keys if you lost your secure key words (mnemonic)." : "Du bør bare tilbakestille ende-til-ende-krypteringsnøklene hvis du har mistet de sikre nøkkelordene (mnemonisk).",

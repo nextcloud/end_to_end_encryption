@@ -83,8 +83,8 @@ OC.L10N.register(
     "Cancel" : "Annuleren",
     "Reset keys" : "Sleutels opnieuw instellen",
     "End-to-end encryption" : "Begin-tot-eind versleuteling",
-    "Enable E2EE navigation in browser" : "E2EE in browser aanzetten",
     "Enabling E2EE in the browser can weaken security" : "E2EE in de browser kan de beveiliging verzwakken",
+    "Enable" : "Inschakelen",
     "New encrypted folder" : "Nieuwe versleutelde map"
 },
 "nplurals=2; plural=(n != 1);");

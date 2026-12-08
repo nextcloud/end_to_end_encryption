@@ -56,6 +56,7 @@
     "Unable to reset end-to-end encryption" : "No se pudo restablecer el cifrado de extremo a extremo",
     "End-to-end encryption" : "Encripción de punta-a-punta",
     "Reset end-to-end encryption" : "Restablecer cifrado de extremo a extremo",
+    "Enable" : "Habilitar",
     "Please read carefully before resetting your end-to-end encryption keys" : "Por favor, lee detenidamente antes de restablecer tus claves de cifrado de extremo a extremo",
     "Once your end-to-end encryption keys are reset, all files stored in your encrypted folder will be inaccessible." : "Una vez que se restablezcan tus claves de cifrado de extremo a extremo, todos los archivos almacenados en tu carpeta cifrada serán inaccesibles.",
     "You should only reset your end-to-end encryption keys if you lost your secure key words (mnemonic)." : "Debes restablecer tus claves de cifrado de extremo a extremo solo si has perdido tus palabras clave seguras (mnemotécnicas).",

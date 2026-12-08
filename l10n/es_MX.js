@@ -47,6 +47,7 @@ OC.L10N.register(
     "Limit to groups" : "Limitar a grupos",
     "Limit app usage to groups" : "Limitar el uso de aplicaciones a grupos",
     "Cancel" : "Cancelar",
-    "End-to-end encryption" : "Encripción de punta-a-punta"
+    "End-to-end encryption" : "Encripción de punta-a-punta",
+    "Enable" : "Activar"
 },
 "nplurals=3; plural=n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;");

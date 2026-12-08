@@ -30,6 +30,7 @@ OC.L10N.register(
     "Uploading…" : "Байршуулж байна…",
     "Limit to groups" : "Бүлгүүдэд хязгаарлах",
     "Limit app usage to groups" : "Апп ашиглалтыг бүлгүүдэд хязгаарлах",
-    "Cancel" : "–¶—É—Ü–ª–∞—Ö"
+    "Cancel" : "–¶—É—Ü–ª–∞—Ö",
+    "Enable" : "Идэвхжүүлэх"
 },
 "nplurals=2; plural=(n != 1);");

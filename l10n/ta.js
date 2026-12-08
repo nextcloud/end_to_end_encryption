@@ -12,6 +12,7 @@ OC.L10N.register(
     "Remove" : "அகற்றுக",
     "Save" : "சேமிக்க ",
     "Upload failed" : "பதிவேற்றல் தோல்வியுற்றது",
-    "Cancel" : "ரத்து செய்"
+    "Cancel" : "ரத்து செய்",
+    "Enable" : "இயலுமைப்படுத்துக"
 },
 "nplurals=2; plural=(n != 1);");

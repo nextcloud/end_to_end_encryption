@@ -21,6 +21,7 @@ OC.L10N.register(
     "Remove" : "O'chirish",
     "Save" : "Save",
     "Uploading…" : "Yuklanmoqda...",
-    "Cancel" : "Bekor qilish"
+    "Cancel" : "Bekor qilish",
+    "Enable" : "Yoqish"
 },
 "nplurals=1; plural=0;");

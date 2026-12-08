@@ -26,6 +26,7 @@ OC.L10N.register(
     "Uploading…" : "Po ngarkohet…",
     "Limit to groups" : "Kufizo grupet",
     "Cancel" : "Anuloje",
-    "End-to-end encryption" : "Enkriptim end-to-end "
+    "End-to-end encryption" : "Enkriptim end-to-end ",
+    "Enable" : "Aktivizoje"
 },
 "nplurals=2; plural=(n != 1);");

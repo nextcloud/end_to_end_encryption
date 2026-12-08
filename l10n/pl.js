@@ -67,6 +67,7 @@ OC.L10N.register(
     "Unable to reset end-to-end encryption" : "Nie można zresetować szyfrowania end-to-end",
     "End-to-end encryption" : "Szyfrowanie End-to-End",
     "Reset end-to-end encryption" : "Zresetuj szyfrowanie end-to-end",
+    "Enable" : "Włącz",
     "Please read carefully before resetting your end-to-end encryption keys" : "Przeczytaj uważnie przed zresetowaniem kluczy szyfrowania end-to-end",
     "Once your end-to-end encryption keys are reset, all files stored in your encrypted folder will be inaccessible." : "Po zresetowaniu kluczy szyfrowania end-to-end wszystkie pliki przechowywane w zaszyfrowanym katalogu będą niedostępne.",
     "You should only reset your end-to-end encryption keys if you lost your secure key words (mnemonic)." : "Klucze szyfrowania end-to-end należy resetować tylko w przypadku zgubienia bezpiecznych słów kluczowych (mnemonika).",

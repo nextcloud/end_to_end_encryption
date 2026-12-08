@@ -16,6 +16,7 @@ OC.L10N.register(
     "Remove" : "Fjern",
     "Save" : "Lagre",
     "Upload failed" : "Feil ved opplasting",
-    "Cancel" : "Cancel"
+    "Cancel" : "Cancel",
+    "Enable" : "SLå på"
 },
 "nplurals=2; plural=(n != 1);");
