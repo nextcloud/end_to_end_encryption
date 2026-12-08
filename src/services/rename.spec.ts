@@ -3,6 +3,8 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
+import type * as Auth from '@nextcloud/auth'
+
 import { showError } from '@nextcloud/dialogs'
 import { emit } from '@nextcloud/event-bus'
 import { File, Folder } from '@nextcloud/files'
@@ -21,7 +23,10 @@ import * as api from './api.ts'
 import { decryptPrivateKey } from './privateKeyUtils.ts'
 import { renameEncryptedNode, renameInMetadata } from './rename.ts'
 
-vi.mock('@nextcloud/auth', () => ({ getCurrentUser: () => ({ uid: 'admin' }) }))
+vi.mock('@nextcloud/auth', async (importOriginal) => ({
+	...await importOriginal<typeof Auth>(),
+	getCurrentUser: () => ({ uid: 'admin' }),
+}))
 vi.mock('@nextcloud/sharing/public', () => ({
 	isPublicShare: () => false,
 	getSharingToken: () => null,

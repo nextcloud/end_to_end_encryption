@@ -3,6 +3,8 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
+import type * as Auth from '@nextcloud/auth'
+
 import { emit, subscribe, unsubscribe } from '@nextcloud/event-bus'
 import { File } from '@nextcloud/files'
 import { defaultRemoteURL, defaultRootPath } from '@nextcloud/files/dav'
@@ -10,7 +12,10 @@ import { afterEach, beforeAll, beforeEach, describe, expect, test, vi } from 'vi
 import { setupEventBusProxy } from './eventBusProxy.ts'
 import { renameEncryptedNode } from './rename.ts'
 
-vi.mock('@nextcloud/auth', () => ({ getCurrentUser: () => ({ uid: 'admin' }) }))
+vi.mock('@nextcloud/auth', async (importOriginal) => ({
+	...await importOriginal<typeof Auth>(),
+	getCurrentUser: () => ({ uid: 'admin' }),
+}))
 vi.mock('@nextcloud/sharing/public', () => ({
 	isPublicShare: () => false,
 	getSharingToken: () => null,
