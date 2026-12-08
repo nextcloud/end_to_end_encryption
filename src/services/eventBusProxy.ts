@@ -8,6 +8,7 @@ import type { INode } from '@nextcloud/files'
 import { SimpleBus, unsubscribe } from '@nextcloud/event-bus'
 import * as metadataStore from '../store/metadata.ts'
 import logger from './logger.ts'
+import { renameEncryptedNode } from './rename.ts'
 
 /**
  * Sets up a proxy for the EventBus to handle renaming of created nodes.
@@ -58,6 +59,14 @@ async function interceptedEmit(this: SimpleBus, event: string, ...args: unknown[
 			return apply(node)
 		} catch {
 			// not e2ee
+		}
+	}
+
+	if (event === 'files:node:rename') {
+		const node = args[0] as INode
+		// handled instead of the inline renaming of the files app, which only knows the uuid of the node
+		if (node.attributes['e2ee-is-encrypted'] === 1 && await renameEncryptedNode(node)) {
+			return
 		}
 	}
 	apply()
