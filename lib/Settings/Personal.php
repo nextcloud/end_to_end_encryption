@@ -33,9 +33,11 @@ class Personal implements ISettings {
 	public function getForm(): TemplateResponse {
 		assert($this->userId !== null, 'We are always logged in inside the setting app');
 
-		$hasKey = $this->keyStorage->publicKeyExists($this->userId)
-			&& $this->keyStorage->privateKeyExists($this->userId);
-		$this->initialState->provideInitialState('hasKey', $hasKey);
+		$publicKeyExists = $this->keyStorage->publicKeyExists($this->userId);
+		$privateKeyExists = $this->keyStorage->privateKeyExists($this->userId);
+		$this->initialState->provideInitialState('hasKey', $publicKeyExists && $privateKeyExists);
+		// A partially reset account (only one key left) must still be able to retry the reset
+		$this->initialState->provideInitialState('canResetE2ee', $publicKeyExists || $privateKeyExists);
 
 		$this->initialState->provideInitialState(
 			'userConfig',

@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
+import type { AxiosInstance } from '@nextcloud/axios'
 import type { PrivateKeyInfo } from '../models.ts'
 
 import { http, HttpResponse } from 'msw'
@@ -119,5 +120,71 @@ describe('deletePrivateKey', () => {
 
 		await expect(api.deletePrivateKey()).resolves.toBeUndefined()
 		expect(called).toBe(true)
+	})
+
+	test('uses the given client instead of the shared one', async () => {
+		const client = { delete: vi.fn().mockResolvedValue(undefined) }
+		await api.deletePrivateKey(client as unknown as AxiosInstance)
+		expect(client.delete).toHaveBeenCalledOnce()
+	})
+})
+
+describe('deletePublicKey', () => {
+	test('throws on network failure', async ({ worker }) => {
+		let called = false
+		worker.use(http.delete('**/ocs/v2.php/apps/end_to_end_encryption/api/v2/public-key', () => {
+			called = true
+			return HttpResponse.error()
+		}))
+
+		await expect(api.deletePublicKey()).rejects.toThrow()
+		expect(called).toBe(true)
+	})
+
+	test('works when network available', async ({ worker }) => {
+		let called = false
+		worker.use(http.delete('**/ocs/v2.php/apps/end_to_end_encryption/api/v2/public-key', () => {
+			called = true
+			return HttpResponse.json({ ocs: { meta: { status: 'ok', statuscode: 200, message: 'OK' } } }, { status: 200 })
+		}))
+
+		await expect(api.deletePublicKey()).resolves.toBeUndefined()
+		expect(called).toBe(true)
+	})
+
+	test('uses the given client instead of the shared one', async () => {
+		const client = { delete: vi.fn().mockResolvedValue(undefined) }
+		await api.deletePublicKey(client as unknown as AxiosInstance)
+		expect(client.delete).toHaveBeenCalledOnce()
+	})
+})
+
+describe('removeEncryptedFolders', () => {
+	test('throws on network failure', async ({ worker }) => {
+		let called = false
+		worker.use(http.delete('**/ocs/v2.php/apps/end_to_end_encryption/api/v2/encrypted-files', () => {
+			called = true
+			return HttpResponse.error()
+		}))
+
+		await expect(api.removeEncryptedFolders()).rejects.toThrow()
+		expect(called).toBe(true)
+	})
+
+	test('works when network available', async ({ worker }) => {
+		let called = false
+		worker.use(http.delete('**/ocs/v2.php/apps/end_to_end_encryption/api/v2/encrypted-files', () => {
+			called = true
+			return HttpResponse.json({ ocs: { meta: { status: 'ok', statuscode: 200, message: 'OK' }, data: { deletedIds: [1] } } }, { status: 200 })
+		}))
+
+		await expect(api.removeEncryptedFolders()).resolves.toBeUndefined()
+		expect(called).toBe(true)
+	})
+
+	test('uses the given client instead of the shared one', async () => {
+		const client = { delete: vi.fn().mockResolvedValue(undefined) }
+		await api.removeEncryptedFolders(client as unknown as AxiosInstance)
+		expect(client.delete).toHaveBeenCalledOnce()
 	})
 })

@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
+import type { AxiosInstance } from '@nextcloud/axios'
 import type { OCSResponse } from '@nextcloud/typings/ocs'
 import type { FileStat, ResponseDataDetailed, SearchResult, WebDAVClient } from 'webdav'
 import type { PrivateKeyInfo } from '../models.ts'
@@ -105,9 +106,11 @@ export async function setPrivateKey(privateKeyInfo: PrivateKeyInfo, shareToken?:
 
 /**
  * Delete the private key for the current user saved on the server
+ *
+ * @param client - Axios client to send the request with, defaults to the shared instance
  */
-export async function deletePrivateKey(): Promise<void> {
-	await axios.delete(
+export async function deletePrivateKey(client: AxiosInstance = axios): Promise<void> {
+	await client.delete(
 		generateOcsUrl(Url.PrivateKey),
 		{
 			confirmPassword: PwdConfirmationMode.Strict,
@@ -167,9 +170,11 @@ export async function createPublicKey(csr: string, shareToken?: string): Promise
 
 /**
  * Delete the public key for the current user saved on the server
+ *
+ * @param client - Axios client to send the request with, defaults to the shared instance
  */
-export async function deletePublicKey(): Promise<void> {
-	await axios.delete(
+export async function deletePublicKey(client: AxiosInstance = axios): Promise<void> {
+	await client.delete(
 		generateOcsUrl(Url.PublicKey),
 		{
 			confirmPassword: PwdConfirmationMode.Strict,
@@ -212,9 +217,11 @@ export async function setFolderAsEncrypted(folderId: string): Promise<void> {
 
 /**
  * Remove all encrypted folders for the current user.
+ *
+ * @param client - Axios client to send the request with, defaults to the shared instance
  */
-export async function removeEncryptedFolders(): Promise<void> {
-	await axios.delete<OCSResponse>(generateOcsUrl(Url.EncryptedFiles), { confirmPassword: PwdConfirmationMode.Strict })
+export async function removeEncryptedFolders(client: AxiosInstance = axios): Promise<void> {
+	await client.delete<OCSResponse>(generateOcsUrl(Url.EncryptedFiles), { confirmPassword: PwdConfirmationMode.Strict })
 }
 
 /**
