@@ -9,8 +9,10 @@
     "Edit" : "தொகுக்க",
     "Remove" : "அகற்றுக",
     "Save" : "சேமிக்க ",
-    "Upload failed" : "பதிவேற்றல் தோல்வியுற்றது",
     "Cancel" : "ரத்து செய்",
+    "Rename" : "பெயர்மாற்றம்",
+    "Name" : "பெயர்",
+    "Upload failed" : "பதிவேற்றல் தோல்வியுற்றது",
     "Enable" : "இயலுமைப்படுத்துக"
 },"pluralForm" :"nplurals=2; plural=(n != 1);"
 }

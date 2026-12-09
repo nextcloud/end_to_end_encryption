@@ -15,8 +15,10 @@ OC.L10N.register(
     "Edit" : "Rediger",
     "Remove" : "Fjern",
     "Save" : "Lagre",
-    "Upload failed" : "Feil ved opplasting",
     "Cancel" : "Cancel",
+    "Rename" : "Endra namn",
+    "Name" : "Namn",
+    "Upload failed" : "Feil ved opplasting",
     "Enable" : "SLå på"
 },
 "nplurals=2; plural=(n != 1);");

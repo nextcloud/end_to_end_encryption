@@ -20,9 +20,12 @@ OC.L10N.register(
     "Edit" : "Modificar",
     "Remove" : "Suprimir",
     "Save" : "Enregistrar",
+    "Name cannot be empty" : "Lo nom pòt pas èsser void",
+    "Cancel" : "Anullar",
+    "Rename" : "Tornar nommar",
+    "Name" : "Nom",
     "Upload failed" : "Fracàs del mandadís",
     "Limit to groups" : "Limitar als grops",
-    "Cancel" : "Anullar",
     "Enable" : "Activar"
 },
 "nplurals=2; plural=(n > 1);");

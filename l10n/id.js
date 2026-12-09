@@ -36,12 +36,15 @@ OC.L10N.register(
     "Remove" : "Hapus",
     "Share permissions" : "Bagikan izin",
     "Save" : "Simpan",
+    "Name cannot be empty" : "Nama tidak boleh kosong",
+    "Cancel" : "Batal",
+    "Rename" : "Ubah nama",
+    "Name" : "Nama",
     "Select or drop files" : "Pilih atau drop berkas",
     "Upload failed" : "Unggahan gagal",
     "Uploading…" : "Menunggah…",
     "Limit to groups" : "Batasi ke grup",
     "Limit app usage to groups" : "Batas pemakaian aplikasi untuk grup",
-    "Cancel" : "Batal",
     "Enable" : "Aktifkan"
 },
 "nplurals=1; plural=0;");

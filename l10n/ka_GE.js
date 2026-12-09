@@ -25,11 +25,14 @@ OC.L10N.register(
     "Read only" : "მხოლოდ-კითხვადი",
     "Edit" : "შეცვლა",
     "Save" : "შენახვა",
+    "Name cannot be empty" : "სახელი ვერ იქნება ცარიელი",
+    "Cancel" : "გაუქმება",
+    "Rename" : "სახელის შეცვლა",
+    "Name" : "სახელი",
     "Select or drop files" : "აირჩიეთ ან გადმოიტანეთ ფაილები",
     "Upload failed" : "ატვირთვა ვერ განხორციელდა",
     "Uploading…" : "იტვირთება...",
     "Limit to groups" : "ლიმიტი ჯგუფებზე",
-    "Cancel" : "გაუქმება",
     "End-to-end encryption" : "End-to-end შიფრაცია"
 },
 "nplurals=2; plural=(n!=1);");

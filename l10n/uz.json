@@ -18,8 +18,10 @@
     "Edit" : "Tahrirlash",
     "Remove" : "O'chirish",
     "Save" : "Save",
-    "Uploading…" : "Yuklanmoqda...",
     "Cancel" : "Bekor qilish",
+    "Rename" : "Nomini o'zgartirish",
+    "Name" : "Nomi",
+    "Uploading…" : "Yuklanmoqda...",
     "Enable" : "Yoqish"
 },"pluralForm" :"nplurals=1; plural=0;"
 }

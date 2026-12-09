@@ -12,9 +12,11 @@
     "Edit" : "Änneren",
     "Remove" : "Ewechhuelen",
     "Save" : "Späicheren",
+    "Cancel" : "Cancel",
+    "Rename" : "Ëmbenennen",
+    "Name" : "Numm",
     "Upload failed" : "Eropluede feelgeschloen",
     "Uploading…" : "Lued erop …",
-    "Cancel" : "Cancel",
     "Enable" : "Aktivéieren"
 },"pluralForm" :"nplurals=2; plural=(n != 1);"
 }

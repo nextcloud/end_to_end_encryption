@@ -15,9 +15,11 @@ OC.L10N.register(
     "Edit" : "แก้ไข",
     "Remove" : "ลบออก",
     "Save" : "บันทึก",
+    "Cancel" : "ยกเลิก",
+    "Rename" : "เปลี่ยนชื่อ",
+    "Name" : "ชื่อ",
     "Upload failed" : "อัปโหลดล้มเหลว",
     "Uploading…" : "กำลังอัปโหลด…",
-    "Limit app usage to groups" : "จำกัดการใช้แอปสำหรับกลุ่ม",
-    "Cancel" : "ยกเลิก"
+    "Limit app usage to groups" : "จำกัดการใช้แอปสำหรับกลุ่ม"
 },
 "nplurals=1; plural=0;");

@@ -14,9 +14,11 @@ OC.L10N.register(
     "Edit" : "Änneren",
     "Remove" : "Ewechhuelen",
     "Save" : "Späicheren",
+    "Cancel" : "Cancel",
+    "Rename" : "Ëmbenennen",
+    "Name" : "Numm",
     "Upload failed" : "Eropluede feelgeschloen",
     "Uploading…" : "Lued erop …",
-    "Cancel" : "Cancel",
     "Enable" : "Aktivéieren"
 },
 "nplurals=2; plural=(n != 1);");

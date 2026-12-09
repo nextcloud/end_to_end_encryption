@@ -10,7 +10,9 @@ OC.L10N.register(
     "Close" : "Փակել",
     "Edit" : "մշակել",
     "Save" : "Պահպանել",
-    "Upload failed" : "Բեռնումն ձախողվեց",
-    "Cancel" : "չեղարկել"
+    "Cancel" : "չեղարկել",
+    "Rename" : "Վերանվանել",
+    "Name" : "Անուն",
+    "Upload failed" : "Բեռնումն ձախողվեց"
 },
 "nplurals=2; plural=(n != 1);");

@@ -42,6 +42,10 @@ OC.L10N.register(
     "Remove" : "Poista",
     "Share permissions" : "Jaon oikeudet",
     "Save" : "Tallenna",
+    "Name cannot be empty" : "Nimi ei voi olla tyhjä",
+    "Cancel" : "Peruuta",
+    "Rename" : "Nimeä uudelleen",
+    "Name" : "Nimi",
     "Select or drop files" : "Valitse tai pudota tiedostoja",
     "Upload failed" : "Lähetys epäonnistui",
     "Upload successful" : "Lähetys onnistui",
@@ -49,7 +53,6 @@ OC.L10N.register(
     "Saved groups" : "Tallennetut ryhmät",
     "Limit to groups" : "Rajoita ryhmiin",
     "Limit app usage to groups" : "Rajoita sovelluskäyttö ryhmiin",
-    "Cancel" : "Peruuta",
     "End-to-end encryption" : "Päästä päähän -salaus",
     "Enable" : "Käytä",
     "Delete existing encrypted files" : "Poista olemassa olevat salatut tiedostot"

@@ -22,9 +22,11 @@
     "Edit" : "Ẓreg",
     "Remove" : "Kkes",
     "Save" : "Sekles",
+    "Cancel" : "Cancel",
+    "Rename" : "Beddel isem",
+    "Name" : "Isem",
     "Upload failed" : "Tuccḍa deg usili",
     "Uploading…" : "Asali …",
-    "Cancel" : "Cancel",
     "Enable" : "Sermed"
 },"pluralForm" :"nplurals=2; plural=(n != 1);"
 }

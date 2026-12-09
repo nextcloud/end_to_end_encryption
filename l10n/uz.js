@@ -20,8 +20,10 @@ OC.L10N.register(
     "Edit" : "Tahrirlash",
     "Remove" : "O'chirish",
     "Save" : "Save",
-    "Uploading…" : "Yuklanmoqda...",
     "Cancel" : "Bekor qilish",
+    "Rename" : "Nomini o'zgartirish",
+    "Name" : "Nomi",
+    "Uploading…" : "Yuklanmoqda...",
     "Enable" : "Yoqish"
 },
 "nplurals=1; plural=0;");

@@ -18,11 +18,12 @@ OC.L10N.register(
     "Read only" : "Sólo lectura",
     "Edit" : "Editar",
     "Save" : "Guardar",
+    "Cancel" : "Cancel",
+    "Name" : "Nombre",
     "Select or drop files" : "Selecciona o suelta los archivos",
     "Upload failed" : "Falla en la carga",
     "Uploading…" : "Cargando...",
     "Limit to groups" : "Limitar a grupos",
-    "Cancel" : "Cancel",
     "End-to-end encryption" : "Encripción de punta-a-punta"
 },
 "nplurals=3; plural=n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;");

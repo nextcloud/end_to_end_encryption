@@ -24,9 +24,11 @@ OC.L10N.register(
     "Edit" : "Ẓreg",
     "Remove" : "Kkes",
     "Save" : "Sekles",
+    "Cancel" : "Cancel",
+    "Rename" : "Beddel isem",
+    "Name" : "Isem",
     "Upload failed" : "Tuccḍa deg usili",
     "Uploading…" : "Asali …",
-    "Cancel" : "Cancel",
     "Enable" : "Sermed"
 },
 "nplurals=2; plural=(n != 1);");

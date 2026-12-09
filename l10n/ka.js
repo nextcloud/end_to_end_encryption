@@ -24,13 +24,16 @@ OC.L10N.register(
     "Edit" : "Edit",
     "Remove" : "Remove",
     "Save" : "Save",
+    "Name cannot be empty" : "Name cannot be empty",
+    "Cancel" : "Cancel",
+    "Rename" : "სახელის გადარქმევა",
+    "Name" : "სახელი",
     "Select or drop files" : "Select or drop files",
     "Upload failed" : "Upload failed",
     "Upload successful" : "Upload successful",
     "Uploading…" : "Uploading…",
     "Limit to groups" : "Limit to groups",
     "Limit app usage to groups" : "Limit app usage to groups",
-    "Cancel" : "Cancel",
     "Enable" : "Enable"
 },
 "nplurals=2; plural=(n!=1);");

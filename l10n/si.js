@@ -11,7 +11,9 @@ OC.L10N.register(
     "Edit" : "සංස්කරණය",
     "Remove" : "ඉවත් කරන්න",
     "Save" : "සුරකින්න",
-    "Uploading…" : "උඩුගත වෙමින්…",
-    "Cancel" : "අවලංගු"
+    "Name cannot be empty" : "නම හිස් විය නොහැක",
+    "Cancel" : "අවලංගු",
+    "Name" : "නම",
+    "Uploading…" : "උඩුගත වෙමින්…"
 },
 "nplurals=2; plural=(n != 1);");

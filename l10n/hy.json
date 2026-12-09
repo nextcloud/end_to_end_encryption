@@ -8,7 +8,9 @@
     "Close" : "Փակել",
     "Edit" : "մշակել",
     "Save" : "Պահպանել",
-    "Upload failed" : "Բեռնումն ձախողվեց",
-    "Cancel" : "չեղարկել"
+    "Cancel" : "չեղարկել",
+    "Rename" : "Վերանվանել",
+    "Name" : "Անուն",
+    "Upload failed" : "Բեռնումն ձախողվեց"
 },"pluralForm" :"nplurals=2; plural=(n != 1);"
 }

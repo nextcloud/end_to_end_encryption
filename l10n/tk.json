@@ -10,7 +10,9 @@
     "Edit" : "Redaktirläň",
     "Remove" : "Aýyrmak",
     "Save" : "Saklamak",
-    "Uploading…" : "Ýüklenyas…",
-    "Cancel" : "ýatyrmak"
+    "Cancel" : "ýatyrmak",
+    "Rename" : "Adyny üýtgetmek",
+    "Name" : "Ady",
+    "Uploading…" : "Ýüklenyas…"
 },"pluralForm" :"nplurals=2; plural=(n != 1);"
 }

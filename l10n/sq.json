@@ -19,11 +19,13 @@
     "Edit" : "Përpuno",
     "Remove" : "Hiqe",
     "Save" : "Ruaj",
+    "Cancel" : "Anuloje",
+    "Rename" : "Riemërtoje",
+    "Name" : "Emër",
     "Select or drop files" : "Përzgjidh ose hiq skedarët",
     "Upload failed" : "Ngarkimi dështoi",
     "Uploading…" : "Po ngarkohet…",
     "Limit to groups" : "Kufizo grupet",
-    "Cancel" : "Anuloje",
     "End-to-end encryption" : "Enkriptim end-to-end ",
     "Enable" : "Aktivizoje"
 },"pluralForm" :"nplurals=2; plural=(n != 1);"

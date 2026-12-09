@@ -36,6 +36,9 @@ OC.L10N.register(
     "Edit" : "Modìfica",
     "Remove" : "Boga",
     "Save" : "Sarva",
+    "Name cannot be empty" : "Su nùmene non podet èssere isbòidu",
+    "Cancel" : "Annulla",
+    "Name" : "Nùmene",
     "Select or drop files" : "Sèbera o iscapa archìvios",
     "Upload failed" : "Carrigamentu faddidu",
     "Upload successful" : "Carrigamentu cumpletadu",
@@ -43,7 +46,6 @@ OC.L10N.register(
     "Upload encrypted files to {fileName}" : "Càrriga archìvios tzifrados a {fileName}",
     "Limit to groups" : "Lìmita a grupos",
     "Limit app usage to groups" : "Lìmita s'impreu de s'aplicatzione a grupos",
-    "Cancel" : "Annulla",
     "End-to-end encryption" : "Tzifradura end-to-end",
     "Enable" : "Ativa"
 },

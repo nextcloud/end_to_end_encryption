@@ -27,11 +27,14 @@ OC.L10N.register(
     "Read only" : "Nurlega",
     "Edit" : "Modifi",
     "Save" : "Konservi",
+    "Name cannot be empty" : "Nomo ne povas mapleni",
+    "Cancel" : "Cancel",
+    "Rename" : "Alinomi",
     "Select or drop files" : "Elekti aŭ demeti dosierojn",
     "Upload failed" : "Alŝuto malsukcesis",
     "Uploading…" : "Alŝutado…",
     "Limit to groups" : "Limigi al grupoj",
     "Limit app usage to groups" : "Limigi aplikaĵan uzon al grupoj",
-    "Cancel" : "Cancel"
+    "Enable" : "Ŝalti"
 },
 "nplurals=2; plural=(n != 1);");

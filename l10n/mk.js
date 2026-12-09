@@ -24,13 +24,16 @@ OC.L10N.register(
     "Edit" : "Уреди",
     "Remove" : "Отстрани ",
     "Save" : "Зачувај",
+    "Name cannot be empty" : "Името неможе да биде празно",
+    "Cancel" : "Откажи",
+    "Rename" : "Преименувај",
+    "Name" : "Име",
     "Select or drop files" : "Изберете или испуштете датотеки",
     "Upload failed" : "Прикачувањето не успеа",
     "Upload successful" : "Успешно прикачување",
     "Uploading…" : "Прикачување…",
     "Limit to groups" : "Ограничување на групи",
     "Limit app usage to groups" : "Ограничување за користење на апликации во групи",
-    "Cancel" : "Откажи",
     "Enable" : "Овозможи"
 },
 "nplurals=2; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : 1;");

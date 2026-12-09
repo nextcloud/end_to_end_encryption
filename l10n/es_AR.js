@@ -21,11 +21,13 @@ OC.L10N.register(
     "Edit" : "Editar",
     "Remove" : "Eliminar",
     "Save" : "Guardar",
+    "Cancel" : "Cancel",
+    "Rename" : "Renombrar",
+    "Name" : "Nombre",
     "Select or drop files" : "Seleccione o suelte los archivos",
     "Upload failed" : "Falla en la carga",
     "Uploading…" : "Subiendo…",
     "Limit to groups" : "Limitar a grupos",
-    "Cancel" : "Cancel",
     "Enable" : "Activar"
 },
 "nplurals=3; plural=n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;");

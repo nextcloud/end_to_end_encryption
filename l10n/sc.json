@@ -34,6 +34,9 @@
     "Edit" : "Modìfica",
     "Remove" : "Boga",
     "Save" : "Sarva",
+    "Name cannot be empty" : "Su nùmene non podet èssere isbòidu",
+    "Cancel" : "Annulla",
+    "Name" : "Nùmene",
     "Select or drop files" : "Sèbera o iscapa archìvios",
     "Upload failed" : "Carrigamentu faddidu",
     "Upload successful" : "Carrigamentu cumpletadu",
@@ -41,7 +44,6 @@
     "Upload encrypted files to {fileName}" : "Càrriga archìvios tzifrados a {fileName}",
     "Limit to groups" : "Lìmita a grupos",
     "Limit app usage to groups" : "Lìmita s'impreu de s'aplicatzione a grupos",
-    "Cancel" : "Annulla",
     "End-to-end encryption" : "Tzifradura end-to-end",
     "Enable" : "Ativa"
 },"pluralForm" :"nplurals=2; plural=(n != 1);"

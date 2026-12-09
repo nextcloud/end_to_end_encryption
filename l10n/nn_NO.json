@@ -13,8 +13,10 @@
     "Edit" : "Rediger",
     "Remove" : "Fjern",
     "Save" : "Lagre",
-    "Upload failed" : "Feil ved opplasting",
     "Cancel" : "Cancel",
+    "Rename" : "Endra namn",
+    "Name" : "Namn",
+    "Upload failed" : "Feil ved opplasting",
     "Enable" : "SLå på"
 },"pluralForm" :"nplurals=2; plural=(n != 1);"
 }

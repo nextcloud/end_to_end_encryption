@@ -21,13 +21,16 @@ OC.L10N.register(
     "Edit" : "Chỉnh sửa",
     "Remove" : "Xoá",
     "Save" : "Lưu",
+    "Name cannot be empty" : "Tên không thể trống",
+    "Cancel" : "Hủy",
+    "Rename" : "Đổi tên",
+    "Name" : "Tên",
     "Select or drop files" : "Chọn hoặc thả tập tin",
     "Upload failed" : "Tải lên thất bại",
     "Upload successful" : "Tải lên thành công",
     "Uploading…" : "Đang tải lên…",
     "Limit to groups" : "Giới hạn nhóm",
     "Limit app usage to groups" : "Giới hạn sử dụng ứng dụng cho các nhóm",
-    "Cancel" : "Hủy",
     "Enable" : "Bật"
 },
 "nplurals=1; plural=0;");
