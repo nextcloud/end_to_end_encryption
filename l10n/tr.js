@@ -190,7 +190,6 @@ OC.L10N.register(
     "You should only reset your end-to-end encryption keys if you lost your secure key words (mnemonic)." : "Uçtan uca şifreleme anahtarlarınızı yalnızca güvenli anahtar sözcüklerinizi (anımsatıcı) kaybettiyseniz sıfırlamanız gerekir.",
     "Check on all connected devices if you can retrieve your mnemonic." : "Bağlı tüm aygıtlardan anımsatıcınızı alıp alamadığınızı denetleyin.",
     "Any still connected device might cause problems after deleting the keys, so it is better to disconnect and reconnect the devices again." : "Anahtarlar silindikten sonra bağlı olan aygıtlarla ilgili sorun çıkabilir. Bu nedenle aygıtların bağlantısını kesip yeniden bağlantı kurmak daha iyidir.",
-    "Delete existing encrypted files" : "Var olan şifrelenmiş dosyalar silinsin",
     "Recipients: {users}" : "Alıcılar: {users}",
     "Debug encryption" : "Hata ayıklama şifrelemesi",
     "Preparing download for {file}" : "{file} için indirme hazırlanıyor",

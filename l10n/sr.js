@@ -84,7 +84,6 @@ OC.L10N.register(
     "You should only reset your end-to-end encryption keys if you lost your secure key words (mnemonic)." : "Кључеве шифровања од-краја-до-краја би требало да ресетујете само ако сте изгубили ваше речи безбедносног кључа (подсетника)",
     "Check on all connected devices if you can retrieve your mnemonic." : "Проверите на свим повезаним уређајима могућност да дођете до свог подсетника.",
     "Any still connected device might cause problems after deleting the keys, so it is better to disconnect and reconnect the devices again." : "Неки још увек повезани уређај може да направи проблеме након брисања кључева, тако да је боље да се веза прекине, па да се уређаји поново повежу.",
-    "Delete existing encrypted files" : "Обриши постојеће шифроване фајлове",
     "Download unencrypted" : "Преузми дешифровано"
 },
 "nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);");

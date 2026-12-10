@@ -186,7 +186,6 @@ OC.L10N.register(
     "You should only reset your end-to-end encryption keys if you lost your secure key words (mnemonic)." : "Palun lähtesta läbiva krüptimise võtmed vaid siis, kui s oled kaotanud oma salafraasi (mnemofraasi).",
     "Check on all connected devices if you can retrieve your mnemonic." : "Kui sul on mitu seotud seadet, siis palun vaata, kas mõnest neist saad oma mnemofraasi kätte.",
     "Any still connected device might cause problems after deleting the keys, so it is better to disconnect and reconnect the devices again." : "Peale võtmete lähtestamist võib ühendatud seadmetes tekkida krüptovigu. Kindluse mõttes palun katkesta nende ühendused ja loo uuesti.",
-    "Delete existing encrypted files" : "Kustuta olemasolevad krüptitud failid",
     "Confirm and reset end-to-end encryption" : "Kinnita ja lähtesta läbiv krüptimine",
     "Recipients: {users}" : "Saajad: {users}",
     "Preparing download for {file}" : "Valmistun „{file}“ faili allalaadimiseks",

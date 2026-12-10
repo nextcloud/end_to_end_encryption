@@ -52,8 +52,10 @@ OC.L10N.register(
     "Save" : "Desa",
     "Enter your 12 words mnemonic" : "Introduïu el vostre mnemotècnic de 12 paraules",
     "Decrypting your files in the browser can weaken security" : "Desxifrar els fitxers al navegador pot debilitar la seguretat",
+    "Name cannot be empty" : "El nom no pot estar buit",
     "Cancel" : "Cancel·la",
     "Rename" : "Canviar el nom",
+    "Name" : "Nom",
     "Select or drop files" : "Selecciona o deixa anar els fitxers",
     "Upload failed" : "S'ha produït un error durant la pujada",
     "Upload successful" : "S'ha pujat correctament",
@@ -79,7 +81,6 @@ OC.L10N.register(
     "You should only reset your end-to-end encryption keys if you lost your secure key words (mnemonic)." : "Només hauríeu de restablir les vostres claus de xifratge d'extrem a extrem si heu perdut les vostres paraules clau segures (recordatori).",
     "Check on all connected devices if you can retrieve your mnemonic." : "Comproveu a tots els dispositius connectats si podeu recuperar el vostre recordatori.",
     "Any still connected device might cause problems after deleting the keys, so it is better to disconnect and reconnect the devices again." : "Qualsevol dispositiu encara connectat pot causar problemes després de suprimir les claus, per la qual cosa és millor desconnectar i tornar a connectar els dispositius.",
-    "Delete existing encrypted files" : "Suprimeix els fitxers xifrats existents",
     "Download unencrypted" : "Baixa sense xifrar"
 },
 "nplurals=2; plural=(n != 1);");

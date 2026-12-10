@@ -79,7 +79,6 @@ OC.L10N.register(
     "You should only reset your end-to-end encryption keys if you lost your secure key words (mnemonic)." : "Csak akkor állítsa alaphelyzetbe a végpontok közti titkosítási kulcsait, ha elvesztette a biztonságos kulcsszavait (mnemonikus kódját).",
     "Check on all connected devices if you can retrieve your mnemonic." : "Nézze meg az összes kapcsolódó eszközét, hogy vissza tudja-e szerezni a mnemonikus kódját.",
     "Any still connected device might cause problems after deleting the keys, so it is better to disconnect and reconnect the devices again." : "Minden továbbra is csatlakoztatott eszköz problémát okozhat a kulcsok törlése után, így érdemes bontani velük a kapcsolatot, majd újrakapcsolódni.",
-    "Delete existing encrypted files" : "Meglévő titkosított fájlok törlése",
     "New encrypted folder" : "Új titkosított mappa"
 },
 "nplurals=2; plural=(n != 1);");

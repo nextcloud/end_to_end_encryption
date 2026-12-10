@@ -188,7 +188,6 @@
     "You should only reset your end-to-end encryption keys if you lost your secure key words (mnemonic)." : "Níor cheart duit d’eochracha criptithe ceann go ceann a athshocrú ach amháin má chaill tú d’eochairfhocail slán (mnemonic).",
     "Check on all connected devices if you can retrieve your mnemonic." : "Seiceáil ar gach gléas nasctha an féidir leat do chuimhneachán a aisghabháil.",
     "Any still connected device might cause problems after deleting the keys, so it is better to disconnect and reconnect the devices again." : "D'fhéadfadh fadhbanna a bheith ag baint le haon ghléas atá fós nasctha tar éis na heochracha a scriosadh, mar sin is fearr na gléasanna a dhínascadh agus a athcheangal arís.",
-    "Delete existing encrypted files" : "Scrios comhaid criptithe atá ann cheana féin",
     "Recipients: {users}" : "Faighteoirí: {users}",
     "Debug encryption" : "Dífhabhtaigh an criptiú",
     "Preparing download for {file}" : "Ag ullmhú íoslódáil do {file}",

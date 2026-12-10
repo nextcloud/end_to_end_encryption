@@ -143,6 +143,10 @@
     "Enter your 12 words mnemonic" : "Voer je geheugensteun van 12 woorden in",
     "Decrypting your files in the browser can weaken security" : "Bestanden ontsleutelen in de browser kan de beveiliging verzwakken",
     "Name cannot be empty" : "Naam mag niet leeg zijn",
+    "A file or folder with this name already exists" : "Er bestaat al een bestand of map met deze naam",
+    "\"{char}\" is not allowed in names" : "\"{char}\" is niet toegestaan in namen",
+    "Name cannot end with \"{extension}\"" : "Naam kan niet eindigen op \"{extension}\"",
+    "Name is invalid" : "Naam is ongeldig",
     "Cancel" : "Annuleren",
     "Rename" : "Hernoemen",
     "Name" : "Naam",
@@ -193,7 +197,6 @@
     "You should only reset your end-to-end encryption keys if you lost your secure key words (mnemonic)." : "Stel je sleutels voor end-to-end-versleuteling alleen opnieuw in als je je beveiligde sleutelwoorden (geheugensteun) kwijt bent.",
     "Check on all connected devices if you can retrieve your mnemonic." : "Controleer op alle verbonden apparaten of je je geheugensteun nog kunt ophalen.",
     "Any still connected device might cause problems after deleting the keys, so it is better to disconnect and reconnect the devices again." : "Apparaten die nog verbonden zijn, kunnen na het verwijderen van de sleutels problemen geven. Je kunt ze daarom beter loskoppelen en opnieuw verbinden.",
-    "Delete existing encrypted files" : "Bestaande versleutelde bestanden verwijderen",
     "Confirm and reset end-to-end encryption" : "End-to-end-versleuteling bevestigen en opnieuw instellen",
     "Recipients: {users}" : "Ontvangers: {users}",
     "Debug encryption" : "Versleuteling debuggen",
@@ -216,6 +219,7 @@
     "You are not allowed to upload files to this share." : "Je mag geen bestanden uploaden naar deze deling.",
     "The share does not exist anymore." : "De deling bestaat niet meer.",
     "The connection to the server was lost. Please check your network connection and try again." : "De verbinding met de server is verbroken. Controleer je netwerkverbinding en probeer het opnieuw.",
-    "An unexpected error occurred while uploading the file." : "Er is een onverwachte fout opgetreden bij het uploaden van het bestand."
+    "An unexpected error occurred while uploading the file." : "Er is een onverwachte fout opgetreden bij het uploaden van het bestand.",
+    "Could not rename \"{name}\"" : "Kan \"{name}\" niet hernoemen"
 },"pluralForm" :"nplurals=2; plural=(n != 1);"
 }

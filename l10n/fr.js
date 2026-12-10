@@ -184,7 +184,6 @@ OC.L10N.register(
     "You should only reset your end-to-end encryption keys if you lost your secure key words (mnemonic)." : "Vous ne devez réinitialiser vos clés de chiffrement de bout en bout que si vous avez perdu vos mots-clés sécurisés (phrase secrète).",
     "Check on all connected devices if you can retrieve your mnemonic." : "Vérifiez sur tous les appareils connectés si vous pouvez récupérer votre phrase secrète",
     "Any still connected device might cause problems after deleting the keys, so it is better to disconnect and reconnect the devices again." : "Tout appareil encore connecté peut causer des problèmes après la suppression des clés, il est donc préférable de déconnecter et de reconnecter les appareils à nouveau.",
-    "Delete existing encrypted files" : "Supprimer les fichiers chiffrés existants",
     "Recipients: {users}" : "Destinataires : {users}",
     "Debug encryption" : "Déboguer le chiffrement",
     "Preparing download for {file}" : "Préparation du téléchargement de {file}",

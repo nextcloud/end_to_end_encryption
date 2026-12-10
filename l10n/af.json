@@ -1,0 +1,15 @@
+{ "translations": {
+    "Submit" : "Dien in",
+    "Continue" : "Gaan voort",
+    "Download" : "Laai af",
+    "Summary" : "Opsomming",
+    "Folder" : "Vouer",
+    "File" : "Lêer",
+    "Email address" : "E-posadres",
+    "Close" : "Close",
+    "Read only" : "Leesalleen",
+    "Save" : "Bewaar",
+    "Name cannot be empty" : "Naam kan nie leeg wees nie",
+    "Cancel" : "Cancel"
+},"pluralForm" :"nplurals=2; plural=(n != 1);"
+}

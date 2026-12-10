@@ -133,7 +133,6 @@ OC.L10N.register(
     "You should only reset your end-to-end encryption keys if you lost your secure key words (mnemonic)." : "شما فقط در صورتی باید کلیدهای رمزگذاری سرتاسری خود را بازنشانی کنید که کلمات کلیدی امن (mnemonic) خود را گم کرده باشید.",
     "Check on all connected devices if you can retrieve your mnemonic." : "در تمام دستگاه‌های متصل بررسی کنید که آیا می‌توانید mnemonic خود را بازیابی کنید.",
     "Any still connected device might cause problems after deleting the keys, so it is better to disconnect and reconnect the devices again." : "هر دستگاه هنوز متصل ممکن است پس از حذف کلیدها مشکل ایجاد کند، بنابراین بهتر است دستگاه‌ها را دوباره قطع و وصل کنید.",
-    "Delete existing encrypted files" : "حذف فایل‌های رمزگذاری‌شده موجود",
     "Preparing download for {file}" : "آماده‌سازی دانلود برای {file}",
     "Download unencrypted" : "دانلود بدون رمزگذاری",
     "New encrypted folder" : "پوشه رمزگذاری‌شده جدید",

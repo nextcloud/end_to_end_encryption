@@ -145,8 +145,13 @@ OC.L10N.register(
     "Enter your 12 words mnemonic" : "Die 12-Wörter-Gedächtnisstütze eingeben",
     "Decrypting your files in the browser can weaken security" : "Das Entschlüsseln deiner Dateien im Browser kann unsicher sein",
     "Name cannot be empty" : "Der Name darf nicht leer sein",
+    "A file or folder with this name already exists" : "Eine Datei oder ein Ordner mit diesem Namen existiert bereits",
+    "\"{char}\" is not allowed in names" : "\"{char}\" ist in Namen unzulässig",
+    "Name cannot end with \"{extension}\"" : "Name darf nicht auf \"{extension}\" enden",
+    "Name is invalid" : "Name ist ungültig",
     "Cancel" : "Abbrechen",
     "Rename" : "Umbenennen",
+    "Name" : "Name",
     "All files failed to upload." : "Alle Dateien konnten nicht hochgeladen werden.",
     "Some files failed to upload." : "Einige Dateien konnten nicht hochgeladen werden.",
     "The upload completed, but the file drop is still being processed on the server." : "Der Upload ist abgeschlossen, die Dateiablage wird jedoch noch auf dem Server verarbeitet.",
@@ -194,7 +199,6 @@ OC.L10N.register(
     "You should only reset your end-to-end encryption keys if you lost your secure key words (mnemonic)." : "Du solltest deine Ende-zu-Ende-Verschlüsselungsschlüssel nur zurücksetzen, wenn du deine sicheren Schlüsselwörter (Gedächtnisstütze) verloren hast.",
     "Check on all connected devices if you can retrieve your mnemonic." : "Prüfe auf allen angeschlossenen Geräten, ob du deine Gedächtnisstütze abrufen kannst.",
     "Any still connected device might cause problems after deleting the keys, so it is better to disconnect and reconnect the devices again." : "Jedes noch angeschlossene Gerät könnte nach dem Löschen der Schlüssel Probleme verursachen, daher ist es besser, die Geräte zu trennen und erneut anzuschließen.",
-    "Delete existing encrypted files" : "Vorhandene verschlüsselte Dateien löschen",
     "Confirm and reset end-to-end encryption" : "Bestätigen und Ende-zu-Ende-Verschlüsselung zurücksetzen",
     "Recipients: {users}" : "Empfänger: {users}",
     "Debug encryption" : "Verschlüsselung debuggen",
@@ -217,6 +221,7 @@ OC.L10N.register(
     "You are not allowed to upload files to this share." : "Du darfst keine Dateien in diese Freigabe hochladen.",
     "The share does not exist anymore." : "Der Freigabe existiert nicht mehr.",
     "The connection to the server was lost. Please check your network connection and try again." : "Die Verbindung zum Server ist verloren gegangen. Bitte die Netzwerkverbindung überprüfen und es erneut versuchen.",
-    "An unexpected error occurred while uploading the file." : "Beim Hochladen der Datei ist ein unerwarteter Fehler aufgetreten."
+    "An unexpected error occurred while uploading the file." : "Beim Hochladen der Datei ist ein unerwarteter Fehler aufgetreten.",
+    "Could not rename \"{name}\"" : "\"{name}\" konnte nicht umbenannt werden"
 },
 "nplurals=2; plural=(n != 1);");

@@ -16,6 +16,8 @@ OC.L10N.register(
     "Edit" : "Embann",
     "Save" : "Enrollañ",
     "Cancel" : "Nullañ",
+    "Rename" : "Adenvel",
+    "Name" : "Anv",
     "Upload failed" : "Pellkasaden c'hwitet",
     "Uploading…" : "O pellkas",
     "Limit to groups" : "Nemet d'ar strolladoù",

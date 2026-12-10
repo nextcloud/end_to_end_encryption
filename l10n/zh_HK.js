@@ -145,6 +145,10 @@ OC.L10N.register(
     "Enter your 12 words mnemonic" : "輸入您的 12 個字助記字串",
     "Decrypting your files in the browser can weaken security" : "在瀏覽器中解密您的文件可能會削弱安全性。",
     "Name cannot be empty" : "名稱不能空白",
+    "A file or folder with this name already exists" : "已有此名稱的檔案或資料夾",
+    "\"{char}\" is not allowed in names" : "名稱中不允許出現「{char}」",
+    "Name cannot end with \"{extension}\"" : "名稱不能以「{extension}」結尾。",
+    "Name is invalid" : "名稱無效",
     "Cancel" : "取消",
     "Rename" : "重新命名",
     "Name" : "名字",
@@ -195,7 +199,6 @@ OC.L10N.register(
     "You should only reset your end-to-end encryption keys if you lost your secure key words (mnemonic)." : "您應該只在您遺失了安全關鍵字（助記詞）時，才重設您的端到端加密金鑰。",
     "Check on all connected devices if you can retrieve your mnemonic." : "檢查所有連接的裝置是否可以檢索助記詞。",
     "Any still connected device might cause problems after deleting the keys, so it is better to disconnect and reconnect the devices again." : "刪除密鑰後任何仍然連接的裝置都可能會導致問題，因此最好斷開並重新連接裝置。",
-    "Delete existing encrypted files" : "刪除現有的加密檔案",
     "Confirm and reset end-to-end encryption" : "確認及重設端到端加密",
     "Recipients: {users}" : "接收者：{users}",
     "Debug encryption" : "偵錯加密",
@@ -218,6 +221,7 @@ OC.L10N.register(
     "You are not allowed to upload files to this share." : "你無權上傳檔案至此分享。",
     "The share does not exist anymore." : "此分享已不存在。",
     "The connection to the server was lost. Please check your network connection and try again." : "與伺服器的連線已中斷。請檢查你的網絡連線，然後再試一次。",
-    "An unexpected error occurred while uploading the file." : "上傳檔案時發生非預期的錯誤。"
+    "An unexpected error occurred while uploading the file." : "上傳檔案時發生非預期的錯誤。",
+    "Could not rename \"{name}\"" : "無法重新命名「{name}」"
 },
 "nplurals=1; plural=0;");

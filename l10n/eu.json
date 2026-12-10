@@ -74,7 +74,6 @@
     "Once your end-to-end encryption keys are reset, all files stored in your encrypted folder will be inaccessible." : "Zure muturretik muturrerako zifratze gakoak berrezartzen direnean, zifratutako karpetan dauden fitxategi guztiak helezinak izango dira.",
     "You should only reset your end-to-end encryption keys if you lost your secure key words (mnemonic)." : "Zure muturretik muturrerako zifratze gakoak gako-hitz seguruak (mnemonikoak) galdu badituzu soilik berrezarri beharko zenituzke.",
     "Check on all connected devices if you can retrieve your mnemonic." : "Egiaztatu zure konektatutako gailu guztietan zure mnemonikoa berreskuratu ahal baduzun.",
-    "Any still connected device might cause problems after deleting the keys, so it is better to disconnect and reconnect the devices again." : "Edozein konektatutako gailuek arazoak sor ditzakete gakoak ezabatu ostean. Hobeto da gailuak deskonektatu eta berriro konektatzea.",
-    "Delete existing encrypted files" : "Ezabatu dauden fitxategi enkriptatuak"
+    "Any still connected device might cause problems after deleting the keys, so it is better to disconnect and reconnect the devices again." : "Edozein konektatutako gailuek arazoak sor ditzakete gakoak ezabatu ostean. Hobeto da gailuak deskonektatu eta berriro konektatzea."
 },"pluralForm" :"nplurals=2; plural=(n != 1);"
 }

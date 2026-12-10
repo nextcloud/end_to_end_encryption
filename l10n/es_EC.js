@@ -66,7 +66,6 @@ OC.L10N.register(
     "Once your end-to-end encryption keys are reset, all files stored in your encrypted folder will be inaccessible." : "Una vez que se restablezcan tus claves de cifrado de extremo a extremo, todos los archivos almacenados en tu carpeta cifrada serán inaccesibles.",
     "You should only reset your end-to-end encryption keys if you lost your secure key words (mnemonic)." : "Debes restablecer tus claves de cifrado de extremo a extremo solo si has perdido tus palabras clave seguras (mnemotécnicas).",
     "Check on all connected devices if you can retrieve your mnemonic." : "Verifica en todos los dispositivos conectados si puedes recuperar tu mnemotécnico.",
-    "Any still connected device might cause problems after deleting the keys, so it is better to disconnect and reconnect the devices again." : "Cualquier dispositivo aún conectado puede causar problemas después de eliminar las claves, así que es mejor desconectar y volver a conectar los dispositivos nuevamente.",
-    "Delete existing encrypted files" : "Eliminar archivos cifrados existentes"
+    "Any still connected device might cause problems after deleting the keys, so it is better to disconnect and reconnect the devices again." : "Cualquier dispositivo aún conectado puede causar problemas después de eliminar las claves, así que es mejor desconectar y volver a conectar los dispositivos nuevamente."
 },
 "nplurals=3; plural=n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;");

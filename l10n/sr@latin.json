@@ -1,9 +1,13 @@
 { "translations": {
     "Internal error" : "Interna greška",
+    "Submit" : "Pošalji",
     "Folder name" : "Naziv fascikle",
     "Download" : "Preuzmi",
     "Failed" : "Nije uspelo",
+    "Summary" : "Sumarno",
     "File" : "Fajl",
+    "Email address" : "Adresa e-pošte",
+    "Permissions" : "Dozvole",
     "Note to recipient" : "Beleška primaocu",
     "Close" : "Zatvori",
     "Edit" : "Izmeni",

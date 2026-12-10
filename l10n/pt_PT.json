@@ -114,7 +114,6 @@
     "Once your end-to-end encryption keys are reset, all files stored in your encrypted folder will be inaccessible." : "Depois que suas chaves de criptografia de ponta-a-ponta forem redefinidas, todos os arquivos armazenados em sua pasta criptografada ficarão inacessíveis.",
     "Check on all connected devices if you can retrieve your mnemonic." : "Verifique em todos os dispositivos conectados se você pode recuperar seu mnemônico.",
     "Any still connected device might cause problems after deleting the keys, so it is better to disconnect and reconnect the devices again." : "Qualquer dispositivo ainda conectado pode causar problemas após a exclusão das chaves, portanto, é melhor desconectar e reconectar os dispositivos novamente.",
-    "Delete existing encrypted files" : "Excluir arquivos criptografados existentes",
     "Preparing download for {file}" : "Preparando o download para {file}",
     "Download unencrypted" : "Transferir sem encriptação",
     "Creating new encrypted folder: Cancelled" : "Criação da nova pasta criptografada: Cancelada",

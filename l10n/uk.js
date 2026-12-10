@@ -134,7 +134,6 @@ OC.L10N.register(
     "You should only reset your end-to-end encryption keys if you lost your secure key words (mnemonic)." : "Рекомендується скидати ключі наскрізного шифрування, лише якщо ви загубили парольну фразу на ключі безпеки.",
     "Check on all connected devices if you can retrieve your mnemonic." : "Перевірте всі під'єднані пристрої, з яких можна отримати парольну фразу.",
     "Any still connected device might cause problems after deleting the keys, so it is better to disconnect and reconnect the devices again." : "На всіх під'єднаних пристроях можуть виникнути помилки після вилучення ключів, тому радимо вам від'єднати пристрої та приєднати їх повторно.",
-    "Delete existing encrypted files" : "Вилучити наявні зашифровані файли",
     "Preparing download for {file}" : "Підготовка до звантаження {file}",
     "Download unencrypted" : "Завантажити незашифровані",
     "New encrypted folder" : "Новий зашифрований каталог",

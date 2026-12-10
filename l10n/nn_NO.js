@@ -2,6 +2,7 @@ OC.L10N.register(
     "end_to_end_encryption",
     {
     "Internal error" : "Intern feil",
+    "Submit" : "Send inn",
     "Create folder" : "Opprett mappe",
     "Folder name" : "Katalognavn",
     "Continue" : "Gå vidare",
@@ -11,6 +12,8 @@ OC.L10N.register(
     "Folder" : "Mappe",
     "File" : "Fil",
     "Email share" : "Del via e-post",
+    "Email address" : "E-postadresse",
+    "Permissions" : "Løyve",
     "Close" : "Lat att",
     "Edit" : "Rediger",
     "Remove" : "Fjern",

@@ -49,7 +49,10 @@
     "Save" : "حفظ",
     "Enter your 12 words mnemonic" : "أدخِل الكلمات الاختزالية الـ 12  ",
     "Decrypting your files in the browser can weaken security" : "فك تشفير ملفاتك في مستعرض الويب يمكن أن يتسبب في إضعاف الأمان",
+    "Name cannot be empty" : "لا يمكن أن يكون الاسم فارغاً",
     "Cancel" : "إلغاء",
+    "Rename" : "إعادة التسمية",
+    "Name" : "الاسم",
     "Select or drop files" : "اختر أو اسحب ملفات",
     "Upload successful" : "تمّ الرفع بنجاحٍ",
     "Uploading…" : "يتم الرفع…",
@@ -74,7 +77,6 @@
     "You should only reset your end-to-end encryption keys if you lost your secure key words (mnemonic)." : "يجب عليك فقط إعادة تعيين مفاتيح التشفير الطرفي  إذا فقدت كلمات مرورك الآمنة (العبارة الاستذكارية mnemonic).",
     "Check on all connected devices if you can retrieve your mnemonic." : "تحقق من جميع الأجهزة المتصلة إذا كان بإمكانك استرداد  عبارتك الاستذكارية mnemonic.",
     "Any still connected device might cause problems after deleting the keys, so it is better to disconnect and reconnect the devices again." : "قد يتسبب أي جهاز لا يزال متصلاً في حدوث مشكلات بعد حذف المفاتيح، لذلك من الأفضل فصل جميع الأجهزة وإعادة توصيلها مرة أخرى.",
-    "Delete existing encrypted files" : "حذف الملفات المشفرة الحالية",
     "Download unencrypted" : "تنزيل غير مشفر"
 },"pluralForm" :"nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;"
 }

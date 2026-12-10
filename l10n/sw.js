@@ -101,7 +101,6 @@ OC.L10N.register(
     "You should only reset your end-to-end encryption keys if you lost your secure key words (mnemonic)." : "Unapaswa tu kuweka upya funguo zako za usimbaji-mwisho-hadi-mwisho ikiwa umepoteza maneno yako muhimu salama (mnemonic).",
     "Check on all connected devices if you can retrieve your mnemonic." : "Angalia vifaa vyote vilivyounganishwa ikiwa unaweza kurejesha kumbukumbu yako",
     "Any still connected device might cause problems after deleting the keys, so it is better to disconnect and reconnect the devices again." : "Kifaa chochote ambacho bado kimeunganishwa kinaweza kusababisha matatizo baada ya kufuta funguo, kwa hivyo ni bora kukata muunganisho na kuunganisha tena vifaa.",
-    "Delete existing encrypted files" : "Futa faili zilizopo zilizosimbwa",
     "Download unencrypted" : "Pakua bila usimbaji fiche",
     "New encrypted folder" : "Folda mpya iliyosimbwa kwa njia fiche",
     "Creating new encrypted folder: Cancelled" : "Kuunda folda mpya iliyosimbwa kwa njia fiche: Kumeghairiwa",

@@ -29,6 +29,8 @@ OC.L10N.register(
     "Remove" : "Выдаліць",
     "Save" : "Захаваць",
     "Cancel" : "Скасаваць",
+    "Rename" : "Перайменаваць",
+    "Name" : "Назва",
     "Uploaded files" : "Запампаваныя файлы",
     "Uploading…" : "Запампоўванне…",
     "Saved groups" : "Захаваныя групы",

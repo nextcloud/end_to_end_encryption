@@ -145,9 +145,13 @@ OC.L10N.register(
     "Enter your 12 words mnemonic" : "Введите мнемоническую фразу из 12 слов",
     "Decrypting your files in the browser can weaken security" : "Расшифровка файлов в браузере может ослабить безопасность",
     "Name cannot be empty" : "Имя не может быть пустым",
+    "A file or folder with this name already exists" : "Файл или папка с таким именем уже существует",
+    "\"{char}\" is not allowed in names" : "Символ «{char}» нельзя использовать в именах",
+    "Name cannot end with \"{extension}\"" : "Имя не может заканчиваться на «{extension}»",
+    "Name is invalid" : "Недопустимое имя",
     "Cancel" : "Отмена",
     "Rename" : "Переименовать",
-    "Name" : "Название",
+    "Name" : "Имя",
     "All files failed to upload." : "Не удалось загрузить ни один файл.",
     "Some files failed to upload." : "Некоторые файлы не удалось загрузить.",
     "The upload completed, but the file drop is still being processed on the server." : "Загрузка завершена, но сервер ещё обрабатывает принятые файлы.",
@@ -195,7 +199,6 @@ OC.L10N.register(
     "You should only reset your end-to-end encryption keys if you lost your secure key words (mnemonic)." : "Сбрасывайте ключи сквозного шифрования, только если потеряли мнемоническую фразу.",
     "Check on all connected devices if you can retrieve your mnemonic." : "Проверьте на всех подключённых устройствах, можно ли восстановить мнемоническую фразу.",
     "Any still connected device might cause problems after deleting the keys, so it is better to disconnect and reconnect the devices again." : "Любое всё ещё подключённое устройство может вызвать проблемы после удаления ключей, поэтому лучше отключить устройства и подключить их заново.",
-    "Delete existing encrypted files" : "Удалить существующие зашифрованные файлы",
     "Confirm and reset end-to-end encryption" : "Подтвердить и сбросить сквозное шифрование",
     "Recipients: {users}" : "Получатели: {users}",
     "Debug encryption" : "Отладка шифрования",
@@ -218,6 +221,7 @@ OC.L10N.register(
     "You are not allowed to upload files to this share." : "Вам не разрешено загружать файлы в этот общий ресурс.",
     "The share does not exist anymore." : "Общий ресурс больше не существует.",
     "The connection to the server was lost. Please check your network connection and try again." : "Соединение с сервером потеряно. Проверьте подключение к сети и повторите попытку.",
-    "An unexpected error occurred while uploading the file." : "При загрузке файла произошла непредвиденная ошибка."
+    "An unexpected error occurred while uploading the file." : "При загрузке файла произошла непредвиденная ошибка.",
+    "Could not rename \"{name}\"" : "Не удалось переименовать «{name}»"
 },
 "nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || (n%100>=11 && n%100<=14)? 2 : 3);");

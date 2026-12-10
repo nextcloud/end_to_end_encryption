@@ -35,7 +35,10 @@ OC.L10N.register(
     "Edit" : "Editar",
     "Remove" : "Quitar",
     "Save" : "Guardar",
+    "Name cannot be empty" : "El nome nun pue tar baleru",
     "Cancel" : "Encaboxar",
+    "Rename" : "Renomar",
+    "Name" : "Nome",
     "Select or drop files" : "Seleiciona o suelta los ficheros",
     "Upload failed" : "Xuba fallida",
     "Uploading…" : "Xubiendo…",
@@ -45,7 +48,6 @@ OC.L10N.register(
     "End-to-end encryption keys reset" : "Reafitáronse les claves del cifráu d'estremu a estremu",
     "Unable to reset end-to-end encryption" : "Nun ye posible reafitar el cifráu d'estremu a estremu",
     "End-to-end encryption" : "Cifráu d'estremu a estremu",
-    "Enable" : "Activar",
-    "Delete existing encrypted files" : "Desaniciar los ficheros cifraos esistentes"
+    "Enable" : "Activar"
 },
 "nplurals=2; plural=(n != 1);");

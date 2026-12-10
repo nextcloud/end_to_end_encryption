@@ -151,7 +151,6 @@ OC.L10N.register(
     "You should only reset your end-to-end encryption keys if you lost your secure key words (mnemonic)." : "Ar trebui să-ți resetezi cheile de criptare end-to-end doar dacă ai pierdut cuvintele-cheie de securitate (fraza mnemonică).",
     "Check on all connected devices if you can retrieve your mnemonic." : "Verifică pe toate dispozitivele conectate dacă îți poți recupera fraza mnemonică.",
     "Any still connected device might cause problems after deleting the keys, so it is better to disconnect and reconnect the devices again." : "Dispozitivele încă conectate ar putea cauza probleme după ștergerea cheilor, așa că e mai bine să le deconectezi și să le reconectezi.",
-    "Delete existing encrypted files" : "Șterge fișierele criptate existente",
     "Preparing download for {file}" : "Se pregătește descărcarea pentru {file}",
     "Download unencrypted" : "Descarcă necriptat",
     "New encrypted folder" : "Dosar criptat nou",

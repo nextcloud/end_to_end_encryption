@@ -189,7 +189,6 @@
     "You should only reset your end-to-end encryption keys if you lost your secure key words (mnemonic)." : "Du bör endast återställa nycklarna för ände-till-ände-kryptering om du har förlorat din säkra minnesfras.",
     "Check on all connected devices if you can retrieve your mnemonic." : "Kontrollera på alla anslutna enheter om du kan återfå din minnesfras.",
     "Any still connected device might cause problems after deleting the keys, so it is better to disconnect and reconnect the devices again." : "Alla enheter som fortfarande är anslutna kan orsaka problem efter att du tagit bort nycklarna, så det är bättre att koppla från och återansluta enheterna igen.",
-    "Delete existing encrypted files" : "Radera befintliga krypterade filer",
     "Recipients: {users}" : "Mottagare: {users}",
     "Debug encryption" : "Felsök kryptering",
     "Preparing download for {file}" : "Förbereder nedladdning av {file}",

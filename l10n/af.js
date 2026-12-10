@@ -1,0 +1,17 @@
+OC.L10N.register(
+    "end_to_end_encryption",
+    {
+    "Submit" : "Dien in",
+    "Continue" : "Gaan voort",
+    "Download" : "Laai af",
+    "Summary" : "Opsomming",
+    "Folder" : "Vouer",
+    "File" : "Lêer",
+    "Email address" : "E-posadres",
+    "Close" : "Close",
+    "Read only" : "Leesalleen",
+    "Save" : "Bewaar",
+    "Name cannot be empty" : "Naam kan nie leeg wees nie",
+    "Cancel" : "Cancel"
+},
+"nplurals=2; plural=(n != 1);");

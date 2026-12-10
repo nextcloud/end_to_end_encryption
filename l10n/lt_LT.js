@@ -135,7 +135,6 @@ OC.L10N.register(
     "You should only reset your end-to-end encryption keys if you lost your secure key words (mnemonic)." : "Išsamius šifravimo raktus turėtumėte nustatyti iš naujo tik tuo atveju, jei praradote saugius raktinius žodžius (mnemoniką).",
     "Check on all connected devices if you can retrieve your mnemonic." : "Patikrinkite visuose prijungtuose įrenginiuose, ar galite atkurti savo mnemoniką.",
     "Any still connected device might cause problems after deleting the keys, so it is better to disconnect and reconnect the devices again." : "Bet kuris prijungtas įrenginys gali sukelti problemų ištrynus raktus, todėl geriau atjungti ir vėl prijungti įrenginius.",
-    "Delete existing encrypted files" : "Ištrinti esamus šifruotus failus",
     "Preparing download for {file}" : "Ruošiamasi atsisiųsti {file}",
     "Download unencrypted" : "Atsisiųsti neužšifruotą",
     "New encrypted folder" : "Nepavyko gauti pokalbių sąrašo",

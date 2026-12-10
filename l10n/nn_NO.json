@@ -1,5 +1,6 @@
 { "translations": {
     "Internal error" : "Intern feil",
+    "Submit" : "Send inn",
     "Create folder" : "Opprett mappe",
     "Folder name" : "Katalognavn",
     "Continue" : "Gå vidare",
@@ -9,6 +10,8 @@
     "Folder" : "Mappe",
     "File" : "Fil",
     "Email share" : "Del via e-post",
+    "Email address" : "E-postadresse",
+    "Permissions" : "Løyve",
     "Close" : "Lat att",
     "Edit" : "Rediger",
     "Remove" : "Fjern",

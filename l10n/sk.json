@@ -142,7 +142,11 @@
     "Save" : "Uložiť",
     "Enter your 12 words mnemonic" : "Zadajte 12 mnemonických slov",
     "Decrypting your files in the browser can weaken security" : "Dešifrovanie súborov v prehliadači môže oslabiť bezpečnosť",
-    "Name cannot be empty" : "Názov nemôže byť prázdny",
+    "Name cannot be empty" : "Názov nesmie byť prázdny",
+    "A file or folder with this name already exists" : "Súbor alebo priečinok s týmto názvom už existuje",
+    "\"{char}\" is not allowed in names" : "Znak „{char}“ nie je povolený v názvoch",
+    "Name cannot end with \"{extension}\"" : "Názov sa nesmie končiť príponou „{extension}“",
+    "Name is invalid" : "Neplatný názov",
     "Cancel" : "Zrušiť",
     "Rename" : "Premenovať",
     "Name" : "Názov",
@@ -193,7 +197,6 @@
     "You should only reset your end-to-end encryption keys if you lost your secure key words (mnemonic)." : "Kľúče koncového šifrovania by ste mali resetovať iba v prípade, že ste stratili svoje bezpečnostné kľúčové slová (mnemotechnickú pomôcku).",
     "Check on all connected devices if you can retrieve your mnemonic." : "Skontrolujte na všetkých pripojených zariadeniach, či nemôžete obnoviť svoju mnemotechnickú pomôcku.",
     "Any still connected device might cause problems after deleting the keys, so it is better to disconnect and reconnect the devices again." : "Akékoľvek stále pripojené zariadenie môže po odstránení kľúčov spôsobovať problémy, preto je lepšie zariadenia odpojiť a znova pripojiť.",
-    "Delete existing encrypted files" : "Zmazať existujúce šifrované súbory",
     "Confirm and reset end-to-end encryption" : "Potvrdiť a obnoviť end-to-end šifrovanie",
     "Recipients: {users}" : "Príjemcovia: {users}",
     "Debug encryption" : "Ladiť šifrovanie",
@@ -216,6 +219,7 @@
     "You are not allowed to upload files to this share." : "Nemáte povolené odovzdávať súbory do tohto zdieľania.",
     "The share does not exist anymore." : "Toto zdieľanie už neexistuje.",
     "The connection to the server was lost. Please check your network connection and try again." : "Spojenie so serverom sa prerušilo. Skontrolujte svoje sieťové pripojenie a skúste to znova.",
-    "An unexpected error occurred while uploading the file." : "Počas odovzdávania súboru sa vyskytla neočakávaná chyba."
+    "An unexpected error occurred while uploading the file." : "Počas odovzdávania súboru sa vyskytla neočakávaná chyba.",
+    "Could not rename \"{name}\"" : "Nepodarilo sa premenovať „{name}“"
 },"pluralForm" :"nplurals=4; plural=(n % 1 == 0 && n == 1 ? 0 : n % 1 == 0 && n >= 2 && n <= 4 ? 1 : n % 1 != 0 ? 2: 3);"
 }

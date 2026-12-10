@@ -115,7 +115,6 @@
     "Enabling E2EE in the browser can weaken security" : "Ef þú virkjar E2E-dulritun í vafra getur öryggið orðið veikara",
     "You should only reset your end-to-end encryption keys if you lost your secure key words (mnemonic)." : "Þú ættir einungis að endurstilla enda-í-enda dulritunarlyklana þína ef þú hefur tapað minnisorðunum þínum (skýring til minnis - mnemonic).",
     "Check on all connected devices if you can retrieve your mnemonic." : "Skoðaðu á öllum tengdum tækjum hvort þú getir fundið minnisorðin þín.",
-    "Delete existing encrypted files" : "Eyða fyrirliggjandi dulrituðum skrám",
     "Preparing download for {file}" : "Undirbý niðurhal fyrir {file}",
     "Download unencrypted" : "Sækja ódulritað",
     "New encrypted folder" : "Ný dulrituð mappa",

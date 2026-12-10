@@ -45,7 +45,10 @@ OC.L10N.register(
     "Edit" : "Промяна",
     "Remove" : "Премахване",
     "Save" : "Запиши",
+    "Name cannot be empty" : "Името не може да бъде празно",
     "Cancel" : "Отказ",
+    "Rename" : "Преименуване",
+    "Name" : "Име",
     "Select or drop files" : "Изберете файл или преместете с мишката",
     "Upload failed" : "Неуспешно качване",
     "Uploading…" : "Качване…",
@@ -66,7 +69,6 @@ OC.L10N.register(
     "Once your end-to-end encryption keys are reset, all files stored in your encrypted folder will be inaccessible." : "След като вашите ключове за цялостно криптиране бъдат възстановени, всички файлове, съхранени във вашата шифрована папка, ще станат недостъпни.",
     "You should only reset your end-to-end encryption keys if you lost your secure key words (mnemonic)." : "Трябва да възстановите вашите ключове за цялостно криптиране само ако сте си загубили ключовите думи за защита (мнемоника).",
     "Check on all connected devices if you can retrieve your mnemonic." : "Проверете на всички свързани устройства дали можете да извлечете вашата мнемоника.",
-    "Any still connected device might cause problems after deleting the keys, so it is better to disconnect and reconnect the devices again." : "Всяко устройство, което все още е свързано, може да причини проблеми след изтриването на ключовете, така че е по-добре да прекъснете връзката и по късно отново да свържете отново устройствата.",
-    "Delete existing encrypted files" : "Изтриване на съществуващите криптирани файлове"
+    "Any still connected device might cause problems after deleting the keys, so it is better to disconnect and reconnect the devices again." : "Всяко устройство, което все още е свързано, може да причини проблеми след изтриването на ключовете, така че е по-добре да прекъснете връзката и по късно отново да свържете отново устройствата."
 },
 "nplurals=2; plural=(n != 1);");

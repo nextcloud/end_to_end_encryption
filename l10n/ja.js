@@ -135,7 +135,6 @@ OC.L10N.register(
     "You should only reset your end-to-end encryption keys if you lost your secure key words (mnemonic)." : "End-to-End 暗号化鍵をリセットすべきなのは、セキュア・キー・ワード（ニーモニック）を紛失した場合だけです。",
     "Check on all connected devices if you can retrieve your mnemonic." : "接続されているすべてのデバイスで、ニーモニックを取得できるかどうかを確認します。",
     "Any still connected device might cause problems after deleting the keys, so it is better to disconnect and reconnect the devices again." : "まだ接続されているデバイスは、キーを削除した後に問題が発生する可能性があるため、デバイスを切断して再接続することをお勧めします。",
-    "Delete existing encrypted files" : "既存の暗号化されたファイルの削除",
     "Preparing download for {file}" : "{file}のダウンロードを準備中",
     "Download unencrypted" : "暗号化されていない状態でダウンロードする",
     "New encrypted folder" : "新しい暗号化フォルダー",

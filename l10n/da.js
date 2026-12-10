@@ -144,8 +144,14 @@ OC.L10N.register(
     "Save" : "Gem",
     "Enter your 12 words mnemonic" : "Indtast din huskesætning på 12 ord",
     "Decrypting your files in the browser can weaken security" : "Dekryptering af dine filer i browseren kan svække sikkerheden",
+    "Name cannot be empty" : "Navnet må ikke være tomt",
+    "A file or folder with this name already exists" : "Der findes allerede en fil eller mappe med dette navn",
+    "\"{char}\" is not allowed in names" : "\"{char}\" er ikke tilladt i navne",
+    "Name cannot end with \"{extension}\"" : "Navnet må ikke slutte med \"{extension}\"",
+    "Name is invalid" : "Navnet er ugyldigt",
     "Cancel" : "Annuller",
     "Rename" : "Omdøb",
+    "Name" : "Navn",
     "All files failed to upload." : "Ingen af filerne kunne overføres.",
     "Some files failed to upload." : "Nogle filer kunne ikke overføres.",
     "The upload completed, but the file drop is still being processed on the server." : "Overførslen er fuldført, men fil-afleveringen behandles stadig på serveren.",
@@ -193,7 +199,6 @@ OC.L10N.register(
     "You should only reset your end-to-end encryption keys if you lost your secure key words (mnemonic)." : "Du bør kun nulstille dine nøgler til end-to-end-kryptering, hvis du har mistet dine sikre nøgleord (huskesætningen).",
     "Check on all connected devices if you can retrieve your mnemonic." : "Tjek på alle tilsluttede enheder, om du kan hente din huskesætning.",
     "Any still connected device might cause problems after deleting the keys, so it is better to disconnect and reconnect the devices again." : "Enheder, der stadig er tilsluttet, kan give problemer, efter at nøglerne er slettet, så det er bedre at afbryde forbindelsen til enhederne og tilslutte dem igen.",
-    "Delete existing encrypted files" : "Slet eksisterende krypterede filer",
     "Confirm and reset end-to-end encryption" : "Bekræft og nulstil end-to-end-kryptering",
     "Recipients: {users}" : "Modtagere: {users}",
     "Debug encryption" : "Fejlsøg kryptering",
@@ -216,6 +221,7 @@ OC.L10N.register(
     "You are not allowed to upload files to this share." : "Du har ikke tilladelse til at overføre filer til denne deling.",
     "The share does not exist anymore." : "Delingen findes ikke længere.",
     "The connection to the server was lost. Please check your network connection and try again." : "Forbindelsen til serveren blev afbrudt. Tjek din netværksforbindelse, og prøv igen.",
-    "An unexpected error occurred while uploading the file." : "Der opstod en uventet fejl under overførslen af filen."
+    "An unexpected error occurred while uploading the file." : "Der opstod en uventet fejl under overførslen af filen.",
+    "Could not rename \"{name}\"" : "\"{name}\" kunne ikke omdøbes"
 },
 "nplurals=2; plural=(n != 1);");
