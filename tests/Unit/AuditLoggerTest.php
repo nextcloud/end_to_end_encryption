@@ -12,11 +12,12 @@ use OCA\EndToEndEncryption\AuditLogger;
 use OCA\EndToEndEncryption\AuditOperation;
 use OCP\EventDispatcher\IEventDispatcher;
 use OCP\Log\Audit\CriticalActionPerformedEvent;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Test\TestCase;
 
 class AuditLoggerTest extends TestCase {
 
-	public function testLogAppendsOperationAsLastParameter(): void {
+	private function logAndCapture(AuditOperation $operation, string $message, array $parameters): CriticalActionPerformedEvent {
 		$dispatched = null;
 		$eventDispatcher = $this->createMock(IEventDispatcher::class);
 		$eventDispatcher->expects($this->once())
@@ -25,19 +26,37 @@ class AuditLoggerTest extends TestCase {
 				$dispatched = $event;
 			});
 
-		$auditLogger = new AuditLogger($eventDispatcher);
-		$auditLogger->log(AuditOperation::DeletePrivateKey, 'Key of share "%s" owned by "%s" was deleted', ['shareId' => '42', 'userId' => 'jane']);
+		(new AuditLogger($eventDispatcher))->log($operation, $message, $parameters);
 
 		$this->assertInstanceOf(CriticalActionPerformedEvent::class, $dispatched);
-		$this->assertFalse($dispatched->getObfuscateParameters());
-		$this->assertSame(
-			['shareId' => '42', 'userId' => 'jane', 'operation' => 'e2ee_delete_private_key'],
-			$dispatched->getParameters(),
-		);
-		// admin_audit renders the message with the parameters in order
+		return $dispatched;
+	}
+
+	public function testLogPassesOperationAndParameters(): void {
+		$event = $this->logAndCapture(AuditOperation::DeletePrivateKey, 'Key of share "%s" owned by "%s" was deleted', ['shareId' => '42', 'userId' => 'jane']);
+
+		$this->assertSame('end_to_end_encryption.private_key.deleted', $event->getOperation());
+		$this->assertFalse($event->getObfuscateParameters());
+		$this->assertSame(['shareId' => '42', 'userId' => 'jane'], $event->getParameters());
 		$this->assertSame(
 			'Key of share "42" owned by "jane" was deleted',
-			vsprintf($dispatched->getLogMessage(), array_values($dispatched->getParameters())),
+			vsprintf($event->getLogMessage(), array_values($event->getParameters())),
 		);
+	}
+
+	public function testLogReplacesNullParametersWithEmptyString(): void {
+		$event = $this->logAndCapture(AuditOperation::DeleteMetadata, 'Folder %d of "%s"', ['fileId' => 42, 'ownerId' => null]);
+
+		$this->assertSame(['fileId' => 42, 'ownerId' => ''], $event->getParameters());
+	}
+
+	public static function dataOperations(): array {
+		return array_map(static fn (AuditOperation $operation): array => [$operation], AuditOperation::cases());
+	}
+
+	#[DataProvider('dataOperations')]
+	public function testOperationIsValidOperationId(AuditOperation $operation): void {
+		$this->assertMatchesRegularExpression('/^end_to_end_encryption\.[a-z][a-z0-9_]*\.[a-z][a-z0-9_]*$/', $operation->value);
+		$this->assertSame($operation->value, $this->logAndCapture($operation, 'message', [])->getOperation());
 	}
 }
