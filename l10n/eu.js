@@ -25,6 +25,7 @@ OC.L10N.register(
     "End-to-End Encryption" : "Muturretik muturrerako zifratzea",
     "I understand the risks" : "Arriskuak ulertzen ditut",
     "Submit" : "Bidali",
+    "Create folder" : "Sortu karpeta",
     "Folder name cannot be empty" : "Karpeta izena ezin da hutsik egon",
     "Folder name" : "Karpetaren izena",
     "Continue" : "Jarraitu",
