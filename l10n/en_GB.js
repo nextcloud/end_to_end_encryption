@@ -145,6 +145,10 @@ OC.L10N.register(
     "Enter your 12 words mnemonic" : "Enter your 12 words mnemonic",
     "Decrypting your files in the browser can weaken security" : "Decrypting your files in the browser can weaken security",
     "Name cannot be empty" : "Name cannot be empty",
+    "A file or folder with this name already exists" : "A file or folder with this name already exists",
+    "\"{char}\" is not allowed in names" : "\"{char}\" is not allowed in names",
+    "Name cannot end with \"{extension}\"" : "Name cannot end with \"{extension}\"",
+    "Name is invalid" : "Name is invalid",
     "Cancel" : "Cancel",
     "Rename" : "Rename",
     "Name" : "Name",
@@ -178,6 +182,7 @@ OC.L10N.register(
     "Reset keys" : "Reset keys",
     "End-to-end encryption is currently enabled and correctly setup." : "End-to-end encryption is currently enabled and correctly setup.",
     "End-to-end encryption is currently disabled. You can set it up with the {productName} clients." : "End-to-end encryption is currently disabled. You can set it up with the {productName} clients.",
+    "Reset your end-to-end encryption keys and delete all encrypted folders." : "Reset your end-to-end encryption keys and delete all encrypted folders.",
     "End-to-end encryption keys reset" : "End-to-end encryption keys reset",
     "Unable to reset end-to-end encryption" : "Unable to reset end-to-end encryption",
     "Could not save the end-to-end encryption in the browser setting" : "Could not save the end-to-end encryption in the browser setting",
@@ -195,6 +200,7 @@ OC.L10N.register(
     "You should only reset your end-to-end encryption keys if you lost your secure key words (mnemonic)." : "You should only reset your end-to-end encryption keys if you lost your secure key words (mnemonic).",
     "Check on all connected devices if you can retrieve your mnemonic." : "Check on all connected devices if you can retrieve your mnemonic.",
     "Any still connected device might cause problems after deleting the keys, so it is better to disconnect and reconnect the devices again." : "Any still connected device might cause problems after deleting the keys, so it is better to disconnect and reconnect the devices again.",
+    "All existing encrypted files and folders will be deleted." : "All existing encrypted files and folders will be deleted.",
     "Confirm and reset end-to-end encryption" : "Confirm and reset end-to-end encryption",
     "Recipients: {users}" : "Recipients: {users}",
     "Debug encryption" : "Debug encryption",
@@ -217,6 +223,7 @@ OC.L10N.register(
     "You are not allowed to upload files to this share." : "You are not allowed to upload files to this share.",
     "The share does not exist anymore." : "The share does not exist anymore.",
     "The connection to the server was lost. Please check your network connection and try again." : "The connection to the server was lost. Please check your network connection and try again.",
-    "An unexpected error occurred while uploading the file." : "An unexpected error occurred while uploading the file."
+    "An unexpected error occurred while uploading the file." : "An unexpected error occurred while uploading the file.",
+    "Could not rename \"{name}\"" : "Could not rename \"{name}\""
 },
 "nplurals=2; plural=(n != 1);");

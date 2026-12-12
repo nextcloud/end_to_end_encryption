@@ -19,7 +19,7 @@ OC.L10N.register(
     "You are not allowed to create the lock" : "Je mag het slot niet maken",
     "File already locked" : "Bestand zit al op slot",
     "Cannot update filedrop" : "Kan bestandsdrop niet bijwerken",
-    "You are not allowed to lock the root" : "Je mag de root niet vergrendelen",
+    "You are not allowed to lock the root" : "Je mag de hoofdmap niet vergrendelen",
     "You are not allowed to remove the lock" : "Je mag het slot niet verwijderen",
     "File not locked" : "Bestand niet op slot",
     "You are not allowed to edit the file, make sure to first lock it, and then send the right token" : "Je mag het bestand niet bewerken. Zet het eerst op slot en stuur dan het juiste token",
