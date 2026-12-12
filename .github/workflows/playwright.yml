@@ -62,7 +62,7 @@ jobs:
       with:
         composer-options: '--no-dev'
     - name: Set up node
-      uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
       with:
         node-version: ${{ steps.versions.outputs.node-version }}
     - name: Set up npm
@@ -92,6 +92,12 @@ jobs:
       package-manager-version: ${{ steps.versions.outputs.package-manager-version }}
 
     steps:
+    # The tests pull this image when @nextcloud/e2e-test-server starts Nextcloud
+    - name: Download the Nextcloud image in the background
+      id: server-image
+      background: true
+      run: docker pull ghcr.io/nextcloud/continuous-integration-shallow-server:latest
+
     - name: Restore context
       id: cache
       uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -109,7 +115,7 @@ jobs:
       id: versions
 
     - name: Set up node
-      uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
       with:
         node-version: ${{ steps.versions.outputs.node-version }}
 
@@ -124,6 +130,9 @@ jobs:
 
     - name: Install Playwright browsers
       run: npm run playwright:install-ci --if-present
+
+    - name: Wait for the Nextcloud image
+      wait: server-image
 
     - name: Run Playwright tests
       run: npm run playwright -- --shard='${{ matrix.shardIndex }}/${{ matrix.shardTotal }}'
@@ -155,7 +164,7 @@ jobs:
       with:
         persist-credentials: false
 
-    - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
       if: steps.cache.outputs.cache-hit != 'true'
       with:
         node-version: ${{ needs.playwright-tests.outputs.node-version }}
