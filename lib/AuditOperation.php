@@ -11,16 +11,17 @@ namespace OCA\EndToEndEncryption;
 /**
  * Operations recorded in the audit log.
  *
- * The values are emitted as the `operation` audit log parameter and are
- * consumed by external log processing, so they must never be changed.
+ * The values are the `app.entity.action` operation ids of the audit log
+ * entries and are consumed by external log processing, so they must never
+ * be changed.
  */
 enum AuditOperation: string {
-	case StorePrivateKey = 'e2ee_store_private_key';
-	case DeletePrivateKey = 'e2ee_delete_private_key';
-	case StorePublicKey = 'e2ee_store_public_key';
-	case DeletePublicKey = 'e2ee_delete_public_key';
-	case SetEncryptionFlag = 'e2ee_set_encryption_flag';
-	case RemoveEncryptionFlag = 'e2ee_remove_encryption_flag';
-	case DeleteEncryptedFolders = 'e2ee_delete_encrypted_folders';
-	case DeleteMetadata = 'e2ee_delete_metadata';
+	case StorePrivateKey = 'end_to_end_encryption.private_key.stored';
+	case DeletePrivateKey = 'end_to_end_encryption.private_key.deleted';
+	case StorePublicKey = 'end_to_end_encryption.public_key.stored';
+	case DeletePublicKey = 'end_to_end_encryption.public_key.deleted';
+	case SetEncryptionFlag = 'end_to_end_encryption.encryption_flag.set';
+	case RemoveEncryptionFlag = 'end_to_end_encryption.encryption_flag.removed';
+	case DeleteEncryptedFolders = 'end_to_end_encryption.encrypted_folders.deleted';
+	case DeleteMetadata = 'end_to_end_encryption.metadata.deleted';
 }
