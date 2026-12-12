@@ -69,7 +69,7 @@
     "@nextcloud/stylelint-config": "^3.2.2",
     "@nextcloud/typings": "^1.10.0",
     "@nextcloud/vite-config": "^3.0.0-beta.2",
-    "@playwright/test": "^1.65.1",
+    "@playwright/test": "^1.65.2",
     "@testing-library/jest-dom": "^8.0.0",
     "@types/wicg-file-system-access": "^2023.10.7",
     "@vitejs/plugin-vue": "^6.0.7",
