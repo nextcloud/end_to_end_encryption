@@ -178,7 +178,7 @@ describe('Encoding of metadata', () => {
 
 		const metadata = await Metadata.fromJson({
 			metadata: {
-				ciphertext: bufferToBase64(encryptedContent),
+				ciphertext: bufferToBase64(encryptedContent) + '|' + bufferToBase64(iv), // legacy format support as the Desktop Client still uses this
 				nonce: bufferToBase64(iv),
 				authenticationTag: bufferToBase64(tag),
 			},
