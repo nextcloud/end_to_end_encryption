@@ -165,7 +165,8 @@ describe('Encoding of metadata', () => {
 		metadata.addFile('uuid-1', fileInfo(filename))
 
 		const { metadata: raw } = await metadata.export(await signingCertificate())
-		const compressed = await decryptWithAES(base64ToBuffer(raw.metadata.ciphertext), metadata.key, { iv: base64ToBuffer(raw.metadata.nonce) })
+                const [ciphertext] = raw.metadata.ciphertext.split('|') // legacy format support as the Desktop Client still uses this
+		const compressed = await decryptWithAES(base64ToBuffer(ciphertext), metadata.key, { iv: base64ToBuffer(raw.metadata.nonce) })
 		// the other clients read the metadata as UTF-8
 		const json = new TextDecoder('utf-8', { fatal: true }).decode(await uncompress(new Uint8Array(compressed)))
 		expect(JSON.parse(json).files['uuid-1'].filename).toBe(filename)
