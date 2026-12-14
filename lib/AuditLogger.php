@@ -20,14 +20,15 @@ class AuditLogger {
 	/**
 	 * Record a critical action in the audit log.
 	 *
-	 * The operation identifier is appended as the last parameter, so the
-	 * placeholders of the message map to $parameters in their given order.
+	 * The placeholders of the message map to $parameters in their given order.
+	 * Null parameters are logged as empty strings. The value of $operation is
+	 * passed as the operation id of the audit log entry.
 	 *
 	 * @param string $message Message template with printf placeholders
-	 * @param array<string, string|int> $parameters
+	 * @param array<string, string|int|null> $parameters
 	 */
 	public function log(AuditOperation $operation, string $message, array $parameters = []): void {
-		$parameters['operation'] = $operation->value;
-		$this->eventDispatcher->dispatchTyped(new CriticalActionPerformedEvent($message, $parameters));
+		$parameters = array_map(static fn (string|int|null $value): string|int => $value ?? '', $parameters);
+		$this->eventDispatcher->dispatchTyped(new CriticalActionPerformedEvent($message, $parameters, false, $operation->value));
 	}
 }
