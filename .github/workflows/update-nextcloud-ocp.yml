@@ -35,6 +35,9 @@ jobs:
         branches:
           - ${{ github.event.repository.default_branch }}
           - 'stable-2'
+        include:
+          - branches: 'stable-2'
+            server: 'stable33'
 
     name: update-nextcloud-ocp-${{ matrix.branches }}
 
@@ -111,7 +114,7 @@ jobs:
         if: steps.freeze.outputs.active != 'true'
         env:
           USE_COMPOSER_BIN: ${{ steps.check_composer_bin.outputs.files_exists }}
-          BRANCH_NAME: ${{ matrix.branches }}
+          BRANCH_NAME: ${{ matrix.server || matrix.branches }}
         run: |
           COMPOSER_CMD='composer'
           if [[ "$USE_COMPOSER_BIN" == 'true' ]]; then
