@@ -21,14 +21,25 @@ import { generateUuid } from './uuid.ts'
 const client = getClient(getRemoteURL())
 
 /**
+ * Maximum size in bytes of a file that can be uploaded.
+ * AES-GCM encrypts at most 2^32 - 2 blocks of 16 bytes with a single nonce.
+ */
+export const MAX_FILE_SIZE = (2 ** 32 - 2) * 16
+
+/**
  * Upload a file to a public share as a file drop.
  *
  * @param unencryptedFile - The file to upload
  * @param fileId - The fileid of the e2ee root folder to add the file drop entry to
  * @param shareToken - The share token of the public share to upload the file to
  * @param users - Mapping of user IDs to their public keys to encrypt the file drop entry for
+ * @throws {RangeError} If the file is too large to be encrypted
  */
 export async function uploadFileDrop(unencryptedFile: File, fileId: string, shareToken: string, users: { userId: string, key: CryptoKey }[]): Promise<[string, IRawMetadataFileDrop]> {
+	if (unencryptedFile.size > MAX_FILE_SIZE) {
+		throw new RangeError('The file is too large to be encrypted')
+	}
+
 	const key = await generateAESKey()
 	const encryptedFileName = generateUuid()
 
