@@ -104,7 +104,7 @@ class PersonalTest extends TestCase {
 			'alice',
 			$userSession,
 			$this->config,
-			$this->userConfig,
+			$this->iConfig,
 		);
 
 		$provided = [];
