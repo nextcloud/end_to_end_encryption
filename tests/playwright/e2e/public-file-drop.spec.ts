@@ -34,6 +34,25 @@ test.describe('public file drop of encrypted folders', () => {
 		await expect(fileDrop.getNote()).toContainText('final report here.')
 	})
 
+	test('opens after a view only link share was deleted', async ({ filesApp, fileDrop, encryptedFolder }) => {
+		const sidebar = await filesApp.openSharingSidebar(encryptedFolder)
+		const shares = sidebar.listLinkShares.getByRole('listitem')
+		const count = await shares.count()
+
+		const dialog = await sidebar.openLinkShareDialog()
+		await dialog.selectViewOnly()
+		await dialog.buttonCreate.click()
+		await dialog.close()
+		await expect(shares).toHaveCount(count + 1)
+
+		await shares.last().getByRole('button', { name: 'Delete file drop' }).click()
+		await expect(shares).toHaveCount(count)
+
+		const token = await sidebar.createFileDrop()
+		await fileDrop.open(token)
+		await expect(fileDrop.getHeading(encryptedFolder)).toBeVisible()
+	})
+
 	test('requires the password before uploading', async ({ filesApp, page, fileDrop, encryptedFolder, mnemonic }) => {
 		const password = 'correct horse battery staple'
 		const sidebar = await filesApp.openSharingSidebar(encryptedFolder)
