@@ -4,6 +4,7 @@
 -->
 
 <script setup lang="ts">
+import type { RootMetadata } from '../../models/RootMetadata.ts'
 import type { IShare } from '../../services/sharing.ts'
 
 import { mdiContentCopy, mdiEmailOutline, mdiLink, mdiTrashCanOutline } from '@mdi/js'
@@ -12,14 +13,15 @@ import { t } from '@nextcloud/l10n'
 import { basename } from '@nextcloud/paths'
 import { generateOcsUrl } from '@nextcloud/router'
 import { ShareType } from '@nextcloud/sharing'
-import { computed } from 'vue'
+import { computed, toRaw } from 'vue'
 import NcButton from '@nextcloud/vue/components/NcButton'
 import NcIconSvgWrapper from '@nextcloud/vue/components/NcIconSvgWrapper'
 import NcListItem from '@nextcloud/vue/components/NcListItem'
-import { getShareUrl } from '../../services/sharing.ts'
+import { deleteShareWithMetadataUser, getShareUrl } from '../../services/sharing.ts'
 
 const props = defineProps<{
 	share: IShare
+	metadata: RootMetadata
 }>()
 
 const emit = defineEmits<{
@@ -41,10 +43,16 @@ async function copyLink() {
 }
 
 /**
- * Delete the filedrop share
+ * Delete the share, and remove it from the metadata if it has read access
  */
 async function deleteShare() {
-	await axios.delete(generateOcsUrl(`/apps/files_sharing/api/v1/shares/${props.share.id}`))
+	const metadata = toRaw(props.metadata)
+	const userId = `s:${props.share.token}`
+	if (metadata.getUsers().includes(userId)) {
+		await deleteShareWithMetadataUser(props.share.id, metadata, userId)
+	} else {
+		await axios.delete(generateOcsUrl(`/apps/files_sharing/api/v1/shares/${props.share.id}`))
+	}
 	emit('delete')
 }
 </script>

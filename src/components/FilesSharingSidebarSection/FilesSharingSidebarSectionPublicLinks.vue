@@ -48,6 +48,7 @@ async function openDialog(isEmailShare: boolean = false) {
 				v-for="share in publicLinkShares"
 				:key="share.id"
 				:share="share"
+				:metadata
 				@delete="publicLinkShares = publicLinkShares.filter((s) => s !== share)" />
 		</ul>
 		<div :class="$style.publicLinks__actions">

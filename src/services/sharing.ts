@@ -10,7 +10,12 @@ import axios from '@nextcloud/axios'
 import { Permission } from '@nextcloud/files'
 import { generateOcsUrl, generateUrl, getBaseUrl } from '@nextcloud/router'
 import { ShareType } from '@nextcloud/sharing'
+import stringify from 'safe-stable-stringify'
+import * as keyStore from '../store/keys.ts'
+import * as metadataStore from '../store/metadata.ts'
+import * as api from './api.ts'
 import { initializeEncryption } from './encryptionService.ts'
+import { reencryptSubfolders } from './metadata.ts'
 
 export interface IShare extends Record<string, string | number> {
 	id: number | string
@@ -63,6 +68,29 @@ export async function createPublicLinkShare(path: string, metadata: RootMetadata
 	return {
 		...keyData,
 		share,
+	}
+}
+
+/**
+ * Delete a share and remove its user from the folder metadata.
+ * The metadata is re-encrypted with a new key, so the share loses access to new content.
+ *
+ * @param shareId - The ID of the share
+ * @param metadata - The root metadata of the shared folder
+ * @param userId - The metadata user of the share, `s:<token>` for link and email shares
+ */
+export async function deleteShareWithMetadataUser(shareId: number | string, metadata: RootMetadata, userId: string) {
+	const { id } = metadataStore.getRootFolder(metadata)
+	const token = await api.lockFolder(id, metadata.counter + 1)
+	try {
+		const subfolders = await metadataStore.loadAllSubfolders(metadata)
+		await axios.delete(generateOcsUrl('/apps/files_sharing/api/v1/shares/{shareId}', { shareId }))
+		await metadata.removeUser(userId)
+		const { metadata: rawMetadata, signature } = await metadata.export(await keyStore.getCertificate())
+		await api.updateMetadata(id, stringify(rawMetadata), token, signature)
+		await reencryptSubfolders(subfolders, metadata.key, await keyStore.getCertificate(), token)
+	} finally {
+		await api.unlockFolder(id, token)
 	}
 }
 
