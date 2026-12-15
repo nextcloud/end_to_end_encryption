@@ -2,7 +2,7 @@ OC.L10N.register(
     "end_to_end_encryption",
     {
     "Internal error" : "Erreur interne",
-    "You are not allowed to delete this private key" : "Vous n'êtes autorisé à supprimer cette clé privée",
+    "You are not allowed to delete this private key" : "Vous n'êtes pas autorisé à supprimer cette clé privée",
     "Could not find the private key belonging to the user %s" : "Impossible de trouver la clé privée appartenant à l'utilisateur %s",
     "Could not parse the CSR, please make sure to submit a valid CSR" : "Impossible d'analyser la CSR. Veuillez vérifier que vous avez fourni une demande de signature de certificat valide.",
     "Common name (CN) does not match the share token" : "Le nom commun (CN) ne correspond pas au jeton de partage.",
