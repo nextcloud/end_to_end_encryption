@@ -79,6 +79,10 @@ test('Reset asks for the password once and deletes folders before the keys', asy
 	// no second password prompt appeared
 	await expect(passwordDialog.dialogLocator).toHaveCount(0)
 
+	// the requests were only observed as sent: reloading before the page reports
+	// the reset as done would abort the last deletion and leave a key behind
+	await expect(personalSettings.buttonResetE2ee).toBeDisabled()
+
 	// with no keys left the reset is disabled again after a reload
 	await personalSettings.openSettingsPage()
 	await expect(personalSettings.buttonResetE2ee).toBeDisabled()
@@ -111,6 +115,9 @@ test('Reset recovers an account that is half-reset (only the public key left)', 
 	await expect.poll(() => deletions.length, 'all reset requests were sent').toBe(3)
 	expect(deletions.map((path) => path.slice(path.indexOf(E2EE_API) + E2EE_API.length)))
 		.toEqual(['encrypted-files', 'private-key', 'public-key'])
+
+	// wait for the last deletion to finish before reloading, see above
+	await expect(personalSettings.buttonResetE2ee).toBeDisabled()
 
 	// the recovery actually completed: no keys left, reset disabled again
 	await personalSettings.openSettingsPage()
