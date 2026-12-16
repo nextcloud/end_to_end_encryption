@@ -47,7 +47,7 @@ class EncryptionController extends OCSController {
 	 * Set encryption flag for folder
 	 *
 	 * @param int $id File ID
-	 * @return DataResponse<Http::STATUS_OK|Http::STATUS_NOT_FOUND|Http::STATUS_FORBIDDEN, list<empty>, array{}>
+	 * @return DataResponse<Http::STATUS_OK, list<empty>, array{}>|DataResponse<Http::STATUS_NOT_FOUND|Http::STATUS_FORBIDDEN, array{message: string}, array{}>
 	 * @throws OCSNotFoundException File not found
 	 *
 	 * 200: Encryption flag set successfully

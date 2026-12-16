@@ -15,9 +15,8 @@ use OCP\AppFramework\Http\DataResponse;
 trait ThrottleRequestTrait {
 	/**
 	 * @template S of Http::STATUS_*
-	 * @template M of string
 	 * @param S $statusCode
-	 * @return DataResponse<S, array{message: M}, array{}>
+	 * @return DataResponse<S, array{message: string}, array{}>
 	 */
 	private function throttleRequest(int $statusCode, string $message): DataResponse {
 		$response = new DataResponse(['message' => $message], $statusCode);
