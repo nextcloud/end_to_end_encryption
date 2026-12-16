@@ -39,6 +39,7 @@ OC.L10N.register(
     "File" : "Fitxategia",
     "End-to-end encrypted link shares" : "Muturretik muturrera enkriptatutako esteka-partekatzeak",
     "Link share" : "Esteka bidezko partekatzea",
+    "Email share" : "Posta elektroniko bidezko partekatzea",
     "Email address" : "Helbide elektronikoa",
     "Permissions" : "Baimenak",
     "Upload only" : "Igoera soilik",
