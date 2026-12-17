@@ -29,6 +29,7 @@ import FilesSharingSidebarSectionUsersDialog from './FilesSharingSidebarSectionU
 import * as api from '../../services/api.ts'
 import logger from '../../services/logger.ts'
 import { reencryptSubfolders } from '../../services/metadata.ts'
+import { deleteShareWithMetadataUser } from '../../services/sharing.ts'
 import * as keyStore from '../../store/keys.ts'
 import * as metadataStore from '../../store/metadata.ts'
 
@@ -153,22 +154,10 @@ async function removeShare(shareId: number | string) {
 		return
 	}
 
-	const { id } = metadataStore.getRootFolder(rootMetadata)
-	const token = await api.lockFolder(id, rootMetadata.counter + 1)
 	isCreatingShare.value = true
 	try {
-		// first load all folders
-		const subfolders = await metadataStore.loadAllSubfolders(rootMetadata)
-		// delete the share
-		await axios.delete(generateOcsUrl('/apps/files_sharing/api/v1/shares/' + shareId))
-		rootMetadata.removeUser(user)
-		// update the metadata to re-encrypt with the new key
-		const rawMetadata = await rootMetadata.export(await keyStore.getCertificate())
-		await api.updateMetadata(id, stringify(rawMetadata.metadata), token, rawMetadata.signature)
-		// re-encrypt all subfolders
-		await reencryptSubfolders(subfolders, rootMetadata.key, await keyStore.getCertificate(), token)
+		await deleteShareWithMetadataUser(shareId, rootMetadata, user)
 	} finally {
-		await api.unlockFolder(id, token)
 		isCreatingShare.value = false
 	}
 
