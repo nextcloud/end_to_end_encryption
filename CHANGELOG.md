@@ -7,6 +7,29 @@
 
 <!-- All notable changes to this project will be documented in this file so they will be shown in the Nextcloud app store "changes"-section -->
 
+## v2.7.0 - 2026-12-17
+### Added
+* feat(settings): show end-to-end encryption settings as form box rows \([\#2362](https://github.com/nextcloud/end_to_end_encryption/pull/2362)\)
+* feat(audit): pass operation ids to the admin audit log \([\#2376](https://github.com/nextcloud/end_to_end_encryption/pull/2376)\)
+
+### Fixed
+* fix: state desktop client version \([\#2300](https://github.com/nextcloud/end_to_end_encryption/pull/2300)\)
+* fix(l10n): spell product and proper names correctly \([\#2347](https://github.com/nextcloud/end_to_end_encryption/pull/2347)\)
+* fix: inherit root metadata key for empty-users subfolders \([\#2312](https://github.com/nextcloud/end_to_end_encryption/pull/2312)\)
+* fix: rename files and folders within encrypted folders \([\#2366](https://github.com/nextcloud/end_to_end_encryption/pull/2366)\)
+* fix(settings): single password confirmation for the E2EE reset \([\#2374](https://github.com/nextcloud/end_to_end_encryption/pull/2374)\)
+* fix: deleting an encrypted link share breaks the folder's file drops \([\#2396](https://github.com/nextcloud/end_to_end_encryption/pull/2396)\)
+* fix: use backwards compatible concatenated metadata ciphertext \([\#2392](https://github.com/nextcloud/end_to_end_encryption/pull/2392)\)
+* fix(filedrop): do not upload files too large to be encrypted \([\#2397](https://github.com/nextcloud/end_to_end_encryption/pull/2397)\)
+
+### Changed
+* perf: only load the files integration with in-browser E2EE \([\#2369](https://github.com/nextcloud/end_to_end_encryption/pull/2369)\)
+* docs: split README into user and administrator documentation \([\#2278](https://github.com/nextcloud/end_to_end_encryption/pull/2278)\)
+* Updated dependencies
+  * Bump `fast-xml-parser` to 5.12.1
+  * Bump `vue` to 3.5.46
+  * Updated various sub-dependencies
+
 ## v2.6.0 - 2026-11-05
 ### Added
 * feat: add occ command to remove orphaned metadata \([\#2275](https://github.com/nextcloud/end_to_end_encryption/pull/2275)\)
