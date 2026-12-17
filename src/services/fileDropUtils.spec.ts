@@ -4,7 +4,7 @@
  */
 
 import { describe, expect, test } from 'vitest'
-import { getUploadErrorMessage } from './fileDropUtils.ts'
+import { getUploadErrorMessage, MAX_FILE_SIZE, uploadFileDrop } from './fileDropUtils.ts'
 
 /**
  * Create an error like the WebDAV client throws it for a failed request
@@ -64,5 +64,13 @@ describe('fileDropUtils: getUploadErrorMessage', () => {
 		expect(getUploadErrorMessage(new Error('Something went wrong'))).toBe(message)
 		expect(getUploadErrorMessage('not an error')).toBe(message)
 		expect(getUploadErrorMessage(undefined)).toBe(message)
+	})
+})
+
+describe('fileDropUtils: uploadFileDrop', () => {
+	test('rejects a file that is too large to be encrypted', async () => {
+		const file = { name: 'large.bin', type: '', size: MAX_FILE_SIZE + 1 } as File
+		const error = await uploadFileDrop(file, '1', 'token', []).catch((error) => error)
+		expect(getUploadErrorMessage(error)).toBe('The file is too large to be uploaded.')
 	})
 })
