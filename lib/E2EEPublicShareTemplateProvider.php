@@ -8,6 +8,7 @@
 namespace OCA\EndToEndEncryption;
 
 use OCA\EndToEndEncryption\AppInfo\Application;
+use OCP\AppFramework\Http;
 use OCP\AppFramework\Http\ContentSecurityPolicy;
 use OCP\AppFramework\Http\Template\PublicTemplateResponse;
 use OCP\AppFramework\Http\TemplateResponse;
@@ -63,17 +64,25 @@ class E2EEPublicShareTemplateProvider implements IPublicShareTemplateProvider {
 		return json_decode($rawMetadata, true);
 	}
 
-	protected function getPublicKeys(array $metadata): array {
-		$userIds = array_map(fn (array $userEntry): string => $userEntry['userId'], $metadata['users']);
-
-		return array_reduce(
-			$userIds,
-			function (array $acc, string $userId): array {
-				$acc[$userId] = $this->keyStorage->getPublicKey($userId);
-				return $acc;
-			},
-			[]
-		);
+	/**
+	 * Get the public keys of all metadata users.
+	 * Users without a key (deleted shares or accounts) are skipped, only the owner's key is required.
+	 *
+	 * @throws NotFoundException if the owner has no public key
+	 */
+	protected function getPublicKeys(array $metadata, string $ownerId): array {
+		$publicKeys = [];
+		foreach ($metadata['users'] as ['userId' => $userId]) {
+			try {
+				$publicKeys[$userId] = $this->keyStorage->getPublicKey($userId);
+			} catch (NotFoundException $e) {
+				if ($userId === $ownerId) {
+					throw $e;
+				}
+				$this->logger->warning('Skipping recipient without public key', ['userId' => $userId]);
+			}
+		}
+		return $publicKeys;
 	}
 
 	public function renderPage(IShare $share, string $token, string $path): TemplateResponse {
@@ -81,10 +90,14 @@ class E2EEPublicShareTemplateProvider implements IPublicShareTemplateProvider {
 
 		try {
 			$metadata = $this->getMetadata($share);
-			$publicKeys = $this->getPublicKeys($metadata);
+			$publicKeys = $this->getPublicKeys($metadata, $share->getShareOwner());
 		} catch (NotFoundException $e) {
 			$this->logger->error($e->getMessage(), ['exception' => $e]);
-			return new TemplateResponse(Application::APP_ID, 'error');
+			$response = new TemplateResponse('core', 'error', [
+				'errors' => [['error' => $this->l10n->t('This file drop cannot be opened.')]],
+			], TemplateResponse::RENDER_AS_GUEST);
+			$response->setStatus(Http::STATUS_NOT_FOUND);
+			return $response;
 		}
 
 		// standard state
