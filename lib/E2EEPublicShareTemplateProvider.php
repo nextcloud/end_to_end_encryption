@@ -79,7 +79,7 @@ class E2EEPublicShareTemplateProvider implements IPublicShareTemplateProvider {
 				if ($userId === $ownerId) {
 					throw $e;
 				}
-				$this->logger->warning('Skipping file drop recipient without public key', ['userId' => $userId]);
+				$this->logger->warning('Skipping recipient without public key', ['userId' => $userId]);
 			}
 		}
 		return $publicKeys;
