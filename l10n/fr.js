@@ -138,6 +138,9 @@ OC.L10N.register(
     "Enter your 12 words mnemonic" : "Entrez vos 12 mots mnémotechniques",
     "Decrypting your files in the browser can weaken security" : "Le déchiffrement de vos fichiers dans le navigateur peut affaiblir la sécurité",
     "Name cannot be empty" : "Le nom ne peut pas être vide",
+    "A file or folder with this name already exists" : "Un fichier ou un dossier portant ce nom existe déjà",
+    "Name cannot end with \"{extension}\"" : "Le nom ne peut pas se terminer par « {extension} »",
+    "Name is invalid" : "Le nom n'est pas valide",
     "Cancel" : "Annuler",
     "Rename" : "Renommer",
     "Name" : "Nom",
@@ -184,6 +187,7 @@ OC.L10N.register(
     "You should only reset your end-to-end encryption keys if you lost your secure key words (mnemonic)." : "Vous ne devez réinitialiser vos clés de chiffrement de bout en bout que si vous avez perdu vos mots-clés sécurisés (phrase secrète).",
     "Check on all connected devices if you can retrieve your mnemonic." : "Vérifiez sur tous les appareils connectés si vous pouvez récupérer votre phrase secrète",
     "Any still connected device might cause problems after deleting the keys, so it is better to disconnect and reconnect the devices again." : "Tout appareil encore connecté peut causer des problèmes après la suppression des clés, il est donc préférable de déconnecter et de reconnecter les appareils à nouveau.",
+    "All existing encrypted files and folders will be deleted." : "Tous les fichiers et dossiers chiffrés existants seront supprimés.",
     "Recipients: {users}" : "Destinataires : {users}",
     "Debug encryption" : "Déboguer le chiffrement",
     "Preparing download for {file}" : "Préparation du téléchargement de {file}",
@@ -205,6 +209,7 @@ OC.L10N.register(
     "You are not allowed to upload files to this share." : "Vous n’êtes pas autorisé à téléverser des fichiers dans ce partage.",
     "The share does not exist anymore." : "Le partage n'existe plus.",
     "The connection to the server was lost. Please check your network connection and try again." : "La connexion avec le serveur a été perdue. Veuillez vérifier votre connexion réseau et réessayer.",
-    "An unexpected error occurred while uploading the file." : "Une erreur inattendue est survenue lors du téléversement du fichier."
+    "An unexpected error occurred while uploading the file." : "Une erreur inattendue est survenue lors du téléversement du fichier.",
+    "Could not rename \"{name}\"" : "Impossible de renommer « {name} »"
 },
 "nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;");
