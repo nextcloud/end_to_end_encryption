@@ -118,7 +118,7 @@
     "Password" : "Wachtwoord",
     "Note to recipient" : "Notitie voor ontvanger",
     "Share URL" : "URL van de deling",
-    "The share link was sent to {email}." : "De deellink is verstuurd naar {email}.",
+    "The share link was sent to {email}." : "De deellink is verzonden naar {email}.",
     "Please share the secret mnemonic with the recipient using a secure second channel." : "Deel de geheime geheugensteun met de ontvanger via een tweede, veilig kanaal.",
     "Create email share" : "Deling via e-mail maken",
     "Update link share" : "Deellink bijwerken",
