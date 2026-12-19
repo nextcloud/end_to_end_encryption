@@ -25,6 +25,7 @@ OC.L10N.register(
     "You are not allowed to edit the file, make sure to first lock it, and then send the right token" : "Nie ste oprávnení upraviť tento súbor, najskôr ho zamknite a potom odošlite správny token",
     "Only the owner can delete the metadata-file" : "Iba vlastník môže zmazať súbor s metadátami",
     "You are not allowed to edit the metadata of this folder" : "Nemáte povolenie upravovať metadáta tohto priečinka",
+    "This file drop cannot be opened." : "Toto zdieľanie na odovzdávanie súborov sa nedá otvoriť.",
     "Encrypted share" : "Šifrované zdieľanie",
     "End-to-end encryption metadata version" : "Verzia metadát šifrovania end-to-end",
     "All end-to-end encrypted folders use the current metadata version." : "Všetky priečinky so šifrovaním end-to-end používajú aktuálnu verziu metadát.",

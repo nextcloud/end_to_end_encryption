@@ -23,6 +23,7 @@
     "You are not allowed to edit the file, make sure to first lock it, and then send the right token" : "Je mag het bestand niet bewerken. Zet het eerst op slot en stuur dan het juiste token",
     "Only the owner can delete the metadata-file" : "Alleen de eigenaar kan het metadatabestand wissen",
     "You are not allowed to edit the metadata of this folder" : "Je mag de metadata van deze map niet bewerken",
+    "This file drop cannot be opened." : "Deze bestandsdrop kan niet worden geopend.",
     "Encrypted share" : "Versleutelde deling",
     "End-to-end encryption metadata version" : "Metadataversie van end-to-end-versleuteling",
     "All end-to-end encrypted folders use the current metadata version." : "Alle end-to-end-versleutelde mappen gebruiken de huidige metadataversie.",

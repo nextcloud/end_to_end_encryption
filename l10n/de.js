@@ -25,6 +25,7 @@ OC.L10N.register(
     "You are not allowed to edit the file, make sure to first lock it, and then send the right token" : "Du bist nicht berechtigt, die Datei zu bearbeiten. Stelle sicher, dass du sie zuerst sperrst und das richtige Token sendest.",
     "Only the owner can delete the metadata-file" : "Nur der Besitzer kann die Metadaten-Datei löschen",
     "You are not allowed to edit the metadata of this folder" : "Du bist nicht berechtigt, die Metadaten dieses Ordners zu bearbeiten",
+    "This file drop cannot be opened." : "Diese Dateiablage kann nicht geöffnet werden.",
     "Encrypted share" : "Verschlüsselte Freigabe",
     "End-to-end encryption metadata version" : "Version der Ende-zu-Ende-Verschlüsselungsmetadaten",
     "All end-to-end encrypted folders use the current metadata version." : "Alle Ende-zu-Ende-verschlüsselten Ordner verwenden die aktuelle Metadatenversion.",

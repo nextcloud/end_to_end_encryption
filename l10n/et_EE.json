@@ -23,6 +23,7 @@
     "You are not allowed to edit the file, make sure to first lock it, and then send the right token" : "Sul pole õigust seda faili muuta. Esmalt pead ta lukustama ja siis edasta õige tunnusluba",
     "Only the owner can delete the metadata-file" : "Vaid omanik saab metaandmeid kustutada",
     "You are not allowed to edit the metadata of this folder" : "Sul pole õigusi sellele kausta metaandmete muutmiseks",
+    "This file drop cannot be opened." : "Seda failiedastus- ja üleslaadimiskausta ei saa avada.",
     "Encrypted share" : "Krüptitud jagamine",
     "End-to-end encryption metadata version" : "Läbiva krüptimise metaandmete versioon",
     "All end-to-end encrypted folders use the current metadata version." : "Kõik läbiva krüptimisega kaustad kasutavad metaandmete viimast versiooni.",
