@@ -23,6 +23,7 @@
     "You are not allowed to edit the file, make sure to first lock it, and then send the right token" : "Вам не разрешено редактировать файл. Сначала заблокируйте его, а затем отправьте верный токен.",
     "Only the owner can delete the metadata-file" : "Удалить файл метаданных может только его владелец",
     "You are not allowed to edit the metadata of this folder" : "Вам не разрешено редактировать метаданные этой папки",
+    "This file drop cannot be opened." : "Не удалось открыть папку для приёма файлов.",
     "Encrypted share" : "Зашифрованный ресурс",
     "End-to-end encryption metadata version" : "Версия метаданных сквозного шифрования",
     "All end-to-end encrypted folders use the current metadata version." : "Все папки со сквозным шифрованием используют текущую версию метаданных.",

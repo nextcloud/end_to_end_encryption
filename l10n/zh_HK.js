@@ -25,6 +25,7 @@ OC.L10N.register(
     "You are not allowed to edit the file, make sure to first lock it, and then send the right token" : "您無權編輯該文件。請先鎖定它，然後發送正確的權杖",
     "Only the owner can delete the metadata-file" : "只有擁有者可以刪除元數據檔案",
     "You are not allowed to edit the metadata of this folder" : "你沒有權限編輯此資料夾的元數據",
+    "This file drop cannot be opened." : "無法開啟此檔案投遞連結。",
     "Encrypted share" : "加密分享",
     "End-to-end encryption metadata version" : "端對端加密中繼資料版本",
     "All end-to-end encrypted folders use the current metadata version." : "所有端到端加密資料夾均使用了目前的中繼資料版本。",

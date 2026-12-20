@@ -25,6 +25,7 @@ OC.L10N.register(
     "You are not allowed to edit the file, make sure to first lock it, and then send the right token" : "Níl cead agat an comhad a chur in eagar, déan cinnte é a ghlasáil ar dtús, agus ansin an comhartha ceart a sheoladh",
     "Only the owner can delete the metadata-file" : "Ní féidir ach leis an úinéir an comhad meiteashonraí a scriosadh",
     "You are not allowed to edit the metadata of this folder" : "Níl cead agat meiteashonraí an fhillteáin seo a chur in eagar",
+    "This file drop cannot be opened." : "Ní féidir an comhad a scaoileadh isteach seo a oscailt.",
     "Encrypted share" : "Roinn criptithe",
     "End-to-end encryption metadata version" : "Leagan meiteashonraí criptithe ó cheann go ceann",
     "All end-to-end encrypted folders use the current metadata version." : "Úsáideann gach fillteán atá criptithe ó cheann go ceann an leagan reatha de na meiteashonraí.",

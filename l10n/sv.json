@@ -23,6 +23,7 @@
     "You are not allowed to edit the file, make sure to first lock it, and then send the right token" : "Du har inte behörighet att redigera filen. Lås den först och skicka sedan rätt token.",
     "Only the owner can delete the metadata-file" : "Endast ägaren kan ta bort metadatafilen",
     "You are not allowed to edit the metadata of this folder" : "Du har inte behörighet att redigera metadata för den här mappen",
+    "This file drop cannot be opened." : "Det går inte att öppna den här filinlämningen.",
     "Encrypted share" : "Krypterad delning",
     "End-to-end encryption metadata version" : "Metadataversion för ände-till-ände-kryptering",
     "All end-to-end encrypted folders use the current metadata version." : "Alla mappar med ände-till-ände-kryptering använder den aktuella metadataversionen.",
