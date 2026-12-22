@@ -139,6 +139,7 @@ OC.L10N.register(
     "Decrypting your files in the browser can weaken security" : "Le déchiffrement de vos fichiers dans le navigateur peut affaiblir la sécurité",
     "Name cannot be empty" : "Le nom ne peut pas être vide",
     "A file or folder with this name already exists" : "Un fichier ou un dossier portant ce nom existe déjà",
+    "\"{char}\" is not allowed in names" : "« {char} » n'est pas autorisé dans les noms",
     "Name cannot end with \"{extension}\"" : "Le nom ne peut pas se terminer par « {extension} »",
     "Name is invalid" : "Le nom n'est pas valide",
     "Cancel" : "Annuler",
