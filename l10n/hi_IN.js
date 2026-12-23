@@ -1,0 +1,26 @@
+OC.L10N.register(
+    "end_to_end_encryption",
+    {
+    "Internal error" : "आंतरिक त्रुटि",
+    "Submit" : "सबमिट करें",
+    "Folder name" : "फ़ोल्डर का नाम",
+    "Continue" : "जारी रखें",
+    "Download" : "डाउनलोड करें",
+    "Unknown" : "अज्ञात",
+    "Folder" : "फ़ोल्डर",
+    "File" : "फ़ाइल",
+    "Email address" : "ईमेल पता",
+    "Password" : "पासवर्ड",
+    "Close" : "Close",
+    "Edit" : "संपादित करें",
+    "Remove" : "हटाएँ",
+    "Save" : "Save",
+    "Cancel" : "Cancel",
+    "Rename" : "नाम बदलें",
+    "Name" : "नाम",
+    "Limit to groups" : "समूहों तक सीमित करें",
+    "Limit app usage to groups" : "ऐप का उपयोग समूहों तक सीमित करें",
+    "Enable" : "सक्षम करें",
+    "Could not rename \"{name}\"" : "\"{name}\" का नाम नहीं बदला जा सका"
+},
+"nplurals=2; plural=(n != 1);");
