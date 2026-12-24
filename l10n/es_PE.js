@@ -13,6 +13,7 @@ OC.L10N.register(
     "Summary" : "Resumen",
     "Unknown" : "Desconocido",
     "File" : "Archivo",
+    "Email address" : "Dirección de correo electrónico",
     "Permissions" : "Permisos",
     "Close" : "Cerrar",
     "Read only" : "Sólo lectura",

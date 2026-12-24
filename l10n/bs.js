@@ -1,11 +1,15 @@
 OC.L10N.register(
     "end_to_end_encryption",
     {
+    "Submit" : "Pošalji",
     "Continue" : "Nastavi",
     "Download" : "Preuzmi",
+    "Summary" : "Sažetak",
     "Unknown" : "Nepoznato",
     "Folder" : "Fasikla",
     "File" : "Datoteka",
+    "Email address" : "Adresa e-pošte",
+    "Permissions" : "Dozvole",
     "Close" : "Zatvori",
     "Edit" : "Izmjeni",
     "Remove" : "Ukloni",

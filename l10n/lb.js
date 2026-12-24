@@ -10,6 +10,8 @@ OC.L10N.register(
     "Unknown" : "Onbekannt",
     "Folder" : "Dossier",
     "File" : "Fichier",
+    "Email address" : "E-Mail-Adress",
+    "Permissions" : "Rechter",
     "Close" : "Zoumaachen",
     "Edit" : "Änneren",
     "Remove" : "Ewechhuelen",

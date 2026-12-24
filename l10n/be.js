@@ -16,6 +16,7 @@ OC.L10N.register(
     "Download" : "Спампаваць",
     "Failed" : "Не ўдалося",
     "Skipped" : "Прапушчана",
+    "Summary" : "Зводка",
     "Unknown" : "Невядомы",
     "Folder" : "Папка",
     "File" : "Файл",
