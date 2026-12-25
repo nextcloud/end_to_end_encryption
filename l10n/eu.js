@@ -25,6 +25,7 @@ OC.L10N.register(
     "You are not allowed to edit the file, make sure to first lock it, and then send the right token" : "Ezin duzu fitxategian ezer idatzi, blokeatu ezazu lehenengo eta gero bidali token zuzena.",
     "Only the owner can delete the metadata-file" : "Jabeak bakarrik ezabatu dezake metadatuen fitxategia",
     "You are not allowed to edit the metadata of this folder" : "Ez duzu karpeta honen metadatuak editatzeko baimenik",
+    "This file drop cannot be opened." : "Fitxategi-jaregite hau ezin da ireki.",
     "Encrypted share" : "Partekatze zifratua",
     "End-to-end encryption metadata version" : "Muturretik muturrera enkriptatzearen metadatuen bertsioa",
     "All end-to-end encrypted folders use the current metadata version." : "Muturretik muturrera enkriptatutako karpeta guztiek metadatuen uneko bertsioa erabiltzen dute.",

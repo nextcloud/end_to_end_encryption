@@ -23,6 +23,7 @@
     "You are not allowed to edit the file, make sure to first lock it, and then send the right token" : "You are not allowed to edit the file, make sure to lock it first, and then send the right token",
     "Only the owner can delete the metadata-file" : "Only the owner can delete the metadata-file",
     "You are not allowed to edit the metadata of this folder" : "You are not allowed to edit the metadata of this folder",
+    "This file drop cannot be opened." : "This file drop cannot be opened.",
     "Encrypted share" : "Encrypted share",
     "End-to-end encryption metadata version" : "End-to-end encryption metadata version",
     "All end-to-end encrypted folders use the current metadata version." : "All end-to-end encrypted folders use the current metadata version.",
