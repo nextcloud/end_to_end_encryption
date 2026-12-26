@@ -12,6 +12,7 @@ OC.L10N.register(
     "Folder" : "Thư mục",
     "File" : "Tệp Tin",
     "Email address" : "Địa chỉ thư điện tử",
+    "Permissions" : "Quyền",
     "Upload only" : "Chỉ tải lên",
     "View only" : "Chỉ xem",
     "Password" : "Mật khẩu",

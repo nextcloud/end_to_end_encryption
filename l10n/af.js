@@ -8,10 +8,12 @@ OC.L10N.register(
     "Folder" : "Vouer",
     "File" : "Lêer",
     "Email address" : "E-posadres",
+    "Permissions" : "Toestemmings",
     "Close" : "Close",
     "Read only" : "Leesalleen",
     "Save" : "Bewaar",
     "Name cannot be empty" : "Naam kan nie leeg wees nie",
-    "Cancel" : "Cancel"
+    "Cancel" : "Cancel",
+    "Name" : "Naam"
 },
 "nplurals=2; plural=(n != 1);");
