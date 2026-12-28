@@ -34,6 +34,7 @@ OC.L10N.register(
     "File drop" : "Soltar archivo",
     "Folder" : "Carpeta",
     "File" : "Archivo",
+    "Email share" : "Email share",
     "Email address" : "Dirección de correo electrónico",
     "Permissions" : "Permisos",
     "View only" : "Solo vista",

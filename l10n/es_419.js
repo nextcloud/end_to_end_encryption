@@ -14,6 +14,7 @@ OC.L10N.register(
     "Unknown" : "Desconocido",
     "Folder" : "Carpeta",
     "File" : "Archivo",
+    "Email share" : "Email share",
     "Email address" : "Dirección de correo electrónico",
     "Permissions" : "Permisos",
     "Password" : "Clave",

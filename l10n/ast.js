@@ -24,6 +24,7 @@ OC.L10N.register(
     "File drop" : "Suelta de ficheros",
     "Folder" : "Carpeta",
     "File" : "Ficheru",
+    "Email share" : "Email share",
     "Email address" : "Direición de corréu electrónicu",
     "Permissions" : "Permisos",
     "Upload only" : "Xubir namás",

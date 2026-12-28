@@ -2,9 +2,11 @@ OC.L10N.register(
     "end_to_end_encryption",
     {
     "Folder name" : "Papkanyň ady",
+    "Continue" : "Continue",
     "Download" : "Göçürip almak",
     "Unknown" : "Näbelli",
     "File" : "Faýl",
+    "Email share" : "Email share",
     "Password" : "Açarsöz",
     "Note to recipient" : "Alyja bellik",
     "Close" : "Ýap",

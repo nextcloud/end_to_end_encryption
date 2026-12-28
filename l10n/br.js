@@ -10,6 +10,7 @@ OC.L10N.register(
     "Unknown" : "Dianv",
     "Folder" : "Teuliad",
     "File" : "Restr",
+    "Email share" : "Email share",
     "Note to recipient" : "Kemenañ d'an degemerer",
     "Close" : "Serriñ",
     "Read only" : "Da lenn nemetken",

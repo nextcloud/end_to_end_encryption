@@ -10,6 +10,7 @@ OC.L10N.register(
     "Unknown" : "Desconegut",
     "Folder" : "Dorsièr",
     "File" : "Fichier",
+    "Email share" : "Email share",
     "Email address" : "Adreça mail",
     "Permissions" : "Autorizacions",
     "View only" : "Veire solament",

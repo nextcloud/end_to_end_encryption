@@ -10,6 +10,7 @@ OC.L10N.register(
     "Unknown" : "Onbekannt",
     "Folder" : "Dossier",
     "File" : "Fichier",
+    "Email share" : "Email share",
     "Email address" : "E-Mail-Adress",
     "Permissions" : "Rechter",
     "Close" : "Zoumaachen",

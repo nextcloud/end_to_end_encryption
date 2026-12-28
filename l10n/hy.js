@@ -6,6 +6,7 @@ OC.L10N.register(
     "Download" : "Ներբեռնել",
     "Unknown" : "Անհայտ",
     "Folder" : "Պանակ",
+    "Email share" : "Email share",
     "Password" : "գախտնաբառ",
     "Close" : "Փակել",
     "Edit" : "մշակել",

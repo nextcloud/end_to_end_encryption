@@ -8,6 +8,7 @@ OC.L10N.register(
     "Unknown" : "Nepoznato",
     "Folder" : "Fasikla",
     "File" : "Datoteka",
+    "Email share" : "Email share",
     "Email address" : "Adresa e-pošte",
     "Permissions" : "Dozvole",
     "Close" : "Zatvori",

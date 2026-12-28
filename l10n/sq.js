@@ -13,6 +13,7 @@ OC.L10N.register(
     "Unknown" : "I panjohur",
     "Folder" : "Dosje",
     "File" : "Skedar ",
+    "Email share" : "Email share",
     "Email address" : "Adresa email",
     "Permissions" : "Lejet",
     "Password" : "Fjalëkalimi",

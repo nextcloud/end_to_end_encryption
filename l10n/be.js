@@ -20,6 +20,7 @@ OC.L10N.register(
     "Unknown" : "Невядомы",
     "Folder" : "Папка",
     "File" : "Файл",
+    "Email share" : "Email share",
     "Email address" : "Адрас электроннай пошты",
     "Permissions" : "Дазволы",
     "View only" : "Толькі прагляд",

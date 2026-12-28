@@ -54,6 +54,7 @@ OC.L10N.register(
     "File drop" : "ຈຸດສົ່ງໄຟລ໌",
     "Folder" : "Folder",
     "File" : "ໄຟລ໌",
+    "Email share" : "Email share",
     "Email address" : "ທີ່ຢູ່ອີເມວ",
     "Permissions" : "ການອະນຸຍາດ",
     "Upload only" : "ອັບໂຫຼດເທົ່ານັ້ນ",

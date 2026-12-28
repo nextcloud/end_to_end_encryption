@@ -54,6 +54,7 @@ OC.L10N.register(
     "File drop" : "ھۆججەت چۈشۈرۈش",
     "Folder" : "قىسقۇچ",
     "File" : "ھۆججەت",
+    "Email share" : "Email share",
     "Email address" : "ئېلخەت ئادرېسى",
     "Permissions" : "ئىجازەت",
     "Upload only" : "پەقەت يۈكلەڭ",

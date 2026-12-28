@@ -13,6 +13,7 @@ OC.L10N.register(
     "File drop" : "File drop",
     "Folder" : "Folder",
     "File" : "ფაილი",
+    "Email share" : "Email share",
     "Email address" : "ელფოსტის მისამართი",
     "Permissions" : "Permissions",
     "Upload only" : "Upload only",

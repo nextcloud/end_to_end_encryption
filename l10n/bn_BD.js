@@ -6,6 +6,7 @@ OC.L10N.register(
     "Download" : "ডাউনলোড",
     "Unknown" : "অজানা",
     "Folder" : "ফোল্ডার",
+    "Email share" : "Email share",
     "Close" : "বন্ধ",
     "Edit" : "সম্পাদনা",
     "Save" : "সংরক্ষণ",

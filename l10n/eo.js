@@ -21,6 +21,7 @@ OC.L10N.register(
     "Unknown" : "Nekonata",
     "Folder" : "Dosierujo",
     "File" : "Dosiero",
+    "Email share" : "Email share",
     "Email address" : "Retpoŝtadreso",
     "Permissions" : "Permesoj",
     "Note to recipient" : "Noto por la ricevonto",

@@ -14,6 +14,7 @@ OC.L10N.register(
     "File drop" : "Файл буулгах",
     "Folder" : "–•–∞–≤—Ç–∞—Å",
     "File" : "Файл",
+    "Email share" : "Email share",
     "Email address" : "Имэйл хаяг",
     "Permissions" : "Зөвшөөрлүүд",
     "Upload only" : "Зөвхөн байршуулах",

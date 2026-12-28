@@ -10,6 +10,7 @@ OC.L10N.register(
     "Unknown" : "Tidak diketahui",
     "Folder" : "Folder",
     "File" : "Fail",
+    "Email share" : "Email share",
     "Email address" : "Alamat e-mel",
     "Permissions" : "Kebenaran",
     "Close" : "Tutup",

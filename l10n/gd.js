@@ -2,9 +2,11 @@ OC.L10N.register(
     "end_to_end_encryption",
     {
     "Folder name" : "Ainm a’ phasgain",
+    "Continue" : "Continue",
     "Download" : "Luchdaich a-nuas",
     "Unknown" : "Chan eil fhios",
     "File" : "Faidhle",
+    "Email share" : "Email share",
     "Password" : "Facal-faire",
     "Note to recipient" : "Nòta dhan fhaightear",
     "Close" : "Dùin",

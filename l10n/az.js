@@ -6,6 +6,7 @@ OC.L10N.register(
     "Download" : "Yüklə",
     "Summary" : "Xülasə",
     "Folder" : "Qovluq",
+    "Email share" : "Email share",
     "Close" : "Bağla",
     "Read only" : "Oxumaq üçün",
     "Edit" : "Dəyişiklik et",

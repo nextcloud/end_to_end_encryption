@@ -7,6 +7,7 @@ OC.L10N.register(
     "Summary" : "Opsomming",
     "Folder" : "Vouer",
     "File" : "Lêer",
+    "Email share" : "Email share",
     "Email address" : "E-posadres",
     "Permissions" : "Toestemmings",
     "Close" : "Close",

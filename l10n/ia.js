@@ -3,11 +3,13 @@ OC.L10N.register(
     {
     "Submit" : "Submitte",
     "Folder name" : "Nomine de dossier",
+    "Continue" : "Continue",
     "Download" : "Discargar",
     "Summary" : "Summario",
     "Unknown" : "Incognite",
     "Folder" : "Dossier",
     "File" : "File",
+    "Email share" : "Email share",
     "Email address" : "Adresse de e-posta",
     "Permissions" : "Permissiones",
     "Close" : "Clauder",

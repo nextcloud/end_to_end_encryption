@@ -13,6 +13,7 @@ OC.L10N.register(
     "File drop" : "Повлечи и прикачи",
     "Folder" : "Папка",
     "File" : "Датотека",
+    "Email share" : "Email share",
     "Email address" : "Е-пошта адреса",
     "Permissions" : "Дозволи",
     "Upload only" : "Само прикачување",

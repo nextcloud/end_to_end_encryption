@@ -10,6 +10,7 @@ OC.L10N.register(
     "Unknown" : "अज्ञात",
     "Folder" : "फ़ोल्डर",
     "File" : "फ़ाइल",
+    "Email share" : "Email share",
     "Email address" : "ईमेल पता",
     "Permissions" : "अनुमतियाँ",
     "Password" : "पासवर्ड",

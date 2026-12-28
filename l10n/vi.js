@@ -11,6 +11,7 @@ OC.L10N.register(
     "File drop" : "Thả file",
     "Folder" : "Thư mục",
     "File" : "Tệp Tin",
+    "Email share" : "Email share",
     "Email address" : "Địa chỉ thư điện tử",
     "Permissions" : "Quyền",
     "Upload only" : "Chỉ tải lên",

@@ -2,11 +2,13 @@ OC.L10N.register(
     "end_to_end_encryption",
     {
     "Submit" : "Cyflwyno",
+    "Continue" : "Continue",
     "Download" : "Llwytho i lawr",
     "Summary" : "Crynodeb",
     "Unknown" : "Anhysbys",
     "Folder" : "Plygell",
     "File" : "Ffeil",
+    "Email share" : "Email share",
     "Email address" : "Cyfeiriad e-bost",
     "Permissions" : "Caniatâd",
     "Close" : "Cau",

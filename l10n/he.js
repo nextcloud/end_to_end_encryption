@@ -22,6 +22,7 @@ OC.L10N.register(
     "Unknown" : "לא ידוע",
     "Folder" : "תיקייה",
     "File" : "קובץ",
+    "Email share" : "Email share",
     "Email address" : "כתובת דוא״ל",
     "Permissions" : "הרשאות",
     "View only" : "לצפיה בלבד",

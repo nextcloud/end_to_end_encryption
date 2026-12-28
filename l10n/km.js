@@ -6,6 +6,7 @@ OC.L10N.register(
     "Download" : "ទាញយក",
     "Folder" : "ថត",
     "File" : "ឯកសារ",
+    "Email share" : "Email share",
     "Close" : "បិទ",
     "Edit" : "កែប្រែ",
     "Save" : "រក្សាទុក",
