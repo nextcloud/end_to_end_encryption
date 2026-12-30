@@ -120,7 +120,7 @@ function setDebugToolsAllowed(allowed: boolean) {
 			:options="groups"
 			multiple
 			searchable
-			@searchChange="searchGroup" />
+			@search="searchGroup" />
 
 		<NcButton
 			class="admin-e2ee__save-button"
